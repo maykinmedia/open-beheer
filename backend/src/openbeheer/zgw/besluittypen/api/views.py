@@ -11,7 +11,6 @@ from openbeheer.api.views import (
     ListView,
     reverse,
 )
-from openbeheer.clients import ztc_client
 from openbeheer.types import (
     BesluitTypeWithUUID,
     ExternalServiceError,
@@ -21,6 +20,7 @@ from openbeheer.types.ztc import (
     BesluitTypeRequest,
     PatchedBesluitTypeRequest,
 )
+from openbeheer.zgw.clients import ztc_client
 
 from ..types import (
     BesluittypenGetParametersQuery,

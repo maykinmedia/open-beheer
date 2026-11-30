@@ -1,6 +1,6 @@
 from openbeheer.api.views import fetch_all
-from openbeheer.clients import objecttypen_client
 from openbeheer.types.objecttypen import ObjectType
+from openbeheer.zgw.clients import objecttypen_client
 
 
 def retrieve_objecttypen() -> dict[str, ObjectType]:

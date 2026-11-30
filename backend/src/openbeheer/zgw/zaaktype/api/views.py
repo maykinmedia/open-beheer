@@ -33,11 +33,7 @@ from openbeheer.api.views import (
     fetch_one,
     make_expansion,
 )
-from openbeheer.clients import (
-    iter_pages,
-    selectielijst_client,
-    ztc_client,
-)
+from openbeheer.clients import iter_pages
 from openbeheer.helpers import retrieve_objecttypen
 from openbeheer.types import (
     BesluitTypeWithUUID,
@@ -80,6 +76,7 @@ from openbeheer.types.ztc import (
     ZaakTypeRequest,
 )
 from openbeheer.utils import camelize
+from openbeheer.zgw.clients import selectielijst_client, ztc_client
 from openbeheer.zgw.zaaktype.constants import (
     TEMPLATE_MAPPING,
     ZAAKTYPE_FIELDSETS,

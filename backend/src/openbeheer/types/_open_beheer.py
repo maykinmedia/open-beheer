@@ -32,9 +32,10 @@ from furl import furl
 from msgspec import UNSET, Meta, Struct, UnsetType, field, structs
 from msgspec.json import decode
 
-from openbeheer.clients import iter_pages, objecttypen_client, selectielijst_client
+from openbeheer.clients import iter_pages
 from openbeheer.types.objecttypen import ObjectType
 from openbeheer.utils import camelize
+from openbeheer.zgw.clients import objecttypen_client, selectielijst_client
 
 from . import objecttypen, selectielijst
 from .selectielijst import (
