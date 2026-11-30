@@ -2,13 +2,13 @@
 
 PWD=$(pwd)
 BACKEND_ROOT=$(dirname "${0}")/..
-TARGET_DIR="${BACKEND_ROOT}/src/openbeheer/types"
+TARGET_DIR="${BACKEND_ROOT}/src/openbeheer/zgw/types"
 
 API="$1"
 
 case "$API" in
     ztc)
-        API_URL=${ZTC_URL:-"http://localhost:8003/catalogi/api/v1/schema/openapi.yaml"}
+        API_URL=${ZTC_URL:-"http://localhost:8003/catalogi/api/v1/openapi.yaml"}
         DOCKER_DIR="${BACKEND_ROOT}/docker-services/openzaak"
         ;;
     selectielijst)
@@ -61,7 +61,7 @@ url_ready() {
     httpx -m HEAD "${API_URL}" > /dev/null
 }
 
-url_ready || use_docker
+#url_ready || use_docker
 
 while ! url_ready  ; do
   echo "Waiting for ${API_URL} to be ready."
@@ -82,5 +82,6 @@ datamodel-codegen \
     --use-union-operator \
     --enable-version-header \
     --keyword-only \
+    --allow-private-network \
     --output "${TARGET_DIR}/${API}.py" \
     || error "Could not generate types"
