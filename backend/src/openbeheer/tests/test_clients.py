@@ -7,8 +7,7 @@ from zgw_consumers.test.factories import ServiceFactory
 
 from openbeheer.config.models import APIConfig
 from openbeheer.config.tests.factories import APIConfigFactory
-
-from ..clients import objecttypen_client, selectielijst_client, ztc_client
+from openbeheer.zgw.clients import objecttypen_client, selectielijst_client, ztc_client
 
 
 @override_settings(SOLO_CACHE="default")

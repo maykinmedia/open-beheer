@@ -6,10 +6,10 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 
 from openbeheer.api.views import MsgspecAPIView
-from openbeheer.clients import selectielijst_client
 from openbeheer.types import ExternalServiceError, LAXResultaat, ZGWError
 from openbeheer.types._zgw import InvalidParam
 from openbeheer.utils.decorators import handle_service_errors
+from openbeheer.zgw.clients import selectielijst_client
 
 
 @extend_schema_view(

@@ -15,7 +15,6 @@ from openbeheer.api.views import (
     ListView,
     MsgspecAPIView,
 )
-from openbeheer.clients import ztc_client
 from openbeheer.types import (
     DetailResponseWithoutVersions,
     ExternalServiceError,
@@ -30,6 +29,7 @@ from openbeheer.types.ztc import (
     PatchedInformatieObjectTypeRequest,
     VertrouwelijkheidaanduidingEnum,
 )
+from openbeheer.zgw.clients import ztc_client
 
 from ..constants import INFORMATIEOBJECTTYPE_FIELDSETS
 from ..types import (

@@ -10,7 +10,6 @@ from msgspec import convert, to_builtins
 from msgspec.json import decode
 from zgw_consumers.utils import pagination_helper
 
-from openbeheer.clients import objecttypen_client, ztc_client
 from openbeheer.types import (
     BesluitTypeWithUUID,
     EigenschapWithUUID,
@@ -31,6 +30,7 @@ from openbeheer.types.ztc import (
     FormaatEnum,
     ZaakObjectTypeRequest,
 )
+from openbeheer.zgw.clients import objecttypen_client, ztc_client
 
 type _JSONEncodable = (
     None
