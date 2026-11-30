@@ -19,7 +19,7 @@ class ResultaatDetailViewTest(VCRAPITestCase):
 
         APIConfigFactory()
         cls.user = UserFactory.create()
-        cls.endpoint_by_url = reverse("api:resultaten:resultaten-detail-by-url")
+        cls.endpoint_by_url = reverse("api:zgw:resultaten:resultaten-detail-by-url")
         cls.resultaat_url = "https://selectielijst.openzaak.nl/api/v1/resultaten/7f838b25-3fc2-4bb7-a6be-5fc52b76df75"
 
     def test_not_authenticated(self):

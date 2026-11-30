@@ -9,7 +9,7 @@ from openbeheer.accounts.tests.factories import UserFactory
 
 class CatalogiChoicesView(APITestCase):
     def test_not_authenticated(self):
-        response = self.client.get(reverse("api:services:choices"))
+        response = self.client.get(reverse("api:zgw:services:choices"))
 
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
@@ -25,7 +25,7 @@ class CatalogiChoicesView(APITestCase):
         )
 
         self.client.force_login(user)
-        response = self.client.get(reverse("api:services:choices"))
+        response = self.client.get(reverse("api:zgw:services:choices"))
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 

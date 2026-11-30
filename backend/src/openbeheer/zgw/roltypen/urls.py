@@ -2,7 +2,7 @@ from django.urls import path
 
 from .api.views import RoltypeDetailView, RoltypeListView
 
-app_name = "api:roltypen"
+app_name = "api:zgw:roltypen"
 
 urlpatterns = [
     path(

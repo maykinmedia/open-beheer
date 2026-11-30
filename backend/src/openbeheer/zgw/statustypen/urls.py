@@ -2,7 +2,7 @@ from django.urls import path
 
 from .api.views import StatusTypeDetailView, StatusTypeListView
 
-app_name = "api:statustypen"
+app_name = "api:zgw:statustypen"
 
 urlpatterns = [
     path(

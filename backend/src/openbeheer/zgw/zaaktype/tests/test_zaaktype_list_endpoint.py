@@ -26,7 +26,7 @@ class ZaakTypeListViewTest(VCRAPITestCase):
             slug="OZ",
         )
         cls.user = UserFactory.create()
-        cls.url = reverse("api:zaaktypen:zaaktype-list", kwargs={"slug": "OZ"})
+        cls.url = reverse("api:zgw:zaaktypen:zaaktype-list", kwargs={"slug": "OZ"})
 
     def test_not_authenticated(self):
         calls_during_setup = len(self.cassette.requests) if self.cassette else 0
@@ -104,7 +104,7 @@ class ZaakTypeListViewTest(VCRAPITestCase):
 
     def test_datum_geldigheid_filter(self):
         self.client.force_authenticate(self.user)
-        url = reverse("api:zaaktypen:zaaktype-list", kwargs={"slug": "OZ"})
+        url = reverse("api:zgw:zaaktypen:zaaktype-list", kwargs={"slug": "OZ"})
 
         response = self.client.get(url, query_params={"datumGeldigheid": "2001-01-01"})
 
@@ -220,7 +220,7 @@ class ZaakTypeCreateViewTest(VCRAPITestCase):
         )
         cls.helper = OpenZaakDataCreationHelper(ztc_service_slug="OZ")
         cls.user = UserFactory.create()
-        cls.url = reverse("api:zaaktypen:zaaktype-list", kwargs={"slug": "OZ"})
+        cls.url = reverse("api:zgw:zaaktypen:zaaktype-list", kwargs={"slug": "OZ"})
 
     def test_create_zaaktype(self):
         self.client.force_login(self.user)

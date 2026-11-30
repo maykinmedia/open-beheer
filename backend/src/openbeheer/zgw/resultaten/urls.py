@@ -2,7 +2,7 @@ from django.urls import path
 
 from .api.views import ResultaatDetailView
 
-app_name = "api:resultaten"
+app_name = "api:zgw:resultaten"
 
 urlpatterns = [
     path(

@@ -9,7 +9,7 @@ class ZaakTypeTemplateListViewTest(VCRAPITestCase):
     @classmethod
     def setUpTestData(cls) -> None:
         cls.user = UserFactory.create()
-        cls.url = reverse("api:zaaktypetemplate-list")
+        cls.url = reverse("api:zgw:zaaktypetemplate-list")
 
     def test_not_authenticated(self):
         calls_during_setup = len(self.cassette.requests) if self.cassette else 0

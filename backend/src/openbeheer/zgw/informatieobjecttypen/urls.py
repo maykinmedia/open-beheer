@@ -6,7 +6,7 @@ from .api.views import (
     InformatieObjectTypePublishView,
 )
 
-app_name = "api:informatieobjecttypen"
+app_name = "api:zgw:informatieobjecttypen"
 
 urlpatterns = [
     path(
