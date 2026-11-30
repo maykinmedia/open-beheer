@@ -1,3 +1,3 @@
 export * from "./user";
 export * from "./error";
-export * from "./zaaktype";
+export * from "./uuid";

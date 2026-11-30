@@ -20,7 +20,7 @@ import { slugify, ucFirst } from "@maykin-ui/client-common";
 import { invariant } from "@maykin-ui/client-common/assert";
 import React, { FormEvent, useCallback } from "react";
 import { useNavigation } from "react-router";
-import { useBreadcrumbItems } from "~/hooks";
+import { useBreadcrumbItems } from "~/hooks/useBreadcrumbItems";
 
 /**
  * Base shape of a template used to create a resource.

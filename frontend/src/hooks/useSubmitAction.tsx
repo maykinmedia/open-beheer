@@ -1,7 +1,7 @@
 import { Errors, useAlert } from "@maykin-ui/admin-ui";
 import { useEffect } from "react";
 import { SubmitOptions, useActionData, useSubmit } from "react-router";
-import { collectErrorMessages } from "~/lib";
+import { collectErrorMessages } from "~/lib/format";
 
 // From React Router
 export type JsonObject = {

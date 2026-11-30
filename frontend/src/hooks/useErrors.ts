@@ -8,8 +8,8 @@ import { invariant } from "@maykin-ui/client-common/assert";
 import { useEffect, useMemo, useState } from "react";
 import { useActionData, useSearchParams } from "react-router";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
-import { TabConfig } from "~/pages";
-import { ZaaktypeAction } from "~/pages/zaaktype/zaaktype.action.ts";
+import { TabConfig } from "~/modules/zgw/routes/zaaktype/tabs/types";
+import { ZaaktypeAction } from "~/modules/zgw/routes/zaaktype/zaaktype.action";
 import { Expanded, RelatedObject } from "~/types";
 
 /**
