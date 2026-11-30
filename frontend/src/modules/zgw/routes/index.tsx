@@ -29,7 +29,11 @@ export * from "./zaaktypen";
 export * from "./informatieobjecttypen";
 export * from "./informatieobjecttypecreate";
 
-export function getModuleRoutes(): RouteObject[] {
+/**
+ * Returns an array of RouteObject objects.
+ * @returns RouteObject[]
+ */
+export async function getRoutes(): Promise<RouteObject[]> {
   return [
     {
       id: SIDEBAR_INDEX,

@@ -11,7 +11,6 @@ import {
   FIXTURE_SERVICE_CHOICE,
   FIXTURE_SERVICE_CHOICES,
 } from "~/modules/services/fixtures/service";
-import { routes } from "~/routes.tsx";
 
 import {
   FIXTURE_CATALOGI_CHOICE,
@@ -20,6 +19,12 @@ import {
 import { FIXTURE_TEMPLATES } from "../../fixtures/template";
 import FIXTURE_ZAAKTYPEN from "../../fixtures/zaaktype";
 import { ZaaktypeCreatePage as ZaaktypeCreatePageComponent } from "./";
+
+const getRoute = async () => {
+  const { getRoutes } = await import("~/routes");
+  const result = (await getRoutes())[0];
+  return result;
+};
 
 const meta: Meta<typeof ZaaktypeCreatePageComponent> = {
   title: "Pages/ZaaktypeCreate",
@@ -62,7 +67,7 @@ export const ZaaktypeCreatePage: Story = {
       location: {
         path: `/${FIXTURE_SERVICE_CHOICE.value}/$${getUUIDFromString(FIXTURE_CATALOGI_CHOICE.value)}/zaaktypen/create`,
       },
-      routing: routes[0],
+      routing: await getRoute(),
     }),
   },
 };

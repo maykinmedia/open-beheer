@@ -6,13 +6,17 @@ import {
 } from "storybook-addon-remix-react-router";
 import { expect, within } from "storybook/test";
 import { API_BASE_URL } from "~/api/request";
-import { routes } from "~/routes.tsx";
 import { User } from "~/types";
 
 import { OidcInfoType } from "../../api/types";
 import { FIXTURE_USER } from "../../fixtures/user";
 import { LoginPage as LoginPageComponent } from "./Login";
 
+const getRoute = async () => {
+  const { getRoutes } = await import("~/routes");
+  const result = (await getRoutes())[0];
+  return result;
+};
 const meta: Meta<typeof LoginPageComponent> = {
   title: "Pages/Login",
   component: LoginPageComponent,
@@ -40,7 +44,7 @@ export const LoginPage: Story = {
       location: {
         path: "/login",
       },
-      routing: routes[0],
+      routing: await getRoute(),
     }),
   },
 };
@@ -67,7 +71,7 @@ export const LoginPageWithOIDC: Story = {
       location: {
         path: "/login",
       },
-      routing: routes[0],
+      routing: await getRoute(),
     }),
   },
   play: async (context) => {
