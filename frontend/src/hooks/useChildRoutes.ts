@@ -1,6 +1,8 @@
-import { UIMatch, useMatches } from "react-router";
-import { routes } from "~/routes.tsx";
+import { use } from "react";
+import { useMatches } from "react-router";
+import type { RouteObject, UIMatch } from "react-router";
 
+const PROMISE_ROUTES = import("~/routes").then(({ getRoutes }) => getRoutes());
 /**
  * Returns the child routes for a given route ID.
  *
@@ -8,10 +10,11 @@ import { routes } from "~/routes.tsx";
  * @returns An array of child route objects, or an empty array if none are found.
  */
 export function useChildRoutes(id?: string) {
+  const routes = use(PROMISE_ROUTES);
   const matches = useMatches();
 
   for (const currentMatch of matches.reverse()) {
-    const childRoutes = _resolveChildRoutes(id, currentMatch);
+    const childRoutes = _resolveChildRoutes(id, currentMatch, routes);
     if (childRoutes.length) {
       return childRoutes;
     }
@@ -30,7 +33,7 @@ export function useChildRoutes(id?: string) {
 function _resolveChildRoutes(
   id: string | undefined,
   currentMatch: UIMatch | undefined,
-  haystack = routes,
+  haystack: RouteObject[],
 ) {
   const _id = typeof id === "undefined" ? currentMatch?.id || "" : id;
 

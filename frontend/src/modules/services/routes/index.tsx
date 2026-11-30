@@ -6,14 +6,13 @@ import { serviceLoader } from "./service";
 export * from "./service";
 
 /**
- * Retrieves an array of route objects for a given module.
- * Each route object should contain the configuration for a single route,
- * including path, component, and other options as necessary.
- *
+ * Returns an array of RouteObject objects.
  * @param children - Child routes
- * @returns RouteObject[] An array of route objects representing the routes for the current module.
+ * @returns RouteObject[]
  */
-export function getModuleRoutes(children: RouteObject[] = []): RouteObject[] {
+export async function getRoutes(
+  children: RouteObject[] = [],
+): Promise<RouteObject[]> {
   return [
     {
       index: true,

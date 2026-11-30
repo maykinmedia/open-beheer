@@ -5,7 +5,6 @@ import {
   withRouter,
 } from "storybook-addon-remix-react-router";
 import { API_BASE_URL } from "~/api/request";
-import { routes } from "~/routes.tsx";
 import { components } from "~/types";
 
 import {
@@ -14,6 +13,12 @@ import {
   FIXTURE_ZAAKTYPE_FIELDSETS,
 } from "../../fixtures/zaaktype";
 import { ZaaktypePage as ZaaktypePageComponent } from "./Zaaktype";
+
+const getRoute = async () => {
+  const { getRoutes } = await import("~/routes");
+  const result = (await getRoutes())[0];
+  return result;
+};
 
 const meta: Meta<typeof ZaaktypePageComponent> = {
   title: "Pages/Zaaktype",
@@ -49,7 +54,7 @@ export const ZaaktypePage: Story = {
       location: {
         path: `/open-zaak-catalogi-api/85028f4f-3d70-4ce9-8dbe-16a6b8613a54/zaaktypen/${zaaktypeUUID}`,
       },
-      routing: routes[0],
+      routing: await getRoute(),
     }),
   },
 };
