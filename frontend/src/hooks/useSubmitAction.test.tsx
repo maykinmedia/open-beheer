@@ -2,7 +2,7 @@ import { Errors, useAlert } from "@maykin-ui/admin-ui";
 import { act, renderHook } from "@testing-library/react";
 import { useActionData, useSubmit } from "react-router";
 import { Mock, beforeEach, describe, expect, it, vi } from "vitest";
-import * as lib from "~/lib";
+import * as lib from "~/lib/format";
 
 import { useSubmitAction } from "./useSubmitAction.tsx";
 
@@ -25,7 +25,7 @@ vi.mock("react-router", async () => {
   };
 });
 
-vi.mock("~/lib", () => ({
+vi.mock("~/lib/format", () => ({
   collectErrorMessages: vi.fn(),
 }));
 
