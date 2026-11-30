@@ -1,11 +1,9 @@
 from drf_spectacular.utils import extend_schema, extend_schema_view
 
 from openbeheer.api.views import DetailView, DetailViewWithoutVersions, ListView
-from openbeheer.types import (
-    ExternalServiceError,
-    RolTypeWithUUID,
-)
-from openbeheer.types.ztc import (
+from openbeheer.types import ExternalServiceError
+from openbeheer.zgw.types import RolTypeWithUUID
+from openbeheer.zgw.types.ztc import (
     PatchedRolTypeRequest,
     RolType,
     RolTypeRequest,

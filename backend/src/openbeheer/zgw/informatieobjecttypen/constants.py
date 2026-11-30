@@ -1,4 +1,4 @@
-from openbeheer.types import FrontendFieldSet, FrontendFieldsets
+from openbeheer.zgw.types import FrontendFieldSet, FrontendFieldsets
 
 # TODO: No design yet
 INFORMATIEOBJECTTYPE_FIELDSETS: FrontendFieldsets = [

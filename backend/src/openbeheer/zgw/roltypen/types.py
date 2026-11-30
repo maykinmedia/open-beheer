@@ -4,7 +4,7 @@ from typing import Annotated
 from msgspec import UNSET, Meta, Struct, UnsetType
 
 from openbeheer.types import OBPagedQueryParams
-from openbeheer.types.ztc import OmschrijvingGeneriek4, Status
+from openbeheer.zgw.types.ztc import OmschrijvingGeneriek4, Status
 
 
 class RoltypenGetParametersQuery(OBPagedQueryParams, kw_only=True, rename="camel"):

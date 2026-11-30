@@ -6,9 +6,9 @@ from zgw_consumers.test.factories import ServiceFactory
 
 from openbeheer.accounts.tests.factories import UserFactory
 from openbeheer.config.tests.factories import APIConfigFactory
-from openbeheer.types.ztc import VertrouwelijkheidaanduidingEnum
 from openbeheer.utils.open_zaak_helper.data_creation import OpenZaakDataCreationHelper
 from openbeheer.utils.tests import VCRAPITestCase
+from openbeheer.zgw.types.ztc import VertrouwelijkheidaanduidingEnum
 
 
 class ResultaatTypeListViewTests(VCRAPITestCase):

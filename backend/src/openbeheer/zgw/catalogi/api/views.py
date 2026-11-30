@@ -6,15 +6,15 @@ from django.utils.translation import gettext_lazy as _
 
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from msgspec.json import decode
-from rest_framework.request import Request
 from rest_framework.response import Response
 
 from openbeheer.api.views import MsgspecAPIView
 from openbeheer.clients import iter_pages
-from openbeheer.types import ExternalServiceError, OBOption, as_ob_option
-from openbeheer.types.ztc import Catalogus, PaginatedCatalogusList
+from openbeheer.types import ExternalServiceError, OBOption
 from openbeheer.utils.decorators import handle_service_errors
 from openbeheer.zgw.clients import ztc_client
+from openbeheer.zgw.types import as_ob_option
+from openbeheer.zgw.types.ztc import Catalogus, PaginatedCatalogusList
 
 if TYPE_CHECKING:
     from rest_framework.request import Request

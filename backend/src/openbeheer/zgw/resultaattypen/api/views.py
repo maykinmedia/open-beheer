@@ -1,11 +1,9 @@
 from drf_spectacular.utils import extend_schema, extend_schema_view
 
 from openbeheer.api.views import DetailView, DetailViewWithoutVersions, ListView
-from openbeheer.types import (
-    ExternalServiceError,
-    ResultaatTypeWithUUID,
-)
-from openbeheer.types.ztc import (
+from openbeheer.types import ExternalServiceError
+from openbeheer.zgw.types import ResultaatTypeWithUUID
+from openbeheer.zgw.types.ztc import (
     PatchedResultaatTypeRequest,
     ResultaatType,
     ResultaatTypeRequest,

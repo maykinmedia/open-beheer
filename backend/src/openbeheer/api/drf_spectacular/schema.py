@@ -20,8 +20,8 @@ from msgspec.json import schema_components
 from rest_framework.serializers import Field, Serializer
 from structlog import get_logger
 
-from openbeheer.types import _open_beheer
 from openbeheer.types._drf_spectacular import QueryParamSchema
+from openbeheer.zgw.types import _open_beheer
 
 if TYPE_CHECKING:
     from drf_spectacular.openapi import AutoSchema

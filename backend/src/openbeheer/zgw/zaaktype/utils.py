@@ -1,4 +1,4 @@
-from openbeheer.types import ZGWError
+from openbeheer.zgw.types import ZGWError
 
 
 def format_related_resource_error(

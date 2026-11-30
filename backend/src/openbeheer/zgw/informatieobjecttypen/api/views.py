@@ -16,20 +16,22 @@ from openbeheer.api.views import (
     MsgspecAPIView,
 )
 from openbeheer.types import (
-    DetailResponseWithoutVersions,
     ExternalServiceError,
-    FrontendFieldsets,
     OBField,
     OBOption,
+)
+from openbeheer.zgw.clients import ztc_client
+from openbeheer.zgw.types import (
+    DetailResponseWithoutVersions,
+    FrontendFieldsets,
     ZGWError,
 )
-from openbeheer.types.ztc import (
+from openbeheer.zgw.types.ztc import (
     InformatieObjectType,
     InformatieObjectTypeRequest,
     PatchedInformatieObjectTypeRequest,
     VertrouwelijkheidaanduidingEnum,
 )
-from openbeheer.zgw.clients import ztc_client
 
 from ..constants import INFORMATIEOBJECTTYPE_FIELDSETS
 from ..types import (

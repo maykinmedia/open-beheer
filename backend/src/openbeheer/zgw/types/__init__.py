@@ -1,0 +1,48 @@
+"""Data Transfer Object types for both ZGW APIs facing side, and our frontend."""
+
+from openbeheer.zgw.types._open_beheer import (
+    BesluitTypeWithUUID,
+    DetailResponse,
+    DetailResponseWithoutVersions,
+    EigenschapWithUUID,
+    ExpandableZaakObjectTypeWithUUID,
+    FrontendFieldSet,
+    FrontendFieldsets,
+    InformatieObjectTypeWithUUID,
+    LAXResultaat,
+    ResultaatTypeWithUUID,
+    RolTypeWithUUID,
+    StatusTypeWithUUID,
+    VersionSummary,
+    ZaakObjectTypeWithUUID,
+    ZaakTypeWithUUID,
+    as_ob_fieldtype,
+    as_ob_option,
+    make_fields_optional,
+    options,
+)
+from openbeheer.zgw.types._zgw import ZGWError, ZGWResponse
+
+__all__ = [
+    "BesluitTypeWithUUID",
+    "DetailResponse",
+    "DetailResponseWithoutVersions",
+    "EigenschapWithUUID",
+    "ExpandableZaakObjectTypeWithUUID",
+    "FrontendFieldSet",
+    "FrontendFieldsets",
+    "InformatieObjectTypeWithUUID",
+    "LAXResultaat",
+    "ResultaatTypeWithUUID",
+    "RolTypeWithUUID",
+    "StatusTypeWithUUID",
+    "VersionSummary",
+    "ZGWError",
+    "ZGWResponse",
+    "ZaakObjectTypeWithUUID",
+    "ZaakTypeWithUUID",
+    "as_ob_fieldtype",
+    "as_ob_option",
+    "make_fields_optional",
+    "options",
+]

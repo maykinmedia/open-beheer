@@ -10,8 +10,12 @@ from uuid import UUID, uuid4, uuid5
 
 from msgspec import UNSET, Meta, Struct, field
 
-from openbeheer.types import FrontendFieldSet, FrontendFieldsets, make_fields_optional
-from openbeheer.types.ztc import (
+from openbeheer.zgw.types import (
+    FrontendFieldSet,
+    FrontendFieldsets,
+    make_fields_optional,
+)
+from openbeheer.zgw.types.ztc import (
     BronCatalogus,
     BronZaaktype,
     IndicatieInternOfExternEnum,

@@ -3,8 +3,11 @@ from typing import Annotated
 
 from msgspec import UNSET, Meta, UnsetType
 
-from openbeheer.types._open_beheer import OBPagedQueryParams, VersionedResourceSummary
-from openbeheer.types.ztc import Status
+from openbeheer.zgw.types._open_beheer import (
+    OBPagedQueryParams,
+    VersionedResourceSummary,
+)
+from openbeheer.zgw.types.ztc import Status
 
 
 class InformatieObjectTypenGetParametersQuery(

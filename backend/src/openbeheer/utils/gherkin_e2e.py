@@ -13,18 +13,18 @@ from openbeheer.accounts.models import User
 from openbeheer.accounts.tests.factories import UserFactory
 from openbeheer.config.models import APIConfig
 from openbeheer.config.tests.factories import APIConfigFactory
-from openbeheer.types import (
+from openbeheer.utils.open_zaak_helper.data_creation import (
+    OpenZaakDataCreationHelper,
+    _JSONEncodable,
+)
+from openbeheer.zgw.types import (
     InformatieObjectTypeWithUUID,
     ResultaatTypeWithUUID,
     RolTypeWithUUID,
     StatusTypeWithUUID,
     ZaakTypeWithUUID,
 )
-from openbeheer.types.ztc import Catalogus
-from openbeheer.utils.open_zaak_helper.data_creation import (
-    OpenZaakDataCreationHelper,
-    _JSONEncodable,
-)
+from openbeheer.zgw.types.ztc import Catalogus
 
 
 class GherkinScenario:
