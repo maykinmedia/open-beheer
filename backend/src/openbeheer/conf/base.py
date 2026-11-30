@@ -147,8 +147,8 @@ INSTALLED_APPS = [
     "openbeheer.api",
     "openbeheer.config",
     "openbeheer.health_checks",
-    "openbeheer.catalogi",
-    "openbeheer.services",
+    "openbeheer.zgw.catalogi",
+    "openbeheer.zgw.services",
 ]
 
 _log_requests_via_middleware = config(

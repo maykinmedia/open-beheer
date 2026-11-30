@@ -9,7 +9,7 @@ from drf_spectacular.views import (
 from openbeheer.accounts.api.views import WhoAmIView
 from openbeheer.config.api.views import OIDCInfoView
 from openbeheer.health_checks.api.views import HealthChecksView
-from openbeheer.zaaktype.api.views import (
+from openbeheer.zgw.zaaktype.api import (
     ZaakTypeTemplateListView,
     ZaakTypeTemplateView,
 )
@@ -53,12 +53,14 @@ urlpatterns = [
         name="zaaktypetemplate-detail",
     ),
     # ZTC endpoints
-    path("v1/service/", include("openbeheer.services.urls", namespace="services")),
+    path("v1/service/", include("openbeheer.zgw.services.urls", namespace="services")),
     path(
         "v1/service/<slug:slug>/zaaktypen/",
         include(
             [
-                path("", include("openbeheer.zaaktype.urls", namespace="zaaktypen")),
+                path(
+                    "", include("openbeheer.zgw.zaaktype.urls", namespace="zaaktypen")
+                ),
                 path(
                     "<uuid:zaaktype>/",
                     include(
@@ -66,49 +68,49 @@ urlpatterns = [
                             path(
                                 "besluittypen/",
                                 include(
-                                    "openbeheer.besluittypen.urls",
+                                    "openbeheer.zgw.besluittypen.urls",
                                     namespace="besluittypen",
                                 ),
                             ),
                             path(
                                 "eigenschappen/",
                                 include(
-                                    "openbeheer.eigenschappen.urls",
+                                    "openbeheer.zgw.eigenschappen.urls",
                                     namespace="eigenschappen",
                                 ),
                             ),
                             path(
                                 "resultaattypen/",
                                 include(
-                                    "openbeheer.resultaattypen.urls",
+                                    "openbeheer.zgw.resultaattypen.urls",
                                     namespace="resultaattypen",
                                 ),
                             ),
                             path(
                                 "roltypen/",
                                 include(
-                                    "openbeheer.roltypen.urls",
+                                    "openbeheer.zgw.roltypen.urls",
                                     namespace="roltypen",
                                 ),
                             ),
                             path(
                                 "statustypen/",
                                 include(
-                                    "openbeheer.statustypen.urls",
+                                    "openbeheer.zgw.statustypen.urls",
                                     namespace="statustypen",
                                 ),
                             ),
                             path(
                                 "zaakobjecttypen/",
                                 include(
-                                    "openbeheer.zaakobjecttypen.urls",
+                                    "openbeheer.zgw.zaakobjecttypen.urls",
                                     namespace="zaakobjecttypen",
                                 ),
                             ),
                             path(
                                 "zaaktypeinformatieobjecttypen/",
                                 include(
-                                    "openbeheer.zaaktypeinformatieobjecttypen.urls",
+                                    "openbeheer.zgw.zaaktypeinformatieobjecttypen.urls",
                                     namespace="zaaktype-informatieobjecttypen",
                                 ),
                             ),
@@ -121,16 +123,17 @@ urlpatterns = [
     path(
         "v1/service/<slug:slug>/informatieobjecttypen/",
         include(
-            "openbeheer.informatieobjecttypen.urls", namespace="informatieobjecttypen"
+            "openbeheer.zgw.informatieobjecttypen.urls",
+            namespace="informatieobjecttypen",
         ),
     ),
     path(
         "v1/service/<slug:slug>/catalogi/",
-        include("openbeheer.catalogi.urls", namespace="catalogi"),
+        include("openbeheer.zgw.catalogi.urls", namespace="catalogi"),
     ),
     path(
         "v1/selectielijst/resultaten/",
-        include("openbeheer.resultaten.urls", namespace="resultaten"),
+        include("openbeheer.zgw.resultaten.urls", namespace="resultaten"),
     ),
     # Other endpoints
     path(

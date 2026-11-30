@@ -14,7 +14,7 @@ from openbeheer.types.ztc import (
     ZaakTypeInformatieObjectType,
     ZaakTypeInformatieObjectTypeRequest,
 )
-from openbeheer.zaaktypeinformatieobjecttypen.types import (
+from openbeheer.zgw.zaaktypeinformatieobjecttypen.types import (
     ZaaktypeInformatieobjecttypenGetParametersQuery,
 )
 

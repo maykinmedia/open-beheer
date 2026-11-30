@@ -18,7 +18,7 @@ from openbeheer.types.ztc import (
     ReferentieProces,
     VertrouwelijkheidaanduidingEnum,
 )
-from openbeheer.zaaktype.api.views import ExpandableZaakTypeRequest
+from openbeheer.zgw.zaaktype.api.views import ExpandableZaakTypeRequest
 
 ZAAKTYPE_FIELDSETS: FrontendFieldsets = [
     (
