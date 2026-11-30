@@ -32,18 +32,16 @@ import {
   useNavigation,
   useParams,
 } from "react-router";
-import { API_URL, whoAmI } from "~/api";
-import { Profile } from "~/components";
-import {
-  useCatalogi,
-  useChildRoutes,
-  useCurrentMatch,
-  useService,
-} from "~/hooks";
-import { isAbortError } from "~/lib";
-import { getUUIDFromString } from "~/lib/format/string.ts";
+import { API_URL } from "~/api/request";
+import { getUUIDFromString, isAbortError } from "~/lib/format";
+import { whoAmI } from "~/modules/accounts/api/auth";
+import { Profile } from "~/modules/accounts/components/profile";
+import { useService } from "~/modules/services/hooks/useService";
+import { useCatalogi } from "~/modules/zgw/hooks/useCatalogi.tsx";
 import { components } from "~/types";
 
+import { useChildRoutes } from "./hooks/useChildRoutes";
+import { useCurrentMatch } from "./hooks/useCurrentMatch";
 import "./main.css";
 
 /** Route id to show children for in the sidebar. */
