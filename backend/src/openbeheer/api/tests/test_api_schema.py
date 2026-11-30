@@ -17,7 +17,7 @@ from rest_framework.views import APIView
 
 from openbeheer.api.views import ListView
 from openbeheer.types import OBFieldType, OBOption
-from openbeheer.zaaktype.api.views import ZaakTypeListView
+from openbeheer.zgw.zaaktype.api import ZaakTypeListView
 
 
 def _get_drf_spectacular_schema(view: Callable) -> _SchemaType:

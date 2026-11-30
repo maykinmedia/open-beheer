@@ -80,13 +80,13 @@ from openbeheer.types.ztc import (
     ZaakTypeRequest,
 )
 from openbeheer.utils import camelize
-from openbeheer.zaaktype.constants import (
+from openbeheer.zgw.zaaktype.constants import (
     TEMPLATE_MAPPING,
     ZAAKTYPE_FIELDSETS,
     OptionalZaakType,
     Sjabloon,
 )
-from openbeheer.zaaktype.utils import format_related_resource_error
+from openbeheer.zgw.zaaktype.utils import format_related_resource_error
 
 if TYPE_CHECKING:
     from uuid import UUID
