@@ -20,7 +20,7 @@ class CatalogiChoicesView(VCRAPITestCase):
             slug="tralala-service",
         )
         response = self.client.get(
-            reverse("api:catalogi:choices", kwargs={"slug": "tralala-service"})
+            reverse("api:zgw:catalogi:choices", kwargs={"slug": "tralala-service"})
         )
 
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
@@ -44,7 +44,7 @@ class CatalogiChoicesView(VCRAPITestCase):
         self.addCleanup(lambda: helper.delete_resource(catalogus))
         self.client.force_login(user)
         response = self.client.get(
-            reverse("api:catalogi:choices", kwargs={"slug": "tralala-service"})
+            reverse("api:zgw:catalogi:choices", kwargs={"slug": "tralala-service"})
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
@@ -70,7 +70,7 @@ class CatalogiChoicesView(VCRAPITestCase):
 
         with self.vcr_raises(Timeout):
             response = self.client.get(
-                reverse("api:catalogi:choices", kwargs={"slug": "tralala-service"})
+                reverse("api:zgw:catalogi:choices", kwargs={"slug": "tralala-service"})
             )
 
         self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)

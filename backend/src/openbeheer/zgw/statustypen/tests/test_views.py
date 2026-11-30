@@ -31,7 +31,7 @@ class StatusTypeListViewTests(VCRAPITestCase):
             vertrouwelijkheidaanduiding=VertrouwelijkheidaanduidingEnum.openbaar.value,
         )
         self.endpoint = reverse(
-            "api:statustypen:statustypen-list",
+            "api:zgw:statustypen:statustypen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
@@ -109,7 +109,7 @@ class StatusTypeDetailViewTest(VCRAPITestCase):
         self.statustype = self.helper.create_statustype(zaaktype=self.zaaktype.url)
 
         self.endpoint = reverse(
-            "api:statustypen:statustypen-detail",
+            "api:zgw:statustypen:statustypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,

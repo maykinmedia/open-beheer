@@ -30,7 +30,7 @@ class ZaakTypeInformatieObjectTypeListViewTests(VCRAPITestCase):
 
         calls_during_setup = len(self.cassette.requests) if self.cassette else 0
         endpoint = reverse(
-            "api:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-list",
+            "api:zgw:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": zaaktype.uuid,
@@ -56,7 +56,7 @@ class ZaakTypeInformatieObjectTypeListViewTests(VCRAPITestCase):
 
         self.client.force_login(self.user)
         endpoint = reverse(
-            "api:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-list",
+            "api:zgw:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": zaaktype.uuid,
@@ -79,7 +79,7 @@ class ZaakTypeInformatieObjectTypeListViewTests(VCRAPITestCase):
 
         self.client.force_login(self.user)
         endpoint = reverse(
-            "api:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-list",
+            "api:zgw:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": zaaktype.uuid,
@@ -133,7 +133,7 @@ class ZaakTypeInformatieObjectTypeDetailViewTest(VCRAPITestCase):
     def test_not_authenticated(self):
         calls_during_setup = len(self.cassette.requests) if self.cassette else 0
         endpoint = reverse(
-            "api:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
+            "api:zgw:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
@@ -152,7 +152,7 @@ class ZaakTypeInformatieObjectTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
+            "api:zgw:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
@@ -192,7 +192,7 @@ class ZaakTypeInformatieObjectTypeDetailViewTest(VCRAPITestCase):
         changes = {"richting": "inkomend"}
 
         endpoint = reverse(
-            "api:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
+            "api:zgw:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": zaaktype.uuid,
@@ -219,7 +219,7 @@ class ZaakTypeInformatieObjectTypeDetailViewTest(VCRAPITestCase):
         )
 
         endpoint = reverse(
-            "api:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
+            "api:zgw:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": zaaktype.uuid,
@@ -259,7 +259,7 @@ class ZaakTypeInformatieObjectTypeDetailViewTest(VCRAPITestCase):
         )
 
         endpoint = reverse(
-            "api:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
+            "api:zgw:zaaktype-informatieobjecttypen:zaaktype-informatieobjecttypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": zaaktype.uuid,

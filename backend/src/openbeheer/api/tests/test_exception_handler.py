@@ -5,7 +5,7 @@ from rest_framework.test import APITestCase
 
 class CustomExceptionHandlerTest(APITestCase):
     def test_unauthorised_exception(self):
-        endpoint = reverse("api:services:choices")
+        endpoint = reverse("api:zgw:services:choices")
 
         response = self.client.get(endpoint)
 

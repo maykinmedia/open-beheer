@@ -45,7 +45,7 @@ class ZaakTypePublishViewTest(VCRAPITestCase):
     def test_not_authenticated(self):
         calls_during_setup = len(self.cassette.requests) if self.cassette else 0
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-publish",
+            "api:zgw:zaaktypen:zaaktype-publish",
             kwargs={"slug": "OZ", "uuid": "ec9ebcdb-b652-466d-a651-fdb8ea787487"},
         )
         response = self.client.get(endpoint)
@@ -98,7 +98,7 @@ class ZaakTypePublishViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-publish",
+            "api:zgw:zaaktypen:zaaktype-publish",
             kwargs={"slug": "OZ", "uuid": zaaktype_uuid},
         )
         response = self.client.post(endpoint)
@@ -108,7 +108,7 @@ class ZaakTypePublishViewTest(VCRAPITestCase):
         )
 
         detail_endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype_uuid},
         )
 
@@ -127,7 +127,7 @@ class ZaakTypePublishViewTest(VCRAPITestCase):
         zaaktype_uuid = "542983d2-78fd-11f0-a844-c3f05b711b08"
 
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-publish",
+            "api:zgw:zaaktypen:zaaktype-publish",
             kwargs={"slug": "OZ", "uuid": zaaktype_uuid},
         )
         response = self.client.post(endpoint)
@@ -159,7 +159,7 @@ class ZaakTypePublishViewTest(VCRAPITestCase):
 
         zaaktype_uuid = furl(zaaktype.url).path.segments[-1]
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-publish",
+            "api:zgw:zaaktypen:zaaktype-publish",
             kwargs={"slug": "OZ", "uuid": zaaktype_uuid},
         )
 

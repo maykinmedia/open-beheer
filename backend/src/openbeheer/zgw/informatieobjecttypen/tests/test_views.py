@@ -22,7 +22,7 @@ class InformatieObjectTypeListViewTests(VCRAPITestCase):
         )
         cls.user = UserFactory.create()
         cls.endpoint = reverse(
-            "api:informatieobjecttypen:informatieobjecttypen-list",
+            "api:zgw:informatieobjecttypen:informatieobjecttypen-list",
             kwargs={"slug": "OZ"},
         )
         cls.helper = OpenZaakDataCreationHelper(ztc_service_slug="OZ")
@@ -168,7 +168,7 @@ class InformatieObjectTypeDetailViewTest(VCRAPITestCase):
     def test_not_authenticated(self):
         calls_during_setup = len(self.cassette.requests) if self.cassette else 0
         endpoint = reverse(
-            "api:informatieobjecttypen:informatieobjecttypen-detail",
+            "api:zgw:informatieobjecttypen:informatieobjecttypen-detail",
             kwargs={"slug": "OZ", "uuid": "ec9ebcdb-b652-466d-a651-fdb8ea787487"},
         )
         response = self.client.get(endpoint)
@@ -187,7 +187,7 @@ class InformatieObjectTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:informatieobjecttypen:informatieobjecttypen-detail",
+            "api:zgw:informatieobjecttypen:informatieobjecttypen-detail",
             kwargs={"slug": "OZ", "uuid": iot_uuid},
         )
         response = self.client.get(endpoint)
@@ -241,7 +241,7 @@ class InformatieObjectTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:informatieobjecttypen:informatieobjecttypen-detail",
+            "api:zgw:informatieobjecttypen:informatieobjecttypen-detail",
             kwargs={"slug": "OZ", "uuid": iot_uuid},
         )
 
@@ -275,7 +275,7 @@ class InformatieObjectTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:informatieobjecttypen:informatieobjecttypen-detail",
+            "api:zgw:informatieobjecttypen:informatieobjecttypen-detail",
             kwargs={"slug": "OZ", "uuid": iot_uuid},
         )
 
@@ -327,7 +327,7 @@ class InformatieObjectTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:informatieobjecttypen:informatieobjecttypen-detail",
+            "api:zgw:informatieobjecttypen:informatieobjecttypen-detail",
             kwargs={"slug": "OZ", "uuid": iot_uuid},
         )
 
@@ -350,7 +350,7 @@ class InformatieObjectTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:informatieobjecttypen:informatieobjecttype-publish",
+            "api:zgw:informatieobjecttypen:informatieobjecttype-publish",
             kwargs={"slug": "OZ", "uuid": iot_uuid},
         )
         response = self.client.post(endpoint)
@@ -359,7 +359,7 @@ class InformatieObjectTypeDetailViewTest(VCRAPITestCase):
 
         # Retrieve de IOT to confirm that it's published
         endpoint = reverse(
-            "api:informatieobjecttypen:informatieobjecttypen-detail",
+            "api:zgw:informatieobjecttypen:informatieobjecttypen-detail",
             kwargs={"slug": "OZ", "uuid": iot_uuid},
         )
         response = self.client.get(endpoint)

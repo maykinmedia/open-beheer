@@ -34,7 +34,7 @@ class ZaakObjectTypeListViewTests(VCRAPITestCase):
             vertrouwelijkheidaanduiding=VertrouwelijkheidaanduidingEnum.openbaar.value,
         )
         self.endpoint = reverse(
-            "api:zaakobjecttypen:zaakobjecttypen-list",
+            "api:zgw:zaakobjecttypen:zaakobjecttypen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
@@ -141,7 +141,7 @@ class ZaakObjectTypeDetailViewTest(VCRAPITestCase):
         )
 
         self.endpoint = reverse(
-            "api:zaakobjecttypen:zaakobjecttypen-detail",
+            "api:zgw:zaakobjecttypen:zaakobjecttypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,

@@ -5,7 +5,7 @@ from .api.views import (
     ZaakTypeInformatieobjecttypeListView,
 )
 
-app_name = "api:zaaktype-informatieobjecttypen"
+app_name = "api:zgw:zaaktype-informatieobjecttypen"
 
 urlpatterns = [
     path(

@@ -31,7 +31,7 @@ class EigenschappenListViewTests(VCRAPITestCase):
             vertrouwelijkheidaanduiding=VertrouwelijkheidaanduidingEnum.openbaar.value,
         )
         self.endpoint = reverse(
-            "api:eigenschappen:eigenschappen-list",
+            "api:zgw:eigenschappen:eigenschappen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
@@ -149,7 +149,7 @@ class EigenschappenDetailViewTest(VCRAPITestCase):
         self.eigenschappen = self.helper.create_eigenschap(zaaktype=self.zaaktype.url)
 
         self.endpoint = reverse(
-            "api:eigenschappen:eigenschappen-detail",
+            "api:zgw:eigenschappen:eigenschappen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,

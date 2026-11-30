@@ -31,7 +31,7 @@ class RoltypeListViewTests(VCRAPITestCase):
             vertrouwelijkheidaanduiding=VertrouwelijkheidaanduidingEnum.openbaar.value,
         )
         self.endpoint = reverse(
-            "api:roltypen:roltypen-list",
+            "api:zgw:roltypen:roltypen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
@@ -107,7 +107,7 @@ class RoltypeDetailViewTest(VCRAPITestCase):
         self.roltype = self.helper.create_roltype(zaaktype=self.zaaktype.url)
 
         self.endpoint = reverse(
-            "api:roltypen:roltypen-detail",
+            "api:zgw:roltypen:roltypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,

@@ -51,7 +51,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
     def test_not_authenticated(self):
         calls_during_setup = len(self.cassette.requests) if self.cassette else 0
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": "ec9ebcdb-b652-466d-a651-fdb8ea787487"},
         )
         response = self.client.get(endpoint)
@@ -72,7 +72,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype.uuid},
         )
         response = self.client.get(endpoint)
@@ -124,7 +124,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype_uuid},
         )
         response = self.client.get(endpoint)
@@ -476,7 +476,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
 
         # Now modify the zaaktype
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype_uuid},
         )
         self.client.force_login(self.user)
@@ -541,7 +541,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
 
         # Now modify the zaaktype
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype_uuid},
         )
         self.client.force_login(self.user)
@@ -642,7 +642,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
 
         self.client.force_login(self.user)
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype_uuid},
         )
 
@@ -720,7 +720,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype2_uuid},
         )
         response = self.client.get(endpoint)
@@ -745,7 +745,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
     def test_selectielijst_procestype_options(self):
         zaaktype = self.helper.create_zaaktype()
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype.uuid},
         )
 
@@ -790,7 +790,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
         self.client.force_login(self.user)
 
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype.uuid},
         )
 
@@ -822,7 +822,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
 
         self.client.force_login(self.user)
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype.uuid},
         )
         response = self.client.get(endpoint)
@@ -853,7 +853,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
 
         self.client.force_login(self.user)
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype.uuid},
         )
         response = self.client.get(endpoint)
@@ -885,7 +885,7 @@ class ZaakTypeDetailViewTest(VCRAPITestCase):
 
         self.client.force_login(self.user)
         endpoint = reverse(
-            "api:zaaktypen:zaaktype-detail",
+            "api:zgw:zaaktypen:zaaktype-detail",
             kwargs={"slug": "OZ", "uuid": zaaktype.uuid},
         )
         response = self.client.get(endpoint)

@@ -33,7 +33,7 @@ class ResultaatTypeListViewTests(VCRAPITestCase):
             vertrouwelijkheidaanduiding=VertrouwelijkheidaanduidingEnum.openbaar.value,
         )
         self.endpoint = reverse(
-            "api:resultaattypen:resultaattypen-list",
+            "api:zgw:resultaattypen:resultaattypen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
@@ -119,7 +119,7 @@ class ResultaatTypeDetailViewTest(VCRAPITestCase):
         )
 
         self.endpoint = reverse(
-            "api:resultaattypen:resultaattypen-detail",
+            "api:zgw:resultaattypen:resultaattypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,

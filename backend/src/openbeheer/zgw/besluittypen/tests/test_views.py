@@ -32,7 +32,7 @@ class BesluitTypeListViewTests(VCRAPITestCase):
             vertrouwelijkheidaanduiding=VertrouwelijkheidaanduidingEnum.openbaar.value,
         )
         self.endpoint = reverse(
-            "api:besluittypen:besluittypen-list",
+            "api:zgw:besluittypen:besluittypen-list",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
@@ -159,7 +159,7 @@ class BesluitTypeDetailViewTest(VCRAPITestCase):
         )
 
         self.endpoint = reverse(
-            "api:besluittypen:besluittypen-detail",
+            "api:zgw:besluittypen:besluittypen-detail",
             kwargs={
                 "slug": "OZ",
                 "zaaktype": self.zaaktype.uuid,
