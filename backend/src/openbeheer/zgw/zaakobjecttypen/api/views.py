@@ -12,18 +12,18 @@ from openbeheer.api.views import (
     ListView,
     fetch_one,
 )
-from openbeheer.types import (
+from openbeheer.types import ExternalServiceError
+from openbeheer.zgw.clients import objecttypen_client
+from openbeheer.zgw.types import (
     ExpandableZaakObjectTypeWithUUID,
-    ExternalServiceError,
     ZaakObjectTypeWithUUID,
 )
-from openbeheer.types.objecttypen import ObjectType
-from openbeheer.types.ztc import (
+from openbeheer.zgw.types.objecttypen import ObjectType
+from openbeheer.zgw.types.ztc import (
     PatchedZaakObjectTypeRequest,
     ZaakObjectType,
     ZaakObjectTypeRequest,
 )
-from openbeheer.zgw.clients import objecttypen_client
 
 from ..types import (
     ZaakobjecttypenGetParametersQuery,

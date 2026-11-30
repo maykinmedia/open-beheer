@@ -22,21 +22,21 @@ from openbeheer.api.views import (
     ListView,
     reverse,
 )
-from openbeheer.types import (
+from openbeheer.types import ExternalServiceError
+from openbeheer.utils.decorators import handle_service_errors
+from openbeheer.zgw.types import (
     EigenschapWithUUID,
-    ExternalServiceError,
     ZGWError,
 )
-from openbeheer.types._open_beheer import make_fields_optional
-from openbeheer.types._zgw import InvalidParam
-from openbeheer.types.ztc import (
+from openbeheer.zgw.types._open_beheer import make_fields_optional
+from openbeheer.zgw.types._zgw import InvalidParam
+from openbeheer.zgw.types.ztc import (
     Eigenschap,
     EigenschapRequest,
     EigenschapSpecificatieRequest,
     FormaatEnum,
     PatchedEigenschapRequest,
 )
-from openbeheer.utils.decorators import handle_service_errors
 
 from ..types import (
     EigenschappenGetParametersQuery,

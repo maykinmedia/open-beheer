@@ -3,7 +3,7 @@ from typing import Annotated
 from msgspec import UNSET, Meta, UnsetType
 
 from openbeheer.types import OBPagedQueryParams
-from openbeheer.types.ztc import Richting, Status
+from openbeheer.zgw.types.ztc import Richting, Status
 
 
 class ZaaktypeInformatieobjecttypenGetParametersQuery(

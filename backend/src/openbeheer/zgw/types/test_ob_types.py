@@ -7,8 +7,9 @@ from hypothesis import assume, given, strategies as st  # noqa: F401
 from msgspec import UNSET, Meta, Struct, UnsetType
 from msgspec.json import decode, encode
 
+from openbeheer.zgw.types._open_beheer import camelize, ob_fields_of_type, options
+
 from . import ztc
-from ._open_beheer import camelize, ob_fields_of_type, options
 
 ZTC_DATATYPES = [
     struct

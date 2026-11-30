@@ -8,8 +8,8 @@ from openbeheer.api.views import (
 from openbeheer.types import (
     ExternalServiceError,
 )
-from openbeheer.types._open_beheer import ZaakTypeInformatieObjectTypeWithUUID
-from openbeheer.types.ztc import (
+from openbeheer.zgw.types._open_beheer import ZaakTypeInformatieObjectTypeWithUUID
+from openbeheer.zgw.types.ztc import (
     PatchedZaakTypeInformatieObjectTypeRequest,
     ZaakTypeInformatieObjectType,
     ZaakTypeInformatieObjectTypeRequest,

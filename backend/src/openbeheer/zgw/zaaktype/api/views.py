@@ -36,14 +36,18 @@ from openbeheer.api.views import (
 from openbeheer.clients import iter_pages
 from openbeheer.helpers import retrieve_objecttypen
 from openbeheer.types import (
+    OBField,
+    OBOption,
+    OBPagedQueryParams,
+)
+from openbeheer.utils import camelize
+from openbeheer.zgw.clients import selectielijst_client, ztc_client
+from openbeheer.zgw.types import (
     BesluitTypeWithUUID,
     DetailResponse,
     EigenschapWithUUID,
     FrontendFieldsets,
     InformatieObjectTypeWithUUID,
-    OBField,
-    OBOption,
-    OBPagedQueryParams,
     ResultaatTypeWithUUID,
     RolTypeWithUUID,
     StatusTypeWithUUID,
@@ -51,7 +55,7 @@ from openbeheer.types import (
     ZGWError,
     ZGWResponse,
 )
-from openbeheer.types._open_beheer import (
+from openbeheer.zgw.types._open_beheer import (
     CamelCaseFieldName,
     ExpandableZaakObjectTypeWithUUID,
     ExpandableZaakType,
@@ -64,7 +68,7 @@ from openbeheer.types._open_beheer import (
     fetch_selectielijst_resultaat_options,
     ob_fields_of_type,
 )
-from openbeheer.types.ztc import (
+from openbeheer.zgw.types.ztc import (
     BrondatumArchiefprocedure,
     EigenschapSpecificatie,
     InformatieObjectType,
@@ -75,8 +79,6 @@ from openbeheer.types.ztc import (
     ZaakType,
     ZaakTypeRequest,
 )
-from openbeheer.utils import camelize
-from openbeheer.zgw.clients import selectielijst_client, ztc_client
 from openbeheer.zgw.zaaktype.constants import (
     TEMPLATE_MAPPING,
     ZAAKTYPE_FIELDSETS,

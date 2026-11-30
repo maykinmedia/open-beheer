@@ -5,7 +5,7 @@ from rest_framework import status
 from rest_framework.exceptions import NotAuthenticated
 from rest_framework.views import exception_handler
 
-from openbeheer.types._zgw import ZGWError
+from openbeheer.zgw.types._zgw import ZGWError
 
 
 def unauthorised_exception_handler(exc, context):
