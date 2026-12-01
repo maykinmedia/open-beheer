@@ -11,8 +11,8 @@ import { invariant } from "@maykin-ui/client-common/assert";
 import { JSX, useCallback, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { useNavigation, useParams } from "react-router";
-import { SERVICE_PARAM } from "~/App.tsx";
 import type { Errors } from "~/hooks/useErrors";
+import { SERVICE_PARAM } from "~/modules/services/routes";
 
 export type RelatedObjectDataGridAction<T extends object> =
   | RelatedObjectDataGridCreateAction<T>

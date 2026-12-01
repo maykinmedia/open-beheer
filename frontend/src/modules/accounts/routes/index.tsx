@@ -3,9 +3,6 @@ import { Navigate, RouteObject } from "react-router";
 import { LoginPage, loginAction, loginLoader } from "./login";
 import { logoutLoader } from "./logout";
 
-export * from "./login";
-export * from "./logout";
-
 /**
  * Returns an array of RouteObject objects.
  * @returns RouteObject[]
