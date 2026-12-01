@@ -6,22 +6,25 @@ import App from "~/App.tsx";
  * @returns RouteObject[]
  */
 export async function getRoutes(): Promise<RouteObject[]> {
-  const authRoutes = await import("~/modules/accounts/routes").then(
+  const pAuthRoutes = import("~/modules/accounts/routes").then(
     ({ getRoutes }) => getRoutes(),
   );
-  const zgwRoutes = await import("~/modules/zgw/routes").then(({ getRoutes }) =>
-    getRoutes(),
+
+  const pServiceRoutes = import("~/modules/services/routes").then(
+    ({ getRoutes }) => getRoutes(),
   );
-  const serviceRoutes = await import("~/modules/services/routes").then(
-    ({ getRoutes }) => getRoutes(zgwRoutes),
-  );
+
+  const [authRoutes, ServiceRoutes] = await Promise.all([
+    pAuthRoutes,
+    pServiceRoutes,
+  ]);
 
   return [
     {
       id: "root",
       path: "/",
       element: <App />,
-      children: [...serviceRoutes, ...authRoutes],
+      children: [...authRoutes, ...ServiceRoutes],
     },
   ];
 }
