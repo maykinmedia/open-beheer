@@ -7,9 +7,6 @@ import "./main.css";
 
 async function main() {
   const routes = await import("~/routes").then(({ getRoutes }) => getRoutes());
-
-  console.log(routes);
-
   const router = createBrowserRouter(routes);
 
   const root = document.getElementById("root") as HTMLElement;

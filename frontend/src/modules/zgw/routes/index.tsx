@@ -1,12 +1,11 @@
 import { Navigate, Outlet, RouteObject } from "react-router";
-import { CATALOGUS_PARAM, SIDEBAR_INDEX } from "~/App.tsx";
+import { ZgwSidebar } from "~/modules/zgw/components/sidebar";
+
 import {
   InformatieObjectTypePage,
   informatieobjecttypeLoader,
-} from "~/modules/zgw/routes/informatieobjecttype";
-import { informatieobjecttypeAction } from "~/modules/zgw/routes/informatieobjecttype/informatieobjecttype.action.ts";
-import { zaaktypeAction } from "~/modules/zgw/routes/zaaktype/zaaktype.action.ts";
-
+} from "./informatieobjecttype";
+import { informatieobjecttypeAction } from "./informatieobjecttype/informatieobjecttype.action.ts";
 import {
   InformatieObjectTypeCreatePage,
   informatieobjecttypeCreateAction,
@@ -16,6 +15,7 @@ import {
   informatieobjecttypenLoader,
 } from "./informatieobjecttypen";
 import { ZaaktypePage, zaaktypeLoader } from "./zaaktype";
+import { zaaktypeAction } from "./zaaktype/zaaktype.action.ts";
 import {
   ZaaktypeCreatePage,
   zaaktypeCreateAction,
@@ -23,11 +23,11 @@ import {
 } from "./zaaktypecreate";
 import { ZaaktypenPage, zaaktypenLoader } from "./zaaktypen";
 
-export * from "./zaaktype";
-export * from "./zaaktypecreate";
-export * from "./zaaktypen";
-export * from "./informatieobjecttypen";
-export * from "./informatieobjecttypecreate";
+/** Route id to show children for in the sidebar. */
+export const SIDEBAR_INDEX = "catalogus";
+
+/** Parameter name for the catalogus id in the URL. */
+export const CATALOGUS_PARAM = "catalogusId";
 
 /**
  * Returns an array of RouteObject objects.
@@ -36,9 +36,19 @@ export * from "./informatieobjecttypecreate";
 export async function getRoutes(): Promise<RouteObject[]> {
   return [
     {
+      index: true,
+      element: <Outlet />,
+      handle: {
+        Sidebar: ZgwSidebar,
+      },
+    },
+    {
       id: SIDEBAR_INDEX,
       path: `:${CATALOGUS_PARAM}`,
       element: <Outlet />,
+      handle: {
+        Sidebar: ZgwSidebar,
+      },
       children: [
         {
           index: true,

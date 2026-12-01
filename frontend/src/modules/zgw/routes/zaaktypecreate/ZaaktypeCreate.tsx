@@ -2,9 +2,11 @@ import { FormField, FormValidator, validateForm } from "@maykin-ui/admin-ui";
 import { invariant } from "@maykin-ui/client-common/assert";
 import React, { FormEvent, useCallback, useContext } from "react";
 import { useActionData, useLoaderData, useParams } from "react-router";
-import { CATALOGUS_PARAM, OBContext, SERVICE_PARAM } from "~/App.tsx";
+import { OBContext } from "~/App.tsx";
 import { useSubmitAction } from "~/hooks/useSubmitAction.tsx";
 import { getUUIDFromString } from "~/lib/format";
+import { SERVICE_PARAM } from "~/modules/services/routes";
+import { CATALOGUS_PARAM } from "~/modules/zgw/routes";
 import { components } from "~/types";
 import { CreateView } from "~/views/CreateView";
 

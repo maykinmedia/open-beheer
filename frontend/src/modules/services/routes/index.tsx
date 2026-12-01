@@ -1,18 +1,19 @@
 import { Outlet, RouteObject } from "react-router";
-import { SERVICE_PARAM } from "~/App.tsx";
 
 import { serviceLoader } from "./service";
 
-export * from "./service";
+/** Parameter name for the catalogus id in the URL. */
+export const SERVICE_PARAM = "serviceSlug";
 
 /**
  * Returns an array of RouteObject objects.
- * @param children - Child routes
  * @returns RouteObject[]
  */
-export async function getRoutes(
-  children: RouteObject[] = [],
-): Promise<RouteObject[]> {
+export async function getRoutes(): Promise<RouteObject[]> {
+  const zgwRoutes = await import("~/modules/zgw/routes").then(({ getRoutes }) =>
+    getRoutes(),
+  );
+
   return [
     {
       index: true,
@@ -22,7 +23,7 @@ export async function getRoutes(
       id: "service",
       path: `:${SERVICE_PARAM}`,
       element: <Outlet />,
-      children: children,
+      children: [...zgwRoutes],
     },
   ];
 }
