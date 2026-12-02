@@ -6,8 +6,10 @@ from zgw_consumers.test.factories import ServiceFactory
 
 from openbeheer.accounts.tests.factories import UserFactory
 from openbeheer.config.tests.factories import APIConfigFactory
-from openbeheer.utils.open_zaak_helper.data_creation import OpenZaakDataCreationHelper
 from openbeheer.utils.tests import VCRAPITestCase
+from openbeheer.zgw.utils.open_zaak_helper.data_creation import (
+    OpenZaakDataCreationHelper,
+)
 
 
 class ZaakTypeInformatieObjectTypeListViewTests(VCRAPITestCase):
