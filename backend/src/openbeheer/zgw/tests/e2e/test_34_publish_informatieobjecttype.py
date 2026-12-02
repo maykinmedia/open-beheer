@@ -3,8 +3,10 @@ from playwright.sync_api import Page
 
 from openbeheer.conftest import vcr_overrides
 from openbeheer.utils.gherkin_e2e import GherkinRunner
-from openbeheer.utils.open_zaak_helper.data_creation import OpenZaakDataCreationHelper
 from openbeheer.utils.tests import matcher_query_without_datum_geldigheid
+from openbeheer.zgw.utils.open_zaak_helper.data_creation import (
+    OpenZaakDataCreationHelper,
+)
 
 
 @pytest.mark.e2e

@@ -5,10 +5,12 @@ from zgw_consumers.constants import APITypes
 from zgw_consumers.test.factories import ServiceFactory
 
 from openbeheer.accounts.tests.factories import UserFactory
-from openbeheer.utils.open_zaak_helper.data_creation import OpenZaakDataCreationHelper
 from openbeheer.utils.tests import VCRAPITestCase
 from openbeheer.zgw.clients import ztc_client
 from openbeheer.zgw.types.ztc import VertrouwelijkheidaanduidingEnum
+from openbeheer.zgw.utils.open_zaak_helper.data_creation import (
+    OpenZaakDataCreationHelper,
+)
 
 
 class BesluitTypeListViewTests(VCRAPITestCase):
