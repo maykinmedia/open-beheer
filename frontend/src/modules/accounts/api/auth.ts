@@ -1,6 +1,6 @@
 import { cacheDelete } from "@maykin-ui/client-common";
 import { request } from "~/api/request.ts";
-import { components } from "~/types";
+import { User } from "~/types";
 
 import { OidcInfoType } from "./types.d";
 
@@ -35,7 +35,7 @@ const CACHE_KEY_WHOAMI = "whoAmI";
  * API call to get the current logged-in user.
  */
 export async function whoAmI(signal?: AbortSignal) {
-  return request<components["schemas"]["User"]>(
+  return request<User>(
     "GET",
     "/whoami/",
     undefined,

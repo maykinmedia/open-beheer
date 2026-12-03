@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { isAbortError } from "~/lib/format";
-import { components } from "~/types";
+import { User, components } from "~/types";
 
 import { getServiceChoices } from "../api/service";
 
@@ -8,7 +8,7 @@ import { getServiceChoices } from "../api/service";
  * Returns the first available service.
  * @param user - Only fetch if truthy.
  */
-export function useService(user: components["schemas"]["User"] | null) {
+export function useService(user: User | null) {
   const [service, setService] = useState<
     components["schemas"]["OBOption_str_"] | null
   >(null);

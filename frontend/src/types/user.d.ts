@@ -1,7 +1,3 @@
-export type User = {
-  pk: number;
-  username: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-};
+import { components } from "~/types/apiOverrides.ts";
+
+export type User = components["schemas"]["User"];
