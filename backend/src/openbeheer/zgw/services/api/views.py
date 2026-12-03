@@ -1,13 +1,9 @@
 from django.utils.translation import gettext_lazy as _
 
 from drf_spectacular.utils import extend_schema, extend_schema_view
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.request import Request
-from rest_framework.response import Response
 from zgw_consumers.constants import APITypes
-from zgw_consumers.models import Service
 
-from openbeheer.api.views import MsgspecAPIView
+from openbeheer.services.api.views import BaseServiceChoicesView
 from openbeheer.types import OBOption
 
 
@@ -22,13 +18,5 @@ from openbeheer.types import OBOption
         responses={"200": list[OBOption[str]]},
     )
 )
-class ServiceChoicesView(MsgspecAPIView):
-    permission_classes = [IsAuthenticated]
-
-    def get(self, request: Request) -> Response:
-        services = Service.objects.filter(api_type=APITypes.ztc)
-
-        data = [
-            OBOption(label=service.label, value=service.slug) for service in services
-        ]
-        return Response(data)
+class ServiceChoicesView(BaseServiceChoicesView):
+    api_types = (APITypes.ztc,)
