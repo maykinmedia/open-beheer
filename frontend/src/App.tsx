@@ -25,8 +25,8 @@ import { useSidebar } from "~/hooks/useSidebar.tsx";
 import { isAbortError } from "~/lib/format";
 import { whoAmI } from "~/modules/accounts/api/auth";
 import { Profile } from "~/modules/accounts/components/profile";
-import { useService } from "~/modules/services/hooks/useService";
 import { useCatalogi } from "~/modules/zgw/hooks/useCatalogi.tsx";
+import { useService } from "~/modules/zgw/hooks/useService.ts";
 import { User, components } from "~/types";
 
 import { useCurrentMatch } from "./hooks/useCurrentMatch";

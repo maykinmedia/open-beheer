@@ -10,21 +10,18 @@ export async function getRoutes(): Promise<RouteObject[]> {
     ({ getRoutes }) => getRoutes(),
   );
 
-  const pServiceRoutes = import("~/modules/services/routes").then(
-    ({ getRoutes }) => getRoutes(),
+  const pZgwRoutes = import("~/modules/zgw/routes").then(({ getRoutes }) =>
+    getRoutes(),
   );
 
-  const [authRoutes, ServiceRoutes] = await Promise.all([
-    pAuthRoutes,
-    pServiceRoutes,
-  ]);
+  const [authRoutes, ZgwRoutes] = await Promise.all([pAuthRoutes, pZgwRoutes]);
 
   return [
     {
       id: "root",
       path: "/",
       element: <App />,
-      children: [...authRoutes, ...ServiceRoutes],
+      children: [...authRoutes, ...ZgwRoutes],
     },
   ];
 }

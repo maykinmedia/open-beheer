@@ -7,15 +7,15 @@ import {
 import { API_BASE_URL } from "~/api/request";
 import { getUUIDFromString } from "~/lib/format";
 import { FIXTURE_USER } from "~/modules/accounts/fixtures/user";
-import {
-  FIXTURE_SERVICE_CHOICE,
-  FIXTURE_SERVICE_CHOICES,
-} from "~/modules/services/fixtures/service";
 
 import {
   FIXTURE_CATALOGI_CHOICE,
   FIXTURE_CATALOGI_CHOICES,
 } from "../../fixtures/catalogi";
+import {
+  FIXTURE_SERVICE_CHOICE,
+  FIXTURE_SERVICE_CHOICES,
+} from "../../fixtures/service";
 import { FIXTURE_TEMPLATES } from "../../fixtures/template";
 import FIXTURE_ZAAKTYPEN from "../../fixtures/zaaktype";
 import { ZaaktypeCreatePage as ZaaktypeCreatePageComponent } from "./";
