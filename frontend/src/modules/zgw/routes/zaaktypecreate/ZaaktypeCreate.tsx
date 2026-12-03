@@ -2,12 +2,12 @@ import { FormField, FormValidator, validateForm } from "@maykin-ui/admin-ui";
 import { invariant } from "@maykin-ui/client-common/assert";
 import React, { FormEvent, useCallback, useContext } from "react";
 import { useActionData, useLoaderData, useParams } from "react-router";
-import { OBContext } from "~/App.tsx";
 import { useSubmitAction } from "~/hooks/useSubmitAction.tsx";
 import { getUUIDFromString } from "~/lib/format";
 import { components } from "~/types";
 import { CreateView } from "~/views/CreateView";
 
+import { ZgwContext } from "../../contexts/ZgwContext.ts";
 import { ZAAKTYPE_CREATE_BASE_FIELDS } from "../../lib/zaaktype";
 import { CATALOGUS_PARAM, SERVICE_PARAM } from "../index.tsx";
 import type {
@@ -22,14 +22,14 @@ type ZaaktypeTemplate =
   };
 
 export function ZaaktypeCreatePage() {
-  const obContext = useContext(OBContext);
+  const zgwContext = useContext(ZgwContext);
   const { results } = useLoaderData<ZaaktypeCreateLoaderData>();
 
   const submitAction = useSubmitAction<ZaakTypeCreateAction>(false);
   const params = useParams();
   const serviceSlug = params[SERVICE_PARAM];
   const catalogusUUID = params[CATALOGUS_PARAM];
-  const catalogusURL = obContext.catalogiChoices.find(
+  const catalogusURL = zgwContext.catalogiChoices.find(
     (c) => getUUIDFromString(c.value) === catalogusUUID,
   )?.value;
 

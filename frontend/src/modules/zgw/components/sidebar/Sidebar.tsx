@@ -10,7 +10,6 @@ import { string2Title } from "@maykin-ui/client-common";
 import { useEffect, useMemo, useState } from "react";
 import { RouteObject, useMatches, useNavigate, useParams } from "react-router";
 import { useChildRoutes } from "~/hooks/useChildRoutes.ts";
-import { useCurrentMatch } from "~/hooks/useCurrentMatch.ts";
 import { getUUIDFromString, isAbortError } from "~/lib/format";
 import { whoAmI } from "~/modules/accounts/api/auth.ts";
 import { User } from "~/types";
@@ -24,7 +23,6 @@ export function ZgwSidebar() {
   const navigate = useNavigate();
   const params = useParams();
   const matches = useMatches();
-  const currentMatch = useCurrentMatch();
   const childRoutes = useChildRoutes(SIDEBAR_INDEX);
   const { service } = useService(user);
   const { catalogiChoices, handleCatalogusChange, selectedCatalogusId } =
@@ -32,14 +30,8 @@ export function ZgwSidebar() {
 
   const serviceSlug = params[SERVICE_PARAM];
 
-  // Determine whether we should render the base UI.
-  const currentMatchHandle = currentMatch.handle as
-    Record<string, unknown> | undefined;
-  const hideUi = currentMatchHandle?.hideUi;
-
+  // Can't use ObContext.user here as we're outside the context provider.
   useEffect(() => {
-    if (hideUi) return;
-
     const controller = new AbortController();
 
     const fetchUser = async () => {
@@ -63,14 +55,14 @@ export function ZgwSidebar() {
       controller.abort();
       setUser(null);
     };
-  }, [hideUi]);
+  }, []);
 
   /**
    * The sidebar navigation items.
    */
   const sidebarItems = useMemo(() => {
     // Page with no child routes should not show sidebar.
-    if (hideUi || !childRoutes.length) {
+    if (!childRoutes.length) {
       return [];
     }
 
@@ -107,7 +99,6 @@ export function ZgwSidebar() {
       ...items,
     ];
   }, [
-    hideUi,
     childRoutes,
     matches,
     string2Title,

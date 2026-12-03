@@ -1,6 +1,7 @@
 import { Navigate, Outlet, RouteObject } from "react-router";
-import { ZgwSidebar } from "~/modules/zgw/components/sidebar";
 
+import Module from "../Module";
+import { ZgwSidebar } from "../components/sidebar";
 import {
   InformatieObjectTypePage,
   informatieobjecttypeLoader,
@@ -46,7 +47,7 @@ export async function getRoutes(): Promise<RouteObject[]> {
     {
       id: "service",
       path: `:${SERVICE_PARAM}`,
-      element: <Outlet />,
+      element: <Module />,
       children: [
         {
           index: true,
