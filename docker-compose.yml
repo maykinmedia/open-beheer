@@ -44,7 +44,7 @@ services:
       - TWO_FACTOR_FORCE_OTP_ADMIN=False
       - TWO_FACTOR_PATCH_ADMIN=False
       - MYKN_API_URL=http://localhost:9000
-      - MYKN_API_PATH=/api/v1
+      - MYKN_API_PATH=/api/v2
     depends_on:
       - db
       - redis
