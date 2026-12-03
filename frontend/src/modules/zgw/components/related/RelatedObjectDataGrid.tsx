@@ -12,7 +12,8 @@ import { JSX, useCallback, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { useNavigation, useParams } from "react-router";
 import type { Errors } from "~/hooks/useErrors";
-import { SERVICE_PARAM } from "~/modules/services/routes";
+
+import { SERVICE_PARAM } from "../../routes";
 
 export type RelatedObjectDataGridAction<T extends object> =
   | RelatedObjectDataGridCreateAction<T>

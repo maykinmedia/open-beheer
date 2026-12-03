@@ -13,12 +13,11 @@ import { useChildRoutes } from "~/hooks/useChildRoutes.ts";
 import { useCurrentMatch } from "~/hooks/useCurrentMatch.ts";
 import { getUUIDFromString, isAbortError } from "~/lib/format";
 import { whoAmI } from "~/modules/accounts/api/auth.ts";
-import { SERVICE_PARAM } from "~/modules/services/routes";
 import { User } from "~/types";
 
-import { useService } from "../../../services/hooks/useService.ts";
 import { useCatalogi } from "../../hooks/useCatalogi.tsx";
-import { SIDEBAR_INDEX } from "../../routes";
+import { useService } from "../../hooks/useService.ts";
+import { SERVICE_PARAM, SIDEBAR_INDEX } from "../../routes";
 
 export function ZgwSidebar() {
   const [user, setUser] = useState<User | null>(null);

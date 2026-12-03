@@ -14,6 +14,7 @@ import {
   InformatieObjectTypenPage,
   informatieobjecttypenLoader,
 } from "./informatieobjecttypen";
+import { serviceLoader } from "./service/service.loader.ts";
 import { ZaaktypePage, zaaktypeLoader } from "./zaaktype";
 import { zaaktypeAction } from "./zaaktype/zaaktype.action.ts";
 import {
@@ -27,6 +28,9 @@ import { ZaaktypenPage, zaaktypenLoader } from "./zaaktypen";
 export const SIDEBAR_INDEX = "catalogus";
 
 /** Parameter name for the catalogus id in the URL. */
+export const SERVICE_PARAM = "serviceSlug";
+
+/** Parameter name for the catalogus id in the URL. */
 export const CATALOGUS_PARAM = "catalogusId";
 
 /**
@@ -37,88 +41,101 @@ export async function getRoutes(): Promise<RouteObject[]> {
   return [
     {
       index: true,
-      element: <Outlet />,
-      handle: {
-        Sidebar: ZgwSidebar,
-      },
+      loader: serviceLoader,
     },
     {
-      id: SIDEBAR_INDEX,
-      path: `:${CATALOGUS_PARAM}`,
+      id: "service",
+      path: `:${SERVICE_PARAM}`,
       element: <Outlet />,
-      handle: {
-        Sidebar: ZgwSidebar,
-      },
       children: [
         {
           index: true,
-          element: <Navigate to="zaaktypen" replace={true} />,
+          element: <Outlet />,
+          handle: {
+            Sidebar: ZgwSidebar,
+          },
         },
         {
-          id: "zaaktypen",
-          path: "zaaktypen",
+          id: SIDEBAR_INDEX,
+          path: `:${CATALOGUS_PARAM}`,
           element: <Outlet />,
+          handle: {
+            Sidebar: ZgwSidebar,
+          },
           children: [
             {
               index: true,
-              element: <ZaaktypenPage />,
-              loader: zaaktypenLoader,
+              element: <Navigate to="zaaktypen" replace={true} />,
             },
             {
-              id: "create-zaaktype",
-              path: "create",
-              element: <ZaaktypeCreatePage />,
-              loader: zaaktypeCreateLoader,
-              action: zaaktypeCreateAction,
-            },
-            {
-              id: "zaaktype",
-              path: ":zaaktypeUUID",
-              element: <ZaaktypePage />,
-              action: zaaktypeAction,
-              loader: zaaktypeLoader,
-              shouldRevalidate: ({ currentUrl, nextUrl }) => {
-                const baseCurrent =
-                  currentUrl.origin + currentUrl.pathname + currentUrl.search;
-                const baseNext =
-                  nextUrl.origin + nextUrl.pathname + nextUrl.search;
+              id: "zaaktypen",
+              path: "zaaktypen",
+              element: <Outlet />,
+              children: [
+                {
+                  index: true,
+                  element: <ZaaktypenPage />,
+                  loader: zaaktypenLoader,
+                },
+                {
+                  id: "create-zaaktype",
+                  path: "create",
+                  element: <ZaaktypeCreatePage />,
+                  loader: zaaktypeCreateLoader,
+                  action: zaaktypeCreateAction,
+                },
+                {
+                  id: "zaaktype",
+                  path: ":zaaktypeUUID",
+                  element: <ZaaktypePage />,
+                  action: zaaktypeAction,
+                  loader: zaaktypeLoader,
+                  shouldRevalidate: ({ currentUrl, nextUrl }) => {
+                    const baseCurrent =
+                      currentUrl.origin +
+                      currentUrl.pathname +
+                      currentUrl.search;
+                    const baseNext =
+                      nextUrl.origin + nextUrl.pathname + nextUrl.search;
 
-                // If base is the same but hash differs, do NOT revalidate
-                if (
-                  baseCurrent === baseNext &&
-                  currentUrl.hash !== nextUrl.hash
-                ) {
-                  return false;
-                }
+                    // If base is the same but hash differs, do NOT revalidate
+                    if (
+                      baseCurrent === baseNext &&
+                      currentUrl.hash !== nextUrl.hash
+                    ) {
+                      return false;
+                    }
 
-                // Otherwise, revalidate
-                return true;
-              },
-            },
-          ],
-        },
-        {
-          id: "informatieobjecttypen",
-          path: "informatieobjecttypen",
-          element: <Outlet />,
-          children: [
-            {
-              index: true,
-              element: <InformatieObjectTypenPage />,
-              loader: informatieobjecttypenLoader,
+                    // Otherwise, revalidate
+                    return true;
+                  },
+                },
+              ],
             },
             {
-              id: "create-informatieobjecttype",
-              path: "create",
-              element: <InformatieObjectTypeCreatePage />,
-              action: informatieobjecttypeCreateAction,
-            },
-            {
-              id: "informatieobjecttype",
-              path: ":informatieobjecttypeUUID",
-              element: <InformatieObjectTypePage />,
-              action: informatieobjecttypeAction,
-              loader: informatieobjecttypeLoader,
+              id: "informatieobjecttypen",
+              path: "informatieobjecttypen",
+              element: <Outlet />,
+              children: [
+                {
+                  index: true,
+                  element: <InformatieObjectTypenPage />,
+                  loader: informatieobjecttypenLoader,
+                },
+                {
+                  id: "create-informatieobjecttype",
+                  path: "create",
+                  element: <InformatieObjectTypeCreatePage />,
+                  action: informatieobjecttypeCreateAction,
+                },
+                {
+                  id: "informatieobjecttype",
+                  path: ":informatieobjecttypeUUID",
+                  element: <InformatieObjectTypePage />,
+                  action: informatieobjecttypeAction,
+                  loader: informatieobjecttypeLoader,
+                },
+              ],
             },
           ],
         },

@@ -5,12 +5,11 @@ import { useActionData, useLoaderData, useParams } from "react-router";
 import { OBContext } from "~/App.tsx";
 import { useSubmitAction } from "~/hooks/useSubmitAction.tsx";
 import { getUUIDFromString } from "~/lib/format";
-import { SERVICE_PARAM } from "~/modules/services/routes";
-import { CATALOGUS_PARAM } from "~/modules/zgw/routes";
 import { components } from "~/types";
 import { CreateView } from "~/views/CreateView";
 
 import { ZAAKTYPE_CREATE_BASE_FIELDS } from "../../lib/zaaktype";
+import { CATALOGUS_PARAM, SERVICE_PARAM } from "../index.tsx";
 import type {
   ZaakTypeCreateAction,
   ZaaktypeCreateActionPayload,

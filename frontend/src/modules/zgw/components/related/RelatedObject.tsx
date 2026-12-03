@@ -1,9 +1,9 @@
 import { FieldSet, TypedField, fields2TypedFields } from "@maykin-ui/admin-ui";
 import { invariant } from "@maykin-ui/client-common/assert";
 import { useParams } from "react-router";
-import { SERVICE_PARAM } from "~/modules/services/routes";
 import type { ExpandItemKeys, RelatedObject } from "~/types";
 
+import { SERVICE_PARAM } from "../../routes";
 import type { TargetType } from "../../routes/zaaktype/tabs/types";
 import {
   DEFAULT_ALLOWED_FIELDS,
