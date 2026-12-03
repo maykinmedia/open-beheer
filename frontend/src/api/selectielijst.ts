@@ -1,4 +1,4 @@
-import { request } from "~/api/request.ts";
+import { zgwRequest } from "~/api/zgw";
 import { components } from "~/types";
 
 /**
@@ -14,7 +14,7 @@ export const getResultaatByUrl = (
   const controller = new AbortController();
   const signal = controller.signal;
 
-  const response = request<components["schemas"]["LAXResultaat"]>(
+  const response = zgwRequest<components["schemas"]["LAXResultaat"]>(
     "GET",
     `/selectielijst/resultaten/`,
     { url },

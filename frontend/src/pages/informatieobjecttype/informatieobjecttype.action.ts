@@ -1,5 +1,5 @@
 import { ActionFunctionArgs, Params, redirect } from "react-router";
-import { request } from "~/api";
+import { zgwRequest } from "~/api/zgw";
 import { TypedAction } from "~/hooks/useSubmitAction";
 import { components } from "~/types";
 
@@ -44,7 +44,7 @@ export async function updateInformatieObjectTypeVersion(
 
   if (informatieobjecttype) {
     try {
-      await request<PatchedBackendIOT>(
+      await zgwRequest<PatchedBackendIOT>(
         "PATCH",
         `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/`,
         {},
@@ -67,13 +67,13 @@ export async function updateAndPublishInformatieObjectTypeVersion(
   const informatieobjecttype = action.payload as PatchedBackendIOT;
 
   try {
-    await request(
+    await zgwRequest(
       "PATCH",
       `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/`,
       {},
       informatieobjecttype,
     );
-    await request(
+    await zgwRequest(
       "POST",
       `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/publish/`,
       {},
@@ -89,7 +89,7 @@ export async function updateAndPublishInformatieObjectTypeVersion(
 
 export async function publishInformatieObjectTypeVersion(params: Params) {
   try {
-    await request(
+    await zgwRequest(
       "POST",
       `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/publish/`,
       {},

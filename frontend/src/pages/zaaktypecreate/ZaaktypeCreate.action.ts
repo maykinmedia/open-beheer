@@ -1,5 +1,5 @@
 import { ActionFunctionArgs, redirect } from "react-router";
-import { request } from "~/api";
+import { zgwRequest } from "~/api/zgw";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
 import { PartialDeep, getZaaktypeUUID } from "~/lib";
 import { getUUIDFromString } from "~/lib/format/string.ts";
@@ -45,7 +45,7 @@ async function createZaaktypeAction(actionFunctionArgs: {
   const payload = data.payload as ZaaktypeCreateActionPayload;
 
   try {
-    const data = (await request(
+    const data = (await zgwRequest(
       "POST",
       `/service/${payload.serviceSlug}/zaaktypen/`,
       {},

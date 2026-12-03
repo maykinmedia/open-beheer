@@ -1,5 +1,5 @@
 import { LoaderFunctionArgs } from "react-router";
-import { request } from "~/api";
+import { zgwRequest } from "~/api/zgw";
 import { loginRequired } from "~/loaders/loginRequired.loader.ts";
 import { components } from "~/types";
 
@@ -15,7 +15,7 @@ export const informatieobjecttypeLoader = loginRequired(
     loaderFunctionArgs: LoaderFunctionArgs,
   ): Promise<InformatieObjectTypeLoaderData> => {
     const { params } = loaderFunctionArgs;
-    return await request<
+    return await zgwRequest<
       components["schemas"]["DetailResponseWithoutVersions_InformatieObjectType_"]
     >(
       "GET",

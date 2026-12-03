@@ -1,5 +1,5 @@
-import { request } from "~/api/request.ts";
 import { ListResponse } from "~/api/types";
+import { zgwRequest } from "~/api/zgw";
 import { components } from "~/types";
 
 export const getZaaktype = ({
@@ -15,7 +15,7 @@ export const getZaaktype = ({
   const controller = new AbortController();
   const signal = controller.signal;
 
-  const response = request<
+  const response = zgwRequest<
     components["schemas"]["DetailResponse_ExpandableZaakType_"]
   >(
     "GET",
@@ -57,7 +57,7 @@ export const getZaaktypen = async ({
     params.set("omschrijving__icontains", omschrijving);
   }
 
-  const response = await request<
+  const response = await zgwRequest<
     ListResponse<components["schemas"]["ZaakTypeSummary"]>
   >("GET", `/service/${serviceSlug}/zaaktypen/`, params);
   return { ...response };

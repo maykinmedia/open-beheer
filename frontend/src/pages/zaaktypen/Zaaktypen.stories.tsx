@@ -29,7 +29,7 @@ export const ZaaktypenPage: Story = {
           PathParams,
           DefaultBodyType,
           ListResponse<components["schemas"]["ZaakTypeSummary"]>
-        >(`${API_BASE_URL}/service/open-zaak-catalogi-api/zaaktypen/`, () =>
+        >(`${API_BASE_URL}/zgw/service/open-zaak-catalogi-api/zaaktypen/`, () =>
           HttpResponse.json({
             fields: FIXTURE_ZAAKTYPEN_FIELDS,
             pagination: {

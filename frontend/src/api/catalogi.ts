@@ -1,5 +1,5 @@
 import { cacheMemo } from "@maykin-ui/client-common";
-import { request } from "~/api/request.ts";
+import { zgwRequest } from "~/api/zgw";
 import { components } from "~/types";
 
 /**
@@ -9,7 +9,7 @@ import { components } from "~/types";
 export async function getCatalogiChoices(slug: string, signal?: AbortSignal) {
   return cacheMemo(
     "getCatalogiChoices",
-    request<components["schemas"]["OBOption_str_"][]>,
+    zgwRequest<components["schemas"]["OBOption_str_"][]>,
     [
       "GET",
       `/service/${slug}/catalogi/choices/`,

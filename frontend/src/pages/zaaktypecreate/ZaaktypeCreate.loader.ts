@@ -1,4 +1,4 @@
-import { request } from "~/api";
+import { zgwRequest } from "~/api/zgw";
 import { loginRequired } from "~/loaders/loginRequired.loader.ts";
 import { components } from "~/types";
 
@@ -11,7 +11,7 @@ export type ZaaktypeCreateLoaderData =
  */
 export const zaaktypeCreateLoader = loginRequired(
   async (): Promise<ZaaktypeCreateLoaderData> => {
-    return await request<
+    return await zgwRequest<
       components["schemas"]["ZGWResponse_Sjabloon_OptionalExpandableZaakTypeRequest_"]
     >("GET", `/template/zaaktype/`);
   },

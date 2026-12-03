@@ -1,5 +1,5 @@
 import { LoaderFunctionArgs } from "react-router";
-import { request } from "~/api";
+import { zgwRequest } from "~/api/zgw";
 import { loginRequired } from "~/loaders/loginRequired.loader.ts";
 import { components } from "~/types";
 
@@ -15,7 +15,7 @@ export const zaaktypeLoader = loginRequired(
     loaderFunctionArgs: LoaderFunctionArgs,
   ): Promise<ZaaktypeLoaderData> => {
     const { params } = loaderFunctionArgs;
-    return await request<
+    return await zgwRequest<
       components["schemas"]["DetailResponse_ExpandableZaakType_"]
     >(
       "GET",
