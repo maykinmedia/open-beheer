@@ -13,7 +13,6 @@ import "@maykin-ui/admin-ui/style";
 import {
   Fragment,
   MouseEventHandler,
-  createContext,
   useCallback,
   useEffect,
   useMemo,
@@ -25,20 +24,11 @@ import { useSidebar } from "~/hooks/useSidebar.tsx";
 import { isAbortError } from "~/lib/format";
 import { whoAmI } from "~/modules/accounts/api/auth";
 import { Profile } from "~/modules/accounts/components/profile";
-import { useCatalogi } from "~/modules/zgw/hooks/useCatalogi.tsx";
-import { useService } from "~/modules/zgw/hooks/useService.ts";
-import { User, components } from "~/types";
+import { User } from "~/types";
 
+import { OBContext } from "./contexts/ObContext";
 import { useCurrentMatch } from "./hooks/useCurrentMatch";
 import "./main.css";
-
-type OBContext = {
-  catalogiChoices: components["schemas"]["list_OBOption_str_"];
-};
-
-export const OBContext = createContext<OBContext>({
-  catalogiChoices: [],
-});
 
 /** The base origin for all API requests. */
 export const STATIC_URL =
@@ -53,9 +43,6 @@ function App() {
   const navigate = useNavigate();
   const { state } = useNavigation();
   const currentMatch = useCurrentMatch();
-  const { service } = useService(user);
-  const { catalogiChoices } = useCatalogi(service);
-
   const sidebar = useSidebar();
 
   // Determine whether we should render the base UI.
@@ -130,7 +117,7 @@ function App() {
   return (
     <BaseTemplate
       primaryNavigationItems={primaryNavigationItems}
-      slotSidebar={sidebar}
+      slotSidebar={!hideUi ? sidebar : null}
       grid={!hideUi}
     >
       <ConfigContext.Provider
@@ -140,7 +127,7 @@ function App() {
           templatesGrid: false,
         }}
       >
-        <OBContext.Provider value={{ catalogiChoices }}>
+        <OBContext.Provider value={{ user }}>
           <Outlet />
         </OBContext.Provider>
       </ConfigContext.Provider>

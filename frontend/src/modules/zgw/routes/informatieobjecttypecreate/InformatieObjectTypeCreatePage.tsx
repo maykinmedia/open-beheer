@@ -2,12 +2,12 @@ import { FormField } from "@maykin-ui/admin-ui";
 import { invariant } from "@maykin-ui/client-common/assert";
 import { FormEvent, useContext } from "react";
 import { useParams } from "react-router";
-import { OBContext } from "~/App.tsx";
 import { useSubmitAction } from "~/hooks/useSubmitAction.tsx";
 import { getUUIDFromString } from "~/lib/format";
 import { CATALOGUS_PARAM } from "~/modules/zgw/routes";
 import { CreateView, TemplateBase } from "~/views/CreateView";
 
+import { ZgwContext } from "../../contexts/ZgwContext.ts";
 import {
   InformatieObjectTypeCreateAction,
   InformatieObjectTypeCreateActionPayload,
@@ -31,11 +31,11 @@ export const INFORMATIEOBJECTTYPE_CREATE_BASE_FIELDS: FormField[] = [
 ];
 
 export function InformatieObjectTypeCreatePage() {
-  const obContext = useContext(OBContext);
+  const zgwContext = useContext(ZgwContext);
   const params = useParams();
   const submitAction = useSubmitAction<InformatieObjectTypeCreateAction>(false);
 
-  const catalogusUrl = obContext.catalogiChoices.find(
+  const catalogusUrl = zgwContext.catalogiChoices.find(
     (c) => getUUIDFromString(c.value) === params[CATALOGUS_PARAM],
   )?.value;
 
