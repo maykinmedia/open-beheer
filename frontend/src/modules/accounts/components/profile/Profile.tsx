@@ -14,10 +14,10 @@ import {
 import React from "react";
 import { NavLink } from "react-router";
 import { formatUser } from "~/lib/format";
-import { components } from "~/types";
+import { User } from "~/types";
 
 type ProfileProps = {
-  user: components["schemas"]["User"] | null;
+  user: User | null;
 };
 
 export const Profile: React.FC<ProfileProps> = ({ user }) => {

@@ -14,18 +14,20 @@ import {
   Fragment,
   MouseEventHandler,
   createContext,
-  use,
   useCallback,
+  useEffect,
   useMemo,
+  useState,
 } from "react";
 import { Outlet, useLocation, useNavigate, useNavigation } from "react-router";
 import { API_URL } from "~/api/request";
 import { useSidebar } from "~/hooks/useSidebar.tsx";
+import { isAbortError } from "~/lib/format";
 import { whoAmI } from "~/modules/accounts/api/auth";
 import { Profile } from "~/modules/accounts/components/profile";
 import { useService } from "~/modules/services/hooks/useService";
 import { useCatalogi } from "~/modules/zgw/hooks/useCatalogi.tsx";
-import { components } from "~/types";
+import { User, components } from "~/types";
 
 import { useCurrentMatch } from "./hooks/useCurrentMatch";
 import "./main.css";
@@ -42,14 +44,11 @@ export const OBContext = createContext<OBContext>({
 export const STATIC_URL =
   import.meta.env.MYKN_STATIC_URL || API_URL + "/static";
 
-// Promise for user.
-const pUser = whoAmI();
-
 /**
  * This component serves as the entry point for the React app and renders the main UI structure.
  */
 function App() {
-  const user = use(pUser);
+  const [user, setUser] = useState<User | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { state } = useNavigation();
@@ -63,6 +62,34 @@ function App() {
   const currentMatchHandle = currentMatch.handle as
     Record<string, unknown> | undefined;
   const hideUi = currentMatchHandle?.hideUi;
+
+  useEffect(() => {
+    if (hideUi) return;
+
+    const controller = new AbortController();
+
+    const fetchUser = async () => {
+      try {
+        const currentUser = await whoAmI(controller.signal);
+        setUser(currentUser);
+      } catch (error) {
+        if (isAbortError(error)) return;
+
+        // Nog logged in.
+        if (error instanceof Response && error.status === 403) {
+          return navigate("/login");
+        }
+        console.error("Failed to fetch user:", error);
+      }
+    };
+
+    void fetchUser();
+
+    return () => {
+      controller.abort();
+      setUser(null);
+    };
+  }, [hideUi]);
 
   /**
    * The primary navigation items.

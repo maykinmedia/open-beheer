@@ -1,9 +1,6 @@
-import { components } from "~/types";
+import { User } from "~/types";
 
-export function formatUser(
-  user: components["schemas"]["User"],
-  { showUsername = true } = {},
-) {
+export function formatUser(user: User, { showUsername = true } = {}) {
   let displayName = "";
   if (!user) return displayName;
   if (!user.firstName && !user.lastName) return user.username;

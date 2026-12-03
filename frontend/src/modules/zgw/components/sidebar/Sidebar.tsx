@@ -7,23 +7,21 @@ import {
   ToolbarItem,
 } from "@maykin-ui/admin-ui";
 import { string2Title } from "@maykin-ui/client-common";
-import { use, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { RouteObject, useMatches, useNavigate, useParams } from "react-router";
 import { useChildRoutes } from "~/hooks/useChildRoutes.ts";
 import { useCurrentMatch } from "~/hooks/useCurrentMatch.ts";
-import { getUUIDFromString } from "~/lib/format";
+import { getUUIDFromString, isAbortError } from "~/lib/format";
 import { whoAmI } from "~/modules/accounts/api/auth.ts";
 import { SERVICE_PARAM } from "~/modules/services/routes";
+import { User } from "~/types";
 
 import { useService } from "../../../services/hooks/useService.ts";
 import { useCatalogi } from "../../hooks/useCatalogi.tsx";
 import { SIDEBAR_INDEX } from "../../routes";
 
-// Promise for user.
-const pUser = whoAmI();
-
 export function ZgwSidebar() {
-  const user = use(pUser);
+  const [user, setUser] = useState<User | null>(null);
   const navigate = useNavigate();
   const params = useParams();
   const matches = useMatches();
@@ -39,6 +37,34 @@ export function ZgwSidebar() {
   const currentMatchHandle = currentMatch.handle as
     Record<string, unknown> | undefined;
   const hideUi = currentMatchHandle?.hideUi;
+
+  useEffect(() => {
+    if (hideUi) return;
+
+    const controller = new AbortController();
+
+    const fetchUser = async () => {
+      try {
+        const currentUser = await whoAmI(controller.signal);
+        setUser(currentUser);
+      } catch (error) {
+        if (isAbortError(error)) return;
+
+        // Nog logged in.
+        if (error instanceof Response && error.status === 403) {
+          return navigate("/login");
+        }
+        console.error("Failed to fetch user:", error);
+      }
+    };
+
+    void fetchUser();
+
+    return () => {
+      controller.abort();
+      setUser(null);
+    };
+  }, [hideUi]);
 
   /**
    * The sidebar navigation items.
