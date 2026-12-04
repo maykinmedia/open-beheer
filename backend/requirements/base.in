@@ -27,6 +27,7 @@ zgw-consumers[setup-configuration]
 # django-extra-fields
 # django-filter
 msgspec
+maykin-api-clients
 
 # WSGI servers & monitoring - production oriented
 uwsgi
