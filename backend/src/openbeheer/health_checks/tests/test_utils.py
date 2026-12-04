@@ -14,6 +14,7 @@ class RunningHealthChecksTests(VCRTestCase):
         ServiceFactory.create(
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1",
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
         )
@@ -43,6 +44,7 @@ class RunningHealthChecksTests(VCRTestCase):
             label="ZTC",
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1/WRONG",  # Wrong configuration
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
         )

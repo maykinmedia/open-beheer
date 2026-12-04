@@ -1,7 +1,7 @@
 from msgspec import to_builtins
 from rest_framework import status
 from rest_framework.reverse import reverse
-from zgw_consumers.constants import APITypes
+from zgw_consumers.constants import APITypes, AuthTypes
 from zgw_consumers.test.factories import ServiceFactory
 
 from openbeheer.accounts.tests.factories import UserFactory
@@ -17,6 +17,7 @@ class ZaakTypeInformatieObjectTypeListViewTests(VCRAPITestCase):
     def setUpTestData(cls) -> None:
         super().setUpTestData()
         cls.service = ServiceFactory.create(
+            auth_type=AuthTypes.zgw,
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1",
             client_id="test-vcr",
@@ -111,6 +112,7 @@ class ZaakTypeInformatieObjectTypeDetailViewTest(VCRAPITestCase):
         cls.service = ServiceFactory.create(
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1",
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
             slug="OZ",

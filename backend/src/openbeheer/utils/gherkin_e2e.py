@@ -5,7 +5,7 @@ import re
 from furl import furl
 from playwright.sync_api import Browser, Locator, Page, expect
 from pytest_django.live_server_helper import LiveServer
-from zgw_consumers.constants import APITypes
+from zgw_consumers.constants import APITypes, AuthTypes
 from zgw_consumers.models import Service
 from zgw_consumers.test.factories import ServiceFactory
 
@@ -140,6 +140,7 @@ class GherkinRunner:
                 slug="OZ",
                 api_type=APITypes.ztc,
                 api_root="http://localhost:8003/catalogi/api/v1",
+                auth_type=AuthTypes.zgw,
                 client_id="test-vcr",
                 secret="test-vcr",
             )
