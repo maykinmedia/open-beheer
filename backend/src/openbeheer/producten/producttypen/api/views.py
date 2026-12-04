@@ -36,9 +36,7 @@ class ProductTypeListView(APIView):
 
         # transform response
         data = {
-            "fields": get_fields_with_filter_values(
-                PRODUCTTYPE_LIST_FIELDS, filters
-            ),
+            "fields": get_fields_with_filter_values(PRODUCTTYPE_LIST_FIELDS, filters),
             "pagination": build_pagination(
                 request,
                 producttype_response,
