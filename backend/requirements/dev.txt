@@ -13,11 +13,12 @@ annotated-types==0.7.0
     #   pydantic
 anyio==4.14.2
     # via httpx
-ape-pie==0.2.0
+ape-pie==0.3.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   -r requirements/type-checking.txt
+    #   maykin-api-clients
     #   zgw-consumers
 argcomplete==3.6.2
     # via datamodel-code-generator
@@ -473,6 +474,11 @@ maykin-2fa==1.0.2
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   -r requirements/type-checking.txt
+maykin-api-clients @ git+https://github.com/maykinmedia/maykin-api-clients@8559ba281576944ae42e9ef047993f3764338ede
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
+    #   -r requirements/type-checking.txt
 maykin-common==0.23.0
     # via
     #   -c requirements/ci.txt
@@ -493,11 +499,12 @@ mozilla-django-oidc-db==1.0.2
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   -r requirements/type-checking.txt
-msgspec==0.19.0
+msgspec==0.23.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   -r requirements/type-checking.txt
+    #   maykin-api-clients
 mypy-extensions==1.1.0
     # via black
 orderedmultidict==1.0.1
@@ -597,6 +604,7 @@ pyjwt==2.15.1
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   -r requirements/type-checking.txt
+    #   maykin-api-clients
     #   zgw-consumers
 pyopenssl==26.4.0
     # via
@@ -874,6 +882,7 @@ typing-extensions==4.16.0
     #   django-stubs
     #   django-stubs-ext
     #   djangorestframework-stubs
+    #   maykin-api-clients
     #   mozilla-django-oidc-db
     #   pydantic
     #   pydantic-core
