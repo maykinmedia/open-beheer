@@ -2,8 +2,10 @@
 #    ./bin/compile_dependencies.sh
 annotated-types==0.7.0
     # via pydantic
-ape-pie==0.2.0
-    # via zgw-consumers
+ape-pie==0.3.0
+    # via
+    #   maykin-api-clients
+    #   zgw-consumers
 asgiref==3.8.1
     # via
     #   django
@@ -153,14 +155,18 @@ jsonschema-specifications==2024.10.1
     # via jsonschema
 maykin-2fa==1.0.2
     # via -r requirements/base.in
+maykin-api-clients @ git+https://github.com/maykinmedia/maykin-api-clients@8559ba281576944ae42e9ef047993f3764338ede
+    # via -r requirements/base.in
 maykin-common==0.23.0
     # via -r requirements/base.in
 mozilla-django-oidc==4.0.1
     # via mozilla-django-oidc-db
 mozilla-django-oidc-db==1.0.2
     # via -r requirements/base.in
-msgspec==0.19.0
-    # via -r requirements/base.in
+msgspec==0.23.0
+    # via
+    #   -r requirements/base.in
+    #   maykin-api-clients
 orderedmultidict==1.0.1
     # via furl
 phonenumberslite==8.13.55
@@ -184,7 +190,9 @@ pydantic-settings==2.9.1
 pygments==2.21.0
     # via django-log-outgoing-requests
 pyjwt==2.15.1
-    # via zgw-consumers
+    # via
+    #   maykin-api-clients
+    #   zgw-consumers
 pyopenssl==26.4.0
     # via webauthn
 pypng==0.20220715.0
@@ -244,6 +252,7 @@ structlog==25.4.0
 typing-extensions==4.16.0
     # via
     #   django-log-outgoing-requests
+    #   maykin-api-clients
     #   mozilla-django-oidc-db
     #   pydantic
     #   pydantic-core
