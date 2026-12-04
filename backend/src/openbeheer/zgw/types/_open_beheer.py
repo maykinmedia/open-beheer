@@ -354,7 +354,6 @@ def make_fields_optional(t: Type[Struct]) -> Type[Struct]:
         f"Optional{t.__name__}",
         [
             (field_info.name, field_info.type | UnsetType, UNSET)
-            # pyright: ignore[reportArgumentType] UnionType t | UnsetType seems to work
             for field_info in structs.fields(t)
             if (
                 field_info.default == structs.NODEFAULT
