@@ -9,6 +9,6 @@ export async function getServiceChoices(signal?: AbortSignal) {
   return cacheMemo(
     "getServiceChoices",
     request<components["schemas"]["OBOption_str_"][]>,
-    ["GET", "/service/choices/", undefined, undefined, undefined, signal],
+    ["GET", "/zgw/service/choices/", undefined, undefined, undefined, signal],
   );
 }

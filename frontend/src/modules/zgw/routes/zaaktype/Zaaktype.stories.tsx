@@ -5,7 +5,10 @@ import {
   withRouter,
 } from "storybook-addon-remix-react-router";
 import { API_BASE_URL } from "~/api/request";
-import { components } from "~/types";
+import { FIXTURE_USER } from "~/modules/accounts/fixtures/user.ts";
+import { FIXTURE_CATALOGI_CHOICES } from "~/modules/zgw/fixtures/catalogi.ts";
+import { FIXTURE_SERVICE_CHOICES } from "~/modules/zgw/fixtures/service.ts";
+import { Options, User, components } from "~/types";
 
 import {
   FIXTURE_ZAAKTYPE,
@@ -35,12 +38,24 @@ export const ZaaktypePage: Story = {
   parameters: {
     msw: {
       handlers: [
+        http.get<PathParams, DefaultBodyType, User>(
+          `${API_BASE_URL}/whoami/`,
+          () => HttpResponse.json(FIXTURE_USER),
+        ),
+        http.get<PathParams, DefaultBodyType, Options>(
+          `${API_BASE_URL}/zgw/service/choices/`,
+          () => HttpResponse.json(FIXTURE_SERVICE_CHOICES),
+        ),
+        http.get<PathParams, DefaultBodyType, Options>(
+          `${API_BASE_URL}/zgw/service/${FIXTURE_SERVICE_CHOICES[0].value}/catalogi/choices`,
+          () => HttpResponse.json(FIXTURE_CATALOGI_CHOICES),
+        ),
         http.get<
           PathParams,
           DefaultBodyType,
           components["schemas"]["DetailResponse_ExpandableZaakType_"]
         >(
-          `${API_BASE_URL}/service/open-zaak-catalogi-api/zaaktypen/${zaaktypeUUID}`,
+          `${API_BASE_URL}/zgw/service/open-zaak-catalogi-api/zaaktypen/${zaaktypeUUID}`,
           () =>
             HttpResponse.json({
               fields: FIXTURE_ZAAKTYPE_FIELDS,

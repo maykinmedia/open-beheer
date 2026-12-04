@@ -31,6 +31,10 @@ export const LoginPage: Story = {
     msw: {
       handlers: [
         http.get<PathParams, DefaultBodyType, User>(
+          `${API_BASE_URL}/auth/ensure-csrf-token/`,
+          () => new HttpResponse(null, { status: 204 }),
+        ),
+        http.get<PathParams, DefaultBodyType, User>(
           `${API_BASE_URL}/whoami/`,
           () => HttpResponse.json(FIXTURE_USER),
         ),
@@ -53,6 +57,10 @@ export const LoginPageWithOIDC: Story = {
   parameters: {
     msw: {
       handlers: [
+        http.get<PathParams, DefaultBodyType, User>(
+          `${API_BASE_URL}/auth/ensure-csrf-token/`,
+          () => new HttpResponse(null, { status: 204 }),
+        ),
         http.get<PathParams, DefaultBodyType, User>(
           `${API_BASE_URL}/whoami/`,
           () => HttpResponse.json(FIXTURE_USER),

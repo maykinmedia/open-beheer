@@ -16,7 +16,7 @@ export const getResultaatByUrl = (
 
   const response = request<components["schemas"]["LAXResultaat"]>(
     "GET",
-    `/selectielijst/resultaten/`,
+    `/zgw/selectielijst/resultaten/`,
     { url },
     undefined,
     undefined,

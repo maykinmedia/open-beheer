@@ -42,21 +42,21 @@ export const ZaaktypeCreatePage: Story = {
         http.get(`${API_BASE_URL}/whoami/`, () =>
           HttpResponse.json(FIXTURE_USER),
         ),
-        http.get(`${API_BASE_URL}/service/choices`, () =>
+        http.get(`${API_BASE_URL}/zgw/service/choices`, () =>
           HttpResponse.json(FIXTURE_SERVICE_CHOICES),
         ),
         http.get(
-          `${API_BASE_URL}/service/${FIXTURE_SERVICE_CHOICE.value}/catalogi/choices`,
+          `${API_BASE_URL}/zgw/service/${FIXTURE_SERVICE_CHOICE.value}/catalogi/choices`,
           () => HttpResponse.json(FIXTURE_CATALOGI_CHOICES),
         ),
         http.get(
-          `${API_BASE_URL}/service/${FIXTURE_SERVICE_CHOICE.value}/zaaktypen`,
+          `${API_BASE_URL}/zgw/service/${FIXTURE_SERVICE_CHOICE.value}/zaaktypen`,
           () =>
             HttpResponse.json({
               results: FIXTURE_ZAAKTYPEN,
             }),
         ),
-        http.get(`${API_BASE_URL}/template/zaaktype`, () =>
+        http.get(`${API_BASE_URL}/zgw/template/zaaktype`, () =>
           HttpResponse.json({
             results: FIXTURE_TEMPLATES,
           }),

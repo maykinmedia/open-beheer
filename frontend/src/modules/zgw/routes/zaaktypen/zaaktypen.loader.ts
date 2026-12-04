@@ -33,7 +33,7 @@ export const zaaktypenLoader = loginRequired(
 
     const response = await request<
       ListResponse<components["schemas"]["ZaakTypeSummary"]>
-    >("GET", `/service/${params.serviceSlug}/zaaktypen/`, queryParams);
+    >("GET", `/zgw/service/${params.serviceSlug}/zaaktypen/`, queryParams);
     return { ...response };
   },
 );

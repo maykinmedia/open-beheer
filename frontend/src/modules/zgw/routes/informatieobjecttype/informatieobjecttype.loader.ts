@@ -19,7 +19,7 @@ export const informatieobjecttypeLoader = loginRequired(
       components["schemas"]["DetailResponseWithoutVersions_InformatieObjectType_"]
     >(
       "GET",
-      `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/`,
+      `/zgw/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/`,
     );
   },
 );

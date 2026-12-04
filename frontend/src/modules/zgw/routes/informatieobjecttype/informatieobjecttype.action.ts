@@ -46,7 +46,7 @@ export async function updateInformatieObjectTypeVersion(
     try {
       await request<PatchedBackendIOT>(
         "PATCH",
-        `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/`,
+        `/zgw/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/`,
         {},
         informatieobjecttype,
       );
@@ -69,13 +69,13 @@ export async function updateAndPublishInformatieObjectTypeVersion(
   try {
     await request(
       "PATCH",
-      `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/`,
+      `/zgw/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/`,
       {},
       informatieobjecttype,
     );
     await request(
       "POST",
-      `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/publish/`,
+      `/zgw/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/publish/`,
       {},
     );
   } catch (e) {
@@ -91,7 +91,7 @@ export async function publishInformatieObjectTypeVersion(params: Params) {
   try {
     await request(
       "POST",
-      `/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/publish/`,
+      `/zgw/service/${params.serviceSlug}/informatieobjecttypen/${params.informatieobjecttypeUUID}/publish/`,
       {},
     );
   } catch (e) {
