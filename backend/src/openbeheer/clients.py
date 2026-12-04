@@ -24,7 +24,7 @@ def _build_with_logging[**P, C: APIClient](build: Callable[P, C]) -> Callable[P,
         _original_request = client.request
 
         @wraps(_original_request)
-        def logging_request(method: str | bytes, url: str | bytes, *args, **kwargs):
+        def logging_request(method: str, url: str | bytes, *args, **kwargs):
             with structlog.contextvars.bound_contextvars(
                 base_url=client.base_url,
                 client=client.__class__.__name__,
@@ -62,7 +62,7 @@ def iter_pages[T](
         msgspec.defstruct(
             str(response_type),
             fields=[
-                ("next", str | None),  # type: ignore  # UnionType does work
+                ("next", str | None),
                 ("results", list[response_type]),
             ],
         )

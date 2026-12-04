@@ -35,7 +35,7 @@ export const ZaaktypePage: Story = {
           DefaultBodyType,
           components["schemas"]["DetailResponse_ExpandableZaakType_"]
         >(
-          `${API_BASE_URL}/service/open-zaak-catalogi-api/zaaktypen/${zaaktypeUUID}`,
+          `${API_BASE_URL}/zgw/service/open-zaak-catalogi-api/zaaktypen/${zaaktypeUUID}`,
           () =>
             HttpResponse.json({
               fields: FIXTURE_ZAAKTYPE_FIELDS,

@@ -1,6 +1,6 @@
 import { invariant } from "@maykin-ui/client-common/assert";
 import { ActionFunctionArgs, redirect } from "react-router";
-import { request } from "~/api";
+import { zgwRequest } from "~/api/zgw";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
 import { dateToIsoDateString, getZaaktypeUUID, today, yesterday } from "~/lib";
 import { getUUIDFromString } from "~/lib/format/string.ts";
@@ -123,12 +123,9 @@ export async function createZaaktypeVersionAction(
   delete zaaktype.bronzaaktype;
 
   try {
-    const result = await request<components["schemas"]["ExpandableZaakType"]>(
-      "POST",
-      `/service/${payload.serviceSlug}/zaaktypen/`,
-      {},
-      zaaktype,
-    );
+    const result = await zgwRequest<
+      components["schemas"]["ExpandableZaakType"]
+    >("POST", `/service/${payload.serviceSlug}/zaaktypen/`, {}, zaaktype);
     return redirect(`../${getZaaktypeUUID(result)}?editing=true`);
   } catch (e) {
     return [action, await (e as Response).json()];
@@ -222,12 +219,9 @@ export async function saveAsAction(
   }
 
   try {
-    const { uuid } = await request<components["schemas"]["ExpandableZaakType"]>(
-      "POST",
-      `/service/${serviceSlug}/zaaktypen/`,
-      {},
-      zaaktype,
-    );
+    const { uuid } = await zgwRequest<
+      components["schemas"]["ExpandableZaakType"]
+    >("POST", `/service/${serviceSlug}/zaaktypen/`, {}, zaaktype);
     return redirect(`../${uuid}`);
   } catch (e) {
     return [action, await (e as Response).json()];
@@ -262,7 +256,7 @@ export async function publishZaaktypeVersionAction(
   try {
     // Unpublish current version (if any)
     if (activeVersion) {
-      await request(
+      await zgwRequest(
         "PATCH",
         `/service/${payload.serviceSlug}/zaaktypen/${activeVersion.uuid}/`,
         undefined,
@@ -278,7 +272,7 @@ export async function publishZaaktypeVersionAction(
       (zaaktype.beginGeldigheid &&
         new Date(zaaktype.beginGeldigheid) <= today())
     ) {
-      await request(
+      await zgwRequest(
         "PATCH",
         `/service/${payload.serviceSlug}/zaaktypen/${uuid}/`,
         undefined,
@@ -289,7 +283,7 @@ export async function publishZaaktypeVersionAction(
     }
 
     // Publish new version.
-    await request(
+    await zgwRequest(
       "POST",
       `/service/${payload.serviceSlug}/zaaktypen/${uuid}/publish/`,
     );
@@ -305,7 +299,7 @@ async function _saveZaaktypeVersion(
   const uuid = getUUIDFromString(zaaktype.uuid || zaaktype.url || "");
   invariant(uuid, "either zaaktype.uuid or zaaktype.url must be set");
 
-  await request(
+  await zgwRequest(
     "PATCH",
     `/service/${serviceSlug}/zaaktypen/${uuid}/`,
     {},
@@ -391,7 +385,7 @@ export async function addRelatedObjectAction(
   const payload = action.payload;
 
   try {
-    await request(
+    await zgwRequest(
       "POST",
       `/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/`,
       {},
@@ -428,7 +422,7 @@ export async function editRelatedObjectAction(
   );
 
   try {
-    await request(
+    await zgwRequest(
       "PUT",
       `/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/${relatedObjectUuid}/`,
       {},
@@ -457,7 +451,7 @@ export async function deleteRelatedObjectAction(
   const payload = action.payload;
 
   try {
-    return await request(
+    return await zgwRequest(
       "DELETE",
       `/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/${payload.relatedObjectUuid}/`,
     );

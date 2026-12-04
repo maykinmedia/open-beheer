@@ -1,6 +1,6 @@
 import { LoaderFunctionArgs } from "react-router";
-import { request } from "~/api";
 import { ListResponse } from "~/api/types";
+import { zgwRequest } from "~/api/zgw";
 import { loginRequired } from "~/loaders/loginRequired.loader.ts";
 import { components } from "~/types";
 
@@ -31,7 +31,7 @@ export const zaaktypenLoader = loginRequired(
       queryParams.set("catalogus", params.catalogusId);
     }
 
-    const response = await request<
+    const response = await zgwRequest<
       ListResponse<components["schemas"]["ZaakTypeSummary"]>
     >("GET", `/service/${params.serviceSlug}/zaaktypen/`, queryParams);
     return { ...response };

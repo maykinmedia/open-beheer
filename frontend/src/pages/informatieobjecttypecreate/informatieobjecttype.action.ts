@@ -1,5 +1,5 @@
 import { ActionFunctionArgs, redirect } from "react-router";
-import { request as _request } from "~/api";
+import { zgwRequest as _request } from "~/api/zgw";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
 import { components } from "~/types";
 

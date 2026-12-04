@@ -72,10 +72,11 @@ class APIConfigConfigurationStepTests(VCRAPITestCase):
 
         services = Service.objects.all()
 
-        self.assertEqual(3, services.count())
+        self.assertEqual(4, services.count())
         self.assertTrue(services.filter(slug="objecttypen-service").exists())
         self.assertTrue(services.filter(slug="catalogi-service").exists())
         self.assertTrue(services.filter(slug="selectielijst-service").exists())
+        self.assertTrue(services.filter(slug="producttypen-service").exists())
 
         api_config = APIConfig.get_solo()
 
