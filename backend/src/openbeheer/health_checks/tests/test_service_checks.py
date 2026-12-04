@@ -1,7 +1,7 @@
 from django.utils.translation import gettext as _
 
 from requests.exceptions import ConnectTimeout
-from zgw_consumers.constants import APITypes
+from zgw_consumers.constants import APITypes, AuthTypes
 from zgw_consumers.test.factories import ServiceFactory
 
 from openbeheer.utils.tests import VCRTestCase
@@ -14,6 +14,7 @@ class ServiceCheckTests(VCRTestCase):
         ServiceFactory.create(
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1",
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
         )
@@ -63,6 +64,7 @@ class ServiceCheckTests(VCRTestCase):
             label="ZTC",
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1/WRONG",  # Wrong API root
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
         )
@@ -107,6 +109,7 @@ class CatalogueCheckTests(VCRTestCase):
         ServiceFactory.create(
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1",
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
         )
@@ -135,6 +138,7 @@ class CatalogueCheckTests(VCRTestCase):
             label="ZTC",
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1/WRONG",  # Wrong API Type
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
         )
@@ -163,6 +167,7 @@ class CatalogueCheckTests(VCRTestCase):
             label="ZTC",
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1/",
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
         )
@@ -192,6 +197,7 @@ class CatalogueCheckTests(VCRTestCase):
             label="ZTC",
             api_type=APITypes.ztc,
             api_root="http://localhost:8003/catalogi/api/v1/",
+            auth_type=AuthTypes.zgw,
             client_id="test-vcr",
             secret="test-vcr",
         )
