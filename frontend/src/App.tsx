@@ -3,65 +3,32 @@ import {
   Button,
   Card,
   ConfigContext,
-  H2,
-  Hr,
   Outline,
   P,
-  Select,
   Solid,
   ToolbarItem,
   useDialog,
 } from "@maykin-ui/admin-ui";
 import "@maykin-ui/admin-ui/style";
-import { string2Title } from "@maykin-ui/client-common";
 import {
   Fragment,
   MouseEventHandler,
-  createContext,
   useCallback,
   useEffect,
   useMemo,
   useState,
 } from "react";
-import {
-  Outlet,
-  RouteObject,
-  useLocation,
-  useMatches,
-  useNavigate,
-  useNavigation,
-  useParams,
-} from "react-router";
-import { API_URL, whoAmI } from "~/api";
-import { Profile } from "~/components";
-import {
-  useCatalogi,
-  useChildRoutes,
-  useCurrentMatch,
-  useService,
-} from "~/hooks";
-import { isAbortError } from "~/lib";
-import { getUUIDFromString } from "~/lib/format/string.ts";
-import { components } from "~/types";
+import { Outlet, useLocation, useNavigate, useNavigation } from "react-router";
+import { API_URL } from "~/api/request";
+import { useSidebar } from "~/hooks/useSidebar.tsx";
+import { isAbortError } from "~/lib/format";
+import { whoAmI } from "~/modules/accounts/api/auth";
+import { Profile } from "~/modules/accounts/components/profile";
+import { User } from "~/types";
 
+import { OBContext } from "./contexts/ObContext";
+import { useCurrentMatch } from "./hooks/useCurrentMatch";
 import "./main.css";
-
-/** Route id to show children for in the sidebar. */
-export const SIDEBAR_INDEX = "catalogus";
-
-/** Parameter name for the catalogus id in the URL. */
-export const SERVICE_PARAM = "serviceSlug";
-
-/** Parameter name for the catalogus id in the URL. */
-export const CATALOGUS_PARAM = "catalogusId";
-
-type OBContext = {
-  catalogiChoices: components["schemas"]["list_OBOption_str_"];
-};
-
-export const OBContext = createContext<OBContext>({
-  catalogiChoices: [],
-});
 
 /** The base origin for all API requests. */
 export const STATIC_URL =
@@ -71,19 +38,12 @@ export const STATIC_URL =
  * This component serves as the entry point for the React app and renders the main UI structure.
  */
 function App() {
-  const [user, setUser] = useState<components["schemas"]["User"] | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { state } = useNavigation();
-  const params = useParams();
-  const matches = useMatches();
   const currentMatch = useCurrentMatch();
-  const childRoutes = useChildRoutes(SIDEBAR_INDEX);
-  const { service } = useService(user);
-  const { catalogiChoices, handleCatalogusChange, selectedCatalogusId } =
-    useCatalogi(service);
-
-  const serviceSlug = params[SERVICE_PARAM];
+  const sidebar = useSidebar();
 
   // Determine whether we should render the base UI.
   const currentMatchHandle = currentMatch.handle as
@@ -154,52 +114,10 @@ function App() {
     ];
   }, [location, state, user]);
 
-  /**
-   * The sidebar navigation items.
-   */
-  const sidebarItems = useMemo(() => {
-    // Page with no child routes should not show sidebar.
-    if (hideUi || !childRoutes.length) {
-      return [];
-    }
-    const items = childRoutes
-      .filter((route) => route.path)
-      .map(({ path, id }: RouteObject): ToolbarItem => {
-        return {
-          componentType: "button",
-
-          active: Boolean(id && matches.map((m) => m.id).includes(id)),
-          align: "start",
-          children: string2Title(path?.split("/").pop()?.trim() || ""),
-          disabled: !selectedCatalogusId,
-          onClick: () => {
-            navigate(`${serviceSlug}/${selectedCatalogusId}/${path}`);
-          },
-        };
-      });
-    return [
-      <H2 key="product-name">Open Beheer</H2>,
-      <Hr key="hr" margin="xs" />,
-      <Select
-        key="catalogi-select"
-        disabled={catalogiChoices.length === 0}
-        options={catalogiChoices.map((c) => ({
-          label: c.label,
-          value: getUUIDFromString(c.value) || "",
-        }))}
-        placeholder="Selecteer catalogus"
-        value={selectedCatalogusId}
-        variant="secondary"
-        onChange={({ target }) => handleCatalogusChange(target.value)}
-      />,
-      ...items,
-    ];
-  }, [primaryNavigationItems, catalogiChoices]);
-
   return (
     <BaseTemplate
       primaryNavigationItems={primaryNavigationItems}
-      sidebarItems={sidebarItems}
+      slotSidebar={!hideUi ? sidebar : null}
       grid={!hideUi}
     >
       <ConfigContext.Provider
@@ -209,7 +127,7 @@ function App() {
           templatesGrid: false,
         }}
       >
-        <OBContext.Provider value={{ catalogiChoices }}>
+        <OBContext.Provider value={{ user }}>
           <Outlet />
         </OBContext.Provider>
       </ConfigContext.Provider>

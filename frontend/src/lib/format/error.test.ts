@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { collectErrorMessages } from "~/lib";
+
+import { collectErrorMessages } from "./error";
 
 describe("collectErrors", () => {
   it("should return array when join is undefined", () => {

@@ -2,7 +2,8 @@ import { DataGridProps, ListTemplate } from "@maykin-ui/admin-ui";
 import { useCallback } from "react";
 import { useNavigate, useNavigation, useOutlet } from "react-router";
 import { ListResponse } from "~/api/types";
-import { useBreadcrumbItems, useCombinedSearchParams } from "~/hooks";
+import { useBreadcrumbItems } from "~/hooks/useBreadcrumbItems";
+import { useCombinedSearchParams } from "~/hooks/useCombinedSearchParams";
 
 export type ListViewProps<T extends object> = ListResponse<T> & {
   getHref?: (obj: T) => string;

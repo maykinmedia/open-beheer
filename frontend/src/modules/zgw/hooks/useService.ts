@@ -1,0 +1,43 @@
+import { useEffect, useState } from "react";
+import { isAbortError } from "~/lib/format";
+import { User, components } from "~/types";
+
+import { getServiceChoices } from "../api/service";
+
+/**
+ * Returns the first available service.
+ * @param user - Only fetch if truthy.
+ */
+export function useService(user: User | null) {
+  const [service, setService] = useState<
+    components["schemas"]["OBOption_str_"] | null
+  >(null);
+  const [services, setServices] = useState<
+    components["schemas"]["OBOption_str_"][]
+  >([]);
+
+  useEffect(() => {
+    if (!user) return;
+
+    const controller = new AbortController();
+
+    const fetchServices = async () => {
+      try {
+        const serviceChoices = await getServiceChoices(controller.signal);
+        setServices(serviceChoices);
+        setService(serviceChoices[0] ?? null);
+      } catch (error) {
+        if (isAbortError(error)) return;
+        console.error("Failed to fetch services:", error);
+      }
+    };
+
+    void fetchServices();
+
+    return () => {
+      controller.abort();
+    };
+  }, [user]);
+
+  return { service, services, setService };
+}
