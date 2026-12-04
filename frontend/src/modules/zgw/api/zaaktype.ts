@@ -19,7 +19,7 @@ export const getZaaktype = ({
     components["schemas"]["DetailResponse_ExpandableZaakType_"]
   >(
     "GET",
-    `/service/${serviceSlug}/zaaktypen/${zaaktypeUUID}/`,
+    `/zgw/service/${serviceSlug}/zaaktypen/${zaaktypeUUID}/`,
     undefined,
     undefined,
     undefined,
@@ -59,6 +59,6 @@ export const getZaaktypen = async ({
 
   const response = await request<
     ListResponse<components["schemas"]["ZaakTypeSummary"]>
-  >("GET", `/service/${serviceSlug}/zaaktypen/`, params);
+  >("GET", `/zgw/service/${serviceSlug}/zaaktypen/`, params);
   return { ...response };
 };

@@ -20,7 +20,7 @@ export async function informatieobjecttypeCreateAction({
   try {
     await _request<components["schemas"]["InformatieObjectType"]>(
       "POST",
-      `/service/${params.serviceSlug}/informatieobjecttypen/`,
+      `/zgw/service/${params.serviceSlug}/informatieobjecttypen/`,
       {},
       data.payload,
     );

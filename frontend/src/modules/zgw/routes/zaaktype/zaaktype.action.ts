@@ -127,7 +127,7 @@ export async function createZaaktypeVersionAction(
   try {
     const result = await request<components["schemas"]["ExpandableZaakType"]>(
       "POST",
-      `/service/${payload.serviceSlug}/zaaktypen/`,
+      `/zgw/service/${payload.serviceSlug}/zaaktypen/`,
       {},
       zaaktype,
     );
@@ -226,7 +226,7 @@ export async function saveAsAction(
   try {
     const { uuid } = await request<components["schemas"]["ExpandableZaakType"]>(
       "POST",
-      `/service/${serviceSlug}/zaaktypen/`,
+      `/zgw/service/${serviceSlug}/zaaktypen/`,
       {},
       zaaktype,
     );
@@ -266,7 +266,7 @@ export async function publishZaaktypeVersionAction(
     if (activeVersion) {
       await request(
         "PATCH",
-        `/service/${payload.serviceSlug}/zaaktypen/${activeVersion.uuid}/`,
+        `/zgw/service/${payload.serviceSlug}/zaaktypen/${activeVersion.uuid}/`,
         undefined,
         {
           eindeGeldigheid: dateToIsoDateString(yesterday()),
@@ -282,7 +282,7 @@ export async function publishZaaktypeVersionAction(
     ) {
       await request(
         "PATCH",
-        `/service/${payload.serviceSlug}/zaaktypen/${uuid}/`,
+        `/zgw/service/${payload.serviceSlug}/zaaktypen/${uuid}/`,
         undefined,
         {
           beginGeldigheid: dateToIsoDateString(today()),
@@ -293,7 +293,7 @@ export async function publishZaaktypeVersionAction(
     // Publish new version.
     await request(
       "POST",
-      `/service/${payload.serviceSlug}/zaaktypen/${uuid}/publish/`,
+      `/zgw/service/${payload.serviceSlug}/zaaktypen/${uuid}/publish/`,
     );
   } catch (e) {
     return [action, await (e as Response).json()];
@@ -309,7 +309,7 @@ async function _saveZaaktypeVersion(
 
   await request(
     "PATCH",
-    `/service/${serviceSlug}/zaaktypen/${uuid}/`,
+    `/zgw/service/${serviceSlug}/zaaktypen/${uuid}/`,
     {},
     zaaktype,
   );
@@ -395,7 +395,7 @@ export async function addRelatedObjectAction(
   try {
     await request(
       "POST",
-      `/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/`,
+      `/zgw/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/`,
       {},
       payload.relatedObject,
     );
@@ -432,7 +432,7 @@ export async function editRelatedObjectAction(
   try {
     await request(
       "PUT",
-      `/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/${relatedObjectUuid}/`,
+      `/zgw/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/${relatedObjectUuid}/`,
       {},
       payload.relatedObject,
     );
@@ -461,7 +461,7 @@ export async function deleteRelatedObjectAction(
   try {
     return await request(
       "DELETE",
-      `/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/${payload.relatedObjectUuid}/`,
+      `/zgw/service/${payload.serviceSlug}/zaaktypen/${payload.zaaktypeUuid}/${payload.relatedObjectKey}/${payload.relatedObjectUuid}/`,
     );
   } catch (e: unknown) {
     return [action, await (e as Response).json()];

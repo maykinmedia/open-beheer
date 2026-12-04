@@ -19,7 +19,7 @@ export const zaaktypeLoader = loginRequired(
       components["schemas"]["DetailResponse_ExpandableZaakType_"]
     >(
       "GET",
-      `/service/${params.serviceSlug}/zaaktypen/${params.zaaktypeUUID}/`,
+      `/zgw/service/${params.serviceSlug}/zaaktypen/${params.zaaktypeUUID}/`,
     );
   },
 );

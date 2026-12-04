@@ -6,7 +6,8 @@ import {
 } from "storybook-addon-remix-react-router";
 import { API_BASE_URL } from "~/api/request";
 import { ListResponse } from "~/api/types";
-import { components } from "~/types";
+import { FIXTURE_USER } from "~/modules/accounts/fixtures/user.ts";
+import { User, components } from "~/types";
 
 import FIXTURE_ZAAKTYPEN, {
   FIXTURE_ZAAKTYPEN_FIELDS,
@@ -32,11 +33,15 @@ export const ZaaktypenPage: Story = {
   parameters: {
     msw: {
       handlers: [
+        http.get<PathParams, DefaultBodyType, User>(
+          `${API_BASE_URL}/whoami/`,
+          () => HttpResponse.json(FIXTURE_USER),
+        ),
         http.get<
           PathParams,
           DefaultBodyType,
           ListResponse<components["schemas"]["ZaakTypeSummary"]>
-        >(`${API_BASE_URL}/service/open-zaak-catalogi-api/zaaktypen/`, () =>
+        >(`${API_BASE_URL}/zgw/service/open-zaak-catalogi-api/zaaktypen/`, () =>
           HttpResponse.json({
             fields: FIXTURE_ZAAKTYPEN_FIELDS,
             pagination: {

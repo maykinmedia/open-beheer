@@ -13,6 +13,6 @@ export const zaaktypeCreateLoader = loginRequired(
   async (): Promise<ZaaktypeCreateLoaderData> => {
     return await request<
       components["schemas"]["ZGWResponse_Sjabloon_OptionalExpandableZaakTypeRequest_"]
-    >("GET", `/template/zaaktype/`);
+    >("GET", `/zgw/template/zaaktype/`);
   },
 );

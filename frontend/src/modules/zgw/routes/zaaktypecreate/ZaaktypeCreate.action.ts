@@ -48,7 +48,7 @@ async function createZaaktypeAction(actionFunctionArgs: {
   try {
     const data = (await request(
       "POST",
-      `/service/${payload.serviceSlug}/zaaktypen/`,
+      `/zgw/service/${payload.serviceSlug}/zaaktypen/`,
       {},
       { ...payload.zaaktype, catalogus: payload.catalogus },
     )) as components["schemas"]["ExpandableZaakType"];

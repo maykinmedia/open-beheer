@@ -12,7 +12,7 @@ export async function getCatalogiChoices(slug: string, signal?: AbortSignal) {
     request<components["schemas"]["OBOption_str_"][]>,
     [
       "GET",
-      `/service/${slug}/catalogi/choices/`,
+      `/zgw/service/${slug}/catalogi/choices/`,
       undefined,
       undefined,
       undefined,

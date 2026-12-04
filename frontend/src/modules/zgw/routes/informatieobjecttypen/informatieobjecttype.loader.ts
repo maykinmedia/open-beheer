@@ -16,7 +16,7 @@ export const informatieobjecttypenLoader = loginRequired(
     const searchParams = new URL(loaderFunctionArgs.request.url).searchParams;
     const response = await request<
       ListResponse<components["schemas"]["InformatieObjectTypeSummary"]>
-    >("GET", `/service/${params.serviceSlug}/informatieobjecttypen/`, {
+    >("GET", `/zgw/service/${params.serviceSlug}/informatieobjecttypen/`, {
       catalogus: params.catalogusId,
       ...Object.fromEntries(searchParams),
     });
