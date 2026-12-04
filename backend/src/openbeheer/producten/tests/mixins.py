@@ -1,8 +1,17 @@
+from typing import TYPE_CHECKING
+
 from zgw_consumers.constants import APITypes, AuthTypes
 from zgw_consumers.test.factories import ServiceFactory
 
+if TYPE_CHECKING:
+    from django.test import TestCase
 
-class ProductTypeMixin:
+    BaseTestCase = TestCase
+else:
+    BaseTestCase = object
+
+
+class ProductTypeMixin(BaseTestCase):
     """
     create service for the docker-compose Open Product instance.
     """
