@@ -42,6 +42,10 @@ urlpatterns = [
                     "zgw/",
                     include("openbeheer.zgw.urls", namespace="zgw"),
                 ),
+                path(
+                    "producten/",
+                    include("openbeheer.producten.urls", namespace="producten"),
+                ),
                 # Other endpoints
                 path("whoami/", WhoAmIView.as_view(), name="whoami"),
                 path(
