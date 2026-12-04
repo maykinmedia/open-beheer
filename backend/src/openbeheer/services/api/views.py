@@ -1,32 +1,23 @@
-from django.utils.translation import gettext_lazy as _
+from django.db.models import QuerySet
 
-from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from zgw_consumers.constants import APITypes
 from zgw_consumers.models import Service
 
 from openbeheer.api.views import MsgspecAPIView
 from openbeheer.types import OBOption
 
 
-@extend_schema_view(
-    get=extend_schema(
-        tags=["Catalogi"],
-        summary=_("Get Open Zaak choices"),
-        description=_(
-            "Get the available Open Zaak catalogi instances. The value is the slug of the configured service, "
-            "while the label is the name of the service."
-        ),
-        responses={"200": list[OBOption[str]]},
-    )
-)
-class ServiceChoicesView(MsgspecAPIView):
+class BaseServiceChoicesView(MsgspecAPIView):
     permission_classes = [IsAuthenticated]
+    api_types: tuple[str, ...] = ()
+
+    def get_services(self) -> QuerySet[Service]:
+        return Service.objects.filter(api_type__in=self.api_types)
 
     def get(self, request: Request) -> Response:
-        services = Service.objects.filter(api_type=APITypes.ztc)
+        services = self.get_services()
 
         data = [
             OBOption(label=service.label, value=service.slug) for service in services

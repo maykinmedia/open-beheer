@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/api/v1/auth/ensure-csrf-token/": {
+    "/api/v2/auth/ensure-csrf-token/": {
         parameters: {
             query?: never;
             header?: never;
@@ -21,7 +21,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/auth/login/": {
+    "/api/v2/auth/login/": {
         parameters: {
             query?: never;
             header?: never;
@@ -38,7 +38,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/auth/logout/": {
+    "/api/v2/auth/logout/": {
         parameters: {
             query?: never;
             header?: never;
@@ -55,7 +55,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/health-checks/": {
+    "/api/v2/health-checks/": {
         parameters: {
             query?: never;
             header?: never;
@@ -75,7 +75,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/oidc-info/": {
+    "/api/v2/oidc-info/": {
         parameters: {
             query?: never;
             header?: never;
@@ -95,7 +95,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/selectielijst/resultaten/": {
+    "/api/v2/whoami/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Who Am I
+         * @description Returns the current logged in user.
+         */
+        get: operations["whoami_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/zgw/selectielijst/resultaten/": {
         parameters: {
             query?: never;
             header?: never;
@@ -115,7 +135,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/catalogi/choices/": {
+    "/api/v2/zgw/service/{slug}/catalogi/choices/": {
         parameters: {
             query?: never;
             header?: never;
@@ -126,7 +146,7 @@ export interface paths {
          * Get catalogue choices
          * @description Retrieve the catalogues available in an Open Zaak instance. The value is the URL of the catalogus as returned from Open Zaak, while the label is the name of the catalogue (if configured) and otherwise the domain field.
          */
-        get: operations["service_catalogi_choices_retrieve"];
+        get: operations["zgw_service_catalogi_choices_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -135,7 +155,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/informatieobjecttypen/": {
+    "/api/v2/zgw/service/{slug}/informatieobjecttypen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -146,20 +166,20 @@ export interface paths {
          * Get informatieobjecttypen
          * @description Retrive informatieobjecttypen from Open Zaak.
          */
-        get: operations["service_informatieobjecttypen_retrieve"];
+        get: operations["zgw_service_informatieobjecttypen_retrieve"];
         put?: never;
         /**
          * Create an informatieobjecttypen
          * @description Create an informatieobjecttypen.
          */
-        post: operations["service_informatieobjecttypen_create"];
+        post: operations["zgw_service_informatieobjecttypen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/informatieobjecttypen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/informatieobjecttypen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -175,23 +195,23 @@ export interface paths {
          * Put an informatieobjecttype
          * @description Fully update an informatieobjecttype from Open Zaak. This will work only with an Open Zaak API token with the `catalogi.geforceerd-schrijven` permission if the informatieobjecttype is not a concept. Otherwise will return a 400.
          */
-        put: operations["service_informatieobjecttypen_update"];
+        put: operations["zgw_service_informatieobjecttypen_update"];
         post?: never;
         /**
          * Delete an informatieobjecttype
          * @description Remove permanently an informatieobjecttype from OZ.
          */
-        delete: operations["service_informatieobjecttypen_destroy"];
+        delete: operations["zgw_service_informatieobjecttypen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch an informatieobjecttype
          * @description Partially update a informatieobjecttype from Open Zaak. This will work only with an Open Zaak API token with the `catalogi.geforceerd-schrijven` permission if the informatieobjecttype is not a concept. Otherwise will return a 400.
          */
-        patch: operations["service_informatieobjecttypen_partial_update"];
+        patch: operations["zgw_service_informatieobjecttypen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/{slug}/informatieobjecttypen/{uuid}/publish/": {
+    "/api/v2/zgw/service/{slug}/informatieobjecttypen/{uuid}/publish/": {
         parameters: {
             query?: never;
             header?: never;
@@ -211,7 +231,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -222,20 +242,20 @@ export interface paths {
          * Get zaaktypen
          * @description Retrieve zaaktypen from Open Zaak.
          */
-        get: operations["service_zaaktypen_retrieve"];
+        get: operations["zgw_service_zaaktypen_retrieve"];
         put?: never;
         /**
          * Create a zaaktype
          * @description Create a zaaktype.
          */
-        post: operations["service_zaaktypen_create"];
+        post: operations["zgw_service_zaaktypen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -251,23 +271,23 @@ export interface paths {
          * Put a zaaktype
          * @description Fully update a zaaktype from Open Zaak. According to OZ specs, this should only work with draft zaaktypen. In practice, it modifies also the non-draft zaaktypen.
          */
-        put: operations["service_zaaktypen_update"];
+        put: operations["zgw_service_zaaktypen_update"];
         post?: never;
         /**
          * Delete a zaaktype
          * @description Delete a zaaktype from Open Zaak. According to OZ specs, this should only work with draft zaaktypen. In practice, it deletes also the published zaaktypen.
          */
-        delete: operations["service_zaaktypen_destroy"];
+        delete: operations["zgw_service_zaaktypen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch a zaaktype
          * @description Partially update a zaaktype from Open Zaak. According to OZ specs, this should only work with draft zaaktypen. In practice, it modifies also the non-draft zaaktypen.
          */
-        patch: operations["service_zaaktypen_partial_update"];
+        patch: operations["zgw_service_zaaktypen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{uuid}/publish/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{uuid}/publish/": {
         parameters: {
             query?: never;
             header?: never;
@@ -287,7 +307,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/besluittypen/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/besluittypen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -298,20 +318,20 @@ export interface paths {
          * Get Besluittypen
          * @description Retrive Besluittypen from Open Zaak.
          */
-        get: operations["service_zaaktypen_besluittypen_retrieve"];
+        get: operations["zgw_service_zaaktypen_besluittypen_retrieve"];
         put?: never;
         /**
          * Create an Besluittypen
          * @description Create an Besluittypen.
          */
-        post: operations["service_zaaktypen_besluittypen_create"];
+        post: operations["zgw_service_zaaktypen_besluittypen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/besluittypen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/besluittypen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -327,23 +347,23 @@ export interface paths {
          * Put an Besluittype
          * @description Fully update a Besluittype from Open Zaak.
          */
-        put: operations["service_zaaktypen_besluittypen_update"];
+        put: operations["zgw_service_zaaktypen_besluittypen_update"];
         post?: never;
         /**
          * Delete an Besluittype
          * @description Remove permanently a Besluittype from Open Zaak.
          */
-        delete: operations["service_zaaktypen_besluittypen_destroy"];
+        delete: operations["zgw_service_zaaktypen_besluittypen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch an Besluittype
          * @description Partially update a Besluittype from Open Zaak.
          */
-        patch: operations["service_zaaktypen_besluittypen_partial_update"];
+        patch: operations["zgw_service_zaaktypen_besluittypen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/eigenschappen/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/eigenschappen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -354,20 +374,20 @@ export interface paths {
          * Get eigenschappen
          * @description Retrieve eigenschappen from Open Zaak.
          */
-        get: operations["service_zaaktypen_eigenschappen_retrieve"];
+        get: operations["zgw_service_zaaktypen_eigenschappen_retrieve"];
         put?: never;
         /**
          * Create an eigenschappen
          * @description Create an eigenschappen.
          */
-        post: operations["service_zaaktypen_eigenschappen_create"];
+        post: operations["zgw_service_zaaktypen_eigenschappen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/eigenschappen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/eigenschappen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -383,23 +403,23 @@ export interface paths {
          * Put an eigenschappe
          * @description Fully update a eigenschap from Open Zaak.
          */
-        put: operations["service_zaaktypen_eigenschappen_update"];
+        put: operations["zgw_service_zaaktypen_eigenschappen_update"];
         post?: never;
         /**
          * Delete an eigenschappe
          * @description Remove permanently a eigenschap from Open Zaak.
          */
-        delete: operations["service_zaaktypen_eigenschappen_destroy"];
+        delete: operations["zgw_service_zaaktypen_eigenschappen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch an eigenschappe
          * @description Partially update a eigenschap from Open Zaak.
          */
-        patch: operations["service_zaaktypen_eigenschappen_partial_update"];
+        patch: operations["zgw_service_zaaktypen_eigenschappen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/resultaattypen/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/resultaattypen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -410,20 +430,20 @@ export interface paths {
          * Get resultaattypen
          * @description Retrive resultaattypen from Open Zaak.
          */
-        get: operations["service_zaaktypen_resultaattypen_retrieve"];
+        get: operations["zgw_service_zaaktypen_resultaattypen_retrieve"];
         put?: never;
         /**
          * Create an resultaattypen
          * @description Create an resultaattypen.
          */
-        post: operations["service_zaaktypen_resultaattypen_create"];
+        post: operations["zgw_service_zaaktypen_resultaattypen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/resultaattypen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/resultaattypen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -439,23 +459,23 @@ export interface paths {
          * Put an resultaattype
          * @description Fully update a resultaattype from Open Zaak.
          */
-        put: operations["service_zaaktypen_resultaattypen_update"];
+        put: operations["zgw_service_zaaktypen_resultaattypen_update"];
         post?: never;
         /**
          * Delete an resultaattype
          * @description Remove permanently a resultaattype from Open Zaak.
          */
-        delete: operations["service_zaaktypen_resultaattypen_destroy"];
+        delete: operations["zgw_service_zaaktypen_resultaattypen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch an resultaattype
          * @description Partially update a resultaattype from Open Zaak.
          */
-        patch: operations["service_zaaktypen_resultaattypen_partial_update"];
+        patch: operations["zgw_service_zaaktypen_resultaattypen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/roltypen/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/roltypen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -466,20 +486,20 @@ export interface paths {
          * Get roltypen
          * @description Retrive roltypen from Open Zaak.
          */
-        get: operations["service_zaaktypen_roltypen_retrieve"];
+        get: operations["zgw_service_zaaktypen_roltypen_retrieve"];
         put?: never;
         /**
          * Create an roltypen
          * @description Create an roltypen.
          */
-        post: operations["service_zaaktypen_roltypen_create"];
+        post: operations["zgw_service_zaaktypen_roltypen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/roltypen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/roltypen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -495,23 +515,23 @@ export interface paths {
          * Put an roltype
          * @description Fully update a roltype from Open Zaak.
          */
-        put: operations["service_zaaktypen_roltypen_update"];
+        put: operations["zgw_service_zaaktypen_roltypen_update"];
         post?: never;
         /**
          * Delete an roltype
          * @description Remove permanently a roltype from Open Zaak.
          */
-        delete: operations["service_zaaktypen_roltypen_destroy"];
+        delete: operations["zgw_service_zaaktypen_roltypen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch an roltype
          * @description Partially update a roltype from Open Zaak.
          */
-        patch: operations["service_zaaktypen_roltypen_partial_update"];
+        patch: operations["zgw_service_zaaktypen_roltypen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/statustypen/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/statustypen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -522,20 +542,20 @@ export interface paths {
          * Get statustypen
          * @description Retrive statustypen from Open Zaak.
          */
-        get: operations["service_zaaktypen_statustypen_retrieve"];
+        get: operations["zgw_service_zaaktypen_statustypen_retrieve"];
         put?: never;
         /**
          * Create an statustypen
          * @description Create an statustypen.
          */
-        post: operations["service_zaaktypen_statustypen_create"];
+        post: operations["zgw_service_zaaktypen_statustypen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/statustypen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/statustypen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -551,23 +571,23 @@ export interface paths {
          * Put an statustype
          * @description Fully update a statustype from Open Zaak.
          */
-        put: operations["service_zaaktypen_statustypen_update"];
+        put: operations["zgw_service_zaaktypen_statustypen_update"];
         post?: never;
         /**
          * Delete an statustype
          * @description Remove permanently a statustype from Open Zaak.
          */
-        delete: operations["service_zaaktypen_statustypen_destroy"];
+        delete: operations["zgw_service_zaaktypen_statustypen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch an statustype
          * @description Partially update a statustype from Open Zaak.
          */
-        patch: operations["service_zaaktypen_statustypen_partial_update"];
+        patch: operations["zgw_service_zaaktypen_statustypen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/zaakobjecttypen/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/zaakobjecttypen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -578,20 +598,20 @@ export interface paths {
          * Get zaakobjecttypen
          * @description Retrive zaakobjecttypen from Open Zaak.
          */
-        get: operations["service_zaaktypen_zaakobjecttypen_retrieve"];
+        get: operations["zgw_service_zaaktypen_zaakobjecttypen_retrieve"];
         put?: never;
         /**
          * Create an zaakobjecttypen
          * @description Create an zaakobjecttypen.
          */
-        post: operations["service_zaaktypen_zaakobjecttypen_create"];
+        post: operations["zgw_service_zaaktypen_zaakobjecttypen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/zaakobjecttypen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/zaakobjecttypen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -607,23 +627,23 @@ export interface paths {
          * Put an zaakobjecttype
          * @description Fully update a zaakobjecttype from Open Zaak.
          */
-        put: operations["service_zaaktypen_zaakobjecttypen_update"];
+        put: operations["zgw_service_zaaktypen_zaakobjecttypen_update"];
         post?: never;
         /**
          * Delete an zaakobjecttype
          * @description Remove permanently a zaakobjecttype from Open Zaak.
          */
-        delete: operations["service_zaaktypen_zaakobjecttypen_destroy"];
+        delete: operations["zgw_service_zaaktypen_zaakobjecttypen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch an zaakobjecttype
          * @description Partially update a zaakobjecttype from Open Zaak.
          */
-        patch: operations["service_zaaktypen_zaakobjecttypen_partial_update"];
+        patch: operations["zgw_service_zaaktypen_zaakobjecttypen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/zaaktypeinformatieobjecttypen/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/zaaktypeinformatieobjecttypen/": {
         parameters: {
             query?: never;
             header?: never;
@@ -634,20 +654,20 @@ export interface paths {
          * Get zaaktype-informatieobjecttypen
          * @description Retrive zaaktype-informatieobjecttypen from Open Zaak.
          */
-        get: operations["service_zaaktypen_zaaktypeinformatieobjecttypen_retrieve"];
+        get: operations["zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_retrieve"];
         put?: never;
         /**
          * Create a zaaktype-informatieobjecttype
          * @description Create a zaaktype-informatieobjecttype. The informatieobjecttype and the zaaktype need to belong to the same catalogus
          */
-        post: operations["service_zaaktypen_zaaktypeinformatieobjecttypen_create"];
+        post: operations["zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/service/{slug}/zaaktypen/{zaaktype}/zaaktypeinformatieobjecttypen/{uuid}/": {
+    "/api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/zaaktypeinformatieobjecttypen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -663,23 +683,23 @@ export interface paths {
          * Put an zaaktype_informatieobjecttype
          * @description Fully update a zaaktype_informatieobjecttype from Open Zaak.
          */
-        put: operations["service_zaaktypen_zaaktypeinformatieobjecttypen_update"];
+        put: operations["zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_update"];
         post?: never;
         /**
          * Delete an zaaktype_informatieobjecttype
          * @description Remove permanently a zaaktype_informatieobjecttype from Open Zaak.
          */
-        delete: operations["service_zaaktypen_zaaktypeinformatieobjecttypen_destroy"];
+        delete: operations["zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_destroy"];
         options?: never;
         head?: never;
         /**
          * Patch an zaaktype_informatieobjecttype
          * @description Partially update a zaaktype_informatieobjecttype from Open Zaak.
          */
-        patch: operations["service_zaaktypen_zaaktypeinformatieobjecttypen_partial_update"];
+        patch: operations["zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_partial_update"];
         trace?: never;
     };
-    "/api/v1/service/choices/": {
+    "/api/v2/zgw/service/choices/": {
         parameters: {
             query?: never;
             header?: never;
@@ -690,7 +710,7 @@ export interface paths {
          * Get Open Zaak choices
          * @description Get the available Open Zaak catalogi instances. The value is the slug of the configured service, while the label is the name of the service.
          */
-        get: operations["service_choices_retrieve"];
+        get: operations["zgw_service_choices_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -699,7 +719,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/template/zaaktype/": {
+    "/api/v2/zgw/template/zaaktype/": {
         parameters: {
             query?: never;
             header?: never;
@@ -716,7 +736,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/template/zaaktype/{uuid}/": {
+    "/api/v2/zgw/template/zaaktype/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -724,27 +744,7 @@ export interface paths {
             cookie?: never;
         };
         /** Get ZaakTypeSjabloon */
-        get: operations["template_zaaktype_retrieve"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/whoami/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Who Am I
-         * @description Returns the current logged in user.
-         */
-        get: operations["whoami_retrieve"];
+        get: operations["zgw_template_zaaktype_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3259,6 +3259,25 @@ export interface operations {
             };
         };
     };
+    whoami_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+        };
+    };
     service_resultaten_retrieve_one: {
         parameters: {
             query: {
@@ -3304,7 +3323,7 @@ export interface operations {
             };
         };
     };
-    service_catalogi_choices_retrieve: {
+    zgw_service_catalogi_choices_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -3341,7 +3360,7 @@ export interface operations {
             };
         };
     };
-    service_informatieobjecttypen_retrieve: {
+    zgw_service_informatieobjecttypen_retrieve: {
         parameters: {
             query?: {
                 catalogus?: string;
@@ -3394,7 +3413,7 @@ export interface operations {
             };
         };
     };
-    service_informatieobjecttypen_create: {
+    zgw_service_informatieobjecttypen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3483,7 +3502,7 @@ export interface operations {
             };
         };
     };
-    service_informatieobjecttypen_update: {
+    zgw_service_informatieobjecttypen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3535,7 +3554,7 @@ export interface operations {
             };
         };
     };
-    service_informatieobjecttypen_destroy: {
+    zgw_service_informatieobjecttypen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -3580,7 +3599,7 @@ export interface operations {
             };
         };
     };
-    service_informatieobjecttypen_partial_update: {
+    zgw_service_informatieobjecttypen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3661,7 +3680,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_retrieve: {
+    zgw_service_zaaktypen_retrieve: {
         parameters: {
             query?: {
                 catalogus?: string;
@@ -3715,7 +3734,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_create: {
+    zgw_service_zaaktypen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3804,7 +3823,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_update: {
+    zgw_service_zaaktypen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3856,7 +3875,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_destroy: {
+    zgw_service_zaaktypen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -3901,7 +3920,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_partial_update: {
+    zgw_service_zaaktypen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3982,7 +4001,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_besluittypen_retrieve: {
+    zgw_service_zaaktypen_besluittypen_retrieve: {
         parameters: {
             query?: {
                 datumGeldigheid?: string;
@@ -4035,7 +4054,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_besluittypen_create: {
+    zgw_service_zaaktypen_besluittypen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4126,7 +4145,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_besluittypen_update: {
+    zgw_service_zaaktypen_besluittypen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4179,7 +4198,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_besluittypen_destroy: {
+    zgw_service_zaaktypen_besluittypen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -4225,7 +4244,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_besluittypen_partial_update: {
+    zgw_service_zaaktypen_besluittypen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4278,7 +4297,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_eigenschappen_retrieve: {
+    zgw_service_zaaktypen_eigenschappen_retrieve: {
         parameters: {
             query?: {
                 datumGeldigheid?: string;
@@ -4330,7 +4349,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_eigenschappen_create: {
+    zgw_service_zaaktypen_eigenschappen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4421,7 +4440,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_eigenschappen_update: {
+    zgw_service_zaaktypen_eigenschappen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4474,7 +4493,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_eigenschappen_destroy: {
+    zgw_service_zaaktypen_eigenschappen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -4520,7 +4539,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_eigenschappen_partial_update: {
+    zgw_service_zaaktypen_eigenschappen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4573,7 +4592,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_resultaattypen_retrieve: {
+    zgw_service_zaaktypen_resultaattypen_retrieve: {
         parameters: {
             query?: {
                 datumGeldigheid?: string;
@@ -4625,7 +4644,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_resultaattypen_create: {
+    zgw_service_zaaktypen_resultaattypen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4716,7 +4735,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_resultaattypen_update: {
+    zgw_service_zaaktypen_resultaattypen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4769,7 +4788,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_resultaattypen_destroy: {
+    zgw_service_zaaktypen_resultaattypen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -4815,7 +4834,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_resultaattypen_partial_update: {
+    zgw_service_zaaktypen_resultaattypen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4868,7 +4887,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_roltypen_retrieve: {
+    zgw_service_zaaktypen_roltypen_retrieve: {
         parameters: {
             query?: {
                 datumGeldigheid?: string;
@@ -4922,7 +4941,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_roltypen_create: {
+    zgw_service_zaaktypen_roltypen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5013,7 +5032,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_roltypen_update: {
+    zgw_service_zaaktypen_roltypen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5066,7 +5085,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_roltypen_destroy: {
+    zgw_service_zaaktypen_roltypen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -5112,7 +5131,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_roltypen_partial_update: {
+    zgw_service_zaaktypen_roltypen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5165,7 +5184,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_statustypen_retrieve: {
+    zgw_service_zaaktypen_statustypen_retrieve: {
         parameters: {
             query?: {
                 datumGeldigheid?: string;
@@ -5217,7 +5236,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_statustypen_create: {
+    zgw_service_zaaktypen_statustypen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5308,7 +5327,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_statustypen_update: {
+    zgw_service_zaaktypen_statustypen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5361,7 +5380,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_statustypen_destroy: {
+    zgw_service_zaaktypen_statustypen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -5407,7 +5426,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_statustypen_partial_update: {
+    zgw_service_zaaktypen_statustypen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5460,7 +5479,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaakobjecttypen_retrieve: {
+    zgw_service_zaaktypen_zaakobjecttypen_retrieve: {
         parameters: {
             query?: {
                 anderObjecttype?: boolean;
@@ -5517,7 +5536,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaakobjecttypen_create: {
+    zgw_service_zaaktypen_zaakobjecttypen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5608,7 +5627,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaakobjecttypen_update: {
+    zgw_service_zaaktypen_zaakobjecttypen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5661,7 +5680,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaakobjecttypen_destroy: {
+    zgw_service_zaaktypen_zaakobjecttypen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -5707,7 +5726,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaakobjecttypen_partial_update: {
+    zgw_service_zaaktypen_zaakobjecttypen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5760,7 +5779,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaaktypeinformatieobjecttypen_retrieve: {
+    zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_retrieve: {
         parameters: {
             query?: {
                 informatieobjecttype?: string;
@@ -5812,7 +5831,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaaktypeinformatieobjecttypen_create: {
+    zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5903,7 +5922,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaaktypeinformatieobjecttypen_update: {
+    zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5956,7 +5975,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaaktypeinformatieobjecttypen_destroy: {
+    zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -6002,7 +6021,7 @@ export interface operations {
             };
         };
     };
-    service_zaaktypen_zaaktypeinformatieobjecttypen_partial_update: {
+    zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -6055,7 +6074,7 @@ export interface operations {
             };
         };
     };
-    service_choices_retrieve: {
+    zgw_service_choices_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -6093,7 +6112,7 @@ export interface operations {
             };
         };
     };
-    template_zaaktype_retrieve: {
+    zgw_template_zaaktype_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -6110,25 +6129,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Sjabloon_OptionalExpandableZaakTypeRequest_"];
-                };
-            };
-        };
-    };
-    whoami_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["User"];
                 };
             };
         };

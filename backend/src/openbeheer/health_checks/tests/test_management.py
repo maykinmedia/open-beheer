@@ -2,7 +2,7 @@ from io import StringIO
 
 from django.core.management import call_command
 
-from zgw_consumers.constants import APITypes
+from zgw_consumers.constants import APITypes, AuthTypes
 from zgw_consumers.test.factories import ServiceFactory
 
 from openbeheer.utils.tests import VCRTestCase
@@ -19,6 +19,7 @@ class HealthCheckManagementTest(VCRTestCase):
             api_root="http://localhost:8003/catalogi/api/v0-alpha-non-existent/",
             client_id="test-vcr",
             secret="test-vcr",
+            auth_type=AuthTypes.zgw,
         )
 
     def test_without_traceback(self):

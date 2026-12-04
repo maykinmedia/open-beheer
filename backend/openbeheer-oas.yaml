@@ -4,7 +4,7 @@ info:
   version: 0.9.1
   description: Open Beheer
 paths:
-  /api/v1/auth/ensure-csrf-token/:
+  /api/v2/auth/ensure-csrf-token/:
     get:
       operationId: auth_ensure_csrf_token_retrieve
       summary: Get CSRF cookie
@@ -15,7 +15,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/auth/login/:
+  /api/v2/auth/login/:
     post:
       operationId: auth_login_create
       summary: Login
@@ -38,7 +38,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/auth/logout/:
+  /api/v2/auth/logout/:
     post:
       operationId: auth_logout_create
       summary: Logout
@@ -49,7 +49,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/health-checks/:
+  /api/v2/health-checks/:
     get:
       operationId: health_checks_retrieve
       description: Obtain information about whether the application is configured
@@ -66,7 +66,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/list_HealthCheckSerialisedResult_'
           description: ''
-  /api/v1/oidc-info/:
+  /api/v2/oidc-info/:
     get:
       operationId: oidc_info_retrieve
       description: 'Returns info about OIDC that is needed by the frontend. '
@@ -80,7 +80,23 @@ paths:
               schema:
                 $ref: '#/components/schemas/OIDCInfo'
           description: ''
-  /api/v1/selectielijst/resultaten/:
+  /api/v2/whoami/:
+    get:
+      operationId: whoami_retrieve
+      description: Returns the current logged in user.
+      summary: Who Am I
+      tags:
+      - Users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/v2/zgw/selectielijst/resultaten/:
     get:
       operationId: service_resultaten_retrieve_one
       description: Retrieve a Resultaat from Selectielijst.
@@ -120,9 +136,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/catalogi/choices/:
+  /api/v2/zgw/service/{slug}/catalogi/choices/:
     get:
-      operationId: service_catalogi_choices_retrieve
+      operationId: zgw_service_catalogi_choices_retrieve
       description: Retrieve the catalogues available in an Open Zaak instance. The
         value is the URL of the catalogus as returned from Open Zaak, while the label
         is the name of the catalogue (if configured) and otherwise the domain field.
@@ -156,9 +172,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/informatieobjecttypen/:
+  /api/v2/zgw/service/{slug}/informatieobjecttypen/:
     get:
-      operationId: service_informatieobjecttypen_retrieve
+      operationId: zgw_service_informatieobjecttypen_retrieve
       description: Retrive informatieobjecttypen from Open Zaak.
       summary: Get informatieobjecttypen
       parameters:
@@ -235,7 +251,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_informatieobjecttypen_create
+      operationId: zgw_service_informatieobjecttypen_create
       description: Create an informatieobjecttypen.
       summary: Create an informatieobjecttypen
       parameters:
@@ -279,7 +295,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/informatieobjecttypen/{uuid}/:
+  /api/v2/zgw/service/{slug}/informatieobjecttypen/{uuid}/:
     get:
       operationId: service_informatieobjecttypen_retrieve_one
       description: Retrive an informatieobjecttype from Open Zaak.
@@ -326,7 +342,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_informatieobjecttypen_update
+      operationId: zgw_service_informatieobjecttypen_update
       description: Fully update an informatieobjecttype from Open Zaak. This will
         work only with an Open Zaak API token with the `catalogi.geforceerd-schrijven`
         permission if the informatieobjecttype is not a concept. Otherwise will return
@@ -386,7 +402,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_informatieobjecttypen_partial_update
+      operationId: zgw_service_informatieobjecttypen_partial_update
       description: Partially update a informatieobjecttype from Open Zaak. This will
         work only with an Open Zaak API token with the `catalogi.geforceerd-schrijven`
         permission if the informatieobjecttype is not a concept. Otherwise will return
@@ -445,7 +461,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_informatieobjecttypen_destroy
+      operationId: zgw_service_informatieobjecttypen_destroy
       description: Remove permanently an informatieobjecttype from OZ.
       summary: Delete an informatieobjecttype
       parameters:
@@ -485,7 +501,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/informatieobjecttypen/{uuid}/publish/:
+  /api/v2/zgw/service/{slug}/informatieobjecttypen/{uuid}/publish/:
     post:
       operationId: informatieobjecttype_publish
       description: Publish an informatieobjecttype
@@ -515,9 +531,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ZGWError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/:
+  /api/v2/zgw/service/{slug}/zaaktypen/:
     get:
-      operationId: service_zaaktypen_retrieve
+      operationId: zgw_service_zaaktypen_retrieve
       description: Retrieve zaaktypen from Open Zaak.
       summary: Get zaaktypen
       parameters:
@@ -599,7 +615,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_zaaktypen_create
+      operationId: zgw_service_zaaktypen_create
       description: Create a zaaktype.
       summary: Create a zaaktype
       parameters:
@@ -643,7 +659,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/list_ZGWError_'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{uuid}/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{uuid}/:
     get:
       operationId: service_zaaktype_retrieve_one
       description: Retrive a zaaktype from Open Zaak.
@@ -690,7 +706,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_zaaktypen_update
+      operationId: zgw_service_zaaktypen_update
       description: Fully update a zaaktype from Open Zaak. According to OZ specs,
         this should only work with draft zaaktypen. In practice, it modifies also
         the non-draft zaaktypen.
@@ -749,7 +765,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_zaaktypen_partial_update
+      operationId: zgw_service_zaaktypen_partial_update
       description: Partially update a zaaktype from Open Zaak. According to OZ specs,
         this should only work with draft zaaktypen. In practice, it modifies also
         the non-draft zaaktypen.
@@ -807,7 +823,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_zaaktypen_destroy
+      operationId: zgw_service_zaaktypen_destroy
       description: Delete a zaaktype from Open Zaak. According to OZ specs, this should
         only work with draft zaaktypen. In practice, it deletes also the published
         zaaktypen.
@@ -849,7 +865,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{uuid}/publish/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{uuid}/publish/:
     post:
       operationId: service_zaaktypen_publish
       description: Publish a zaaktype
@@ -879,9 +895,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ZGWError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/besluittypen/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/besluittypen/:
     get:
-      operationId: service_zaaktypen_besluittypen_retrieve
+      operationId: zgw_service_zaaktypen_besluittypen_retrieve
       description: Retrive Besluittypen from Open Zaak.
       summary: Get Besluittypen
       parameters:
@@ -964,7 +980,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_zaaktypen_besluittypen_create
+      operationId: zgw_service_zaaktypen_besluittypen_create
       description: Create an Besluittypen.
       summary: Create an Besluittypen
       parameters:
@@ -1014,7 +1030,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/besluittypen/{uuid}/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/besluittypen/{uuid}/:
     get:
       operationId: service_besluittypen_retrieve_one
       description: Retrieve an Besluittype from Open Zaak.
@@ -1067,7 +1083,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_zaaktypen_besluittypen_update
+      operationId: zgw_service_zaaktypen_besluittypen_update
       description: Fully update a Besluittype from Open Zaak.
       summary: Put an Besluittype
       parameters:
@@ -1130,7 +1146,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_zaaktypen_besluittypen_partial_update
+      operationId: zgw_service_zaaktypen_besluittypen_partial_update
       description: Partially update a Besluittype from Open Zaak.
       summary: Patch an Besluittype
       parameters:
@@ -1192,7 +1208,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_zaaktypen_besluittypen_destroy
+      operationId: zgw_service_zaaktypen_besluittypen_destroy
       description: Remove permanently a Besluittype from Open Zaak.
       summary: Delete an Besluittype
       parameters:
@@ -1238,9 +1254,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/eigenschappen/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/eigenschappen/:
     get:
-      operationId: service_zaaktypen_eigenschappen_retrieve
+      operationId: zgw_service_zaaktypen_eigenschappen_retrieve
       description: Retrieve eigenschappen from Open Zaak.
       summary: Get eigenschappen
       parameters:
@@ -1313,7 +1329,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_zaaktypen_eigenschappen_create
+      operationId: zgw_service_zaaktypen_eigenschappen_create
       description: Create an eigenschappen.
       summary: Create an eigenschappen
       parameters:
@@ -1363,7 +1379,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/eigenschappen/{uuid}/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/eigenschappen/{uuid}/:
     get:
       operationId: service_eigenschappen_retrieve_one
       description: Retrieve an eigenschap from Open Zaak.
@@ -1416,7 +1432,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_zaaktypen_eigenschappen_update
+      operationId: zgw_service_zaaktypen_eigenschappen_update
       description: Fully update a eigenschap from Open Zaak.
       summary: Put an eigenschappe
       parameters:
@@ -1479,7 +1495,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_zaaktypen_eigenschappen_partial_update
+      operationId: zgw_service_zaaktypen_eigenschappen_partial_update
       description: Partially update a eigenschap from Open Zaak.
       summary: Patch an eigenschappe
       parameters:
@@ -1541,7 +1557,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_zaaktypen_eigenschappen_destroy
+      operationId: zgw_service_zaaktypen_eigenschappen_destroy
       description: Remove permanently a eigenschap from Open Zaak.
       summary: Delete an eigenschappe
       parameters:
@@ -1587,9 +1603,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/resultaattypen/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/resultaattypen/:
     get:
-      operationId: service_zaaktypen_resultaattypen_retrieve
+      operationId: zgw_service_zaaktypen_resultaattypen_retrieve
       description: Retrive resultaattypen from Open Zaak.
       summary: Get resultaattypen
       parameters:
@@ -1662,7 +1678,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_zaaktypen_resultaattypen_create
+      operationId: zgw_service_zaaktypen_resultaattypen_create
       description: Create an resultaattypen.
       summary: Create an resultaattypen
       parameters:
@@ -1712,7 +1728,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/resultaattypen/{uuid}/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/resultaattypen/{uuid}/:
     get:
       operationId: service_resultaattypen_retrieve_one
       description: Retrieve an resultaattype from Open Zaak.
@@ -1765,7 +1781,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_zaaktypen_resultaattypen_update
+      operationId: zgw_service_zaaktypen_resultaattypen_update
       description: Fully update a resultaattype from Open Zaak.
       summary: Put an resultaattype
       parameters:
@@ -1828,7 +1844,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_zaaktypen_resultaattypen_partial_update
+      operationId: zgw_service_zaaktypen_resultaattypen_partial_update
       description: Partially update a resultaattype from Open Zaak.
       summary: Patch an resultaattype
       parameters:
@@ -1890,7 +1906,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_zaaktypen_resultaattypen_destroy
+      operationId: zgw_service_zaaktypen_resultaattypen_destroy
       description: Remove permanently a resultaattype from Open Zaak.
       summary: Delete an resultaattype
       parameters:
@@ -1936,9 +1952,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/roltypen/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/roltypen/:
     get:
-      operationId: service_zaaktypen_roltypen_retrieve
+      operationId: zgw_service_zaaktypen_roltypen_retrieve
       description: Retrive roltypen from Open Zaak.
       summary: Get roltypen
       parameters:
@@ -2022,7 +2038,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_zaaktypen_roltypen_create
+      operationId: zgw_service_zaaktypen_roltypen_create
       description: Create an roltypen.
       summary: Create an roltypen
       parameters:
@@ -2072,7 +2088,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/roltypen/{uuid}/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/roltypen/{uuid}/:
     get:
       operationId: service_roltypen_retrieve_one
       description: Retrieve an roltype from Open Zaak.
@@ -2125,7 +2141,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_zaaktypen_roltypen_update
+      operationId: zgw_service_zaaktypen_roltypen_update
       description: Fully update a roltype from Open Zaak.
       summary: Put an roltype
       parameters:
@@ -2188,7 +2204,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_zaaktypen_roltypen_partial_update
+      operationId: zgw_service_zaaktypen_roltypen_partial_update
       description: Partially update a roltype from Open Zaak.
       summary: Patch an roltype
       parameters:
@@ -2250,7 +2266,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_zaaktypen_roltypen_destroy
+      operationId: zgw_service_zaaktypen_roltypen_destroy
       description: Remove permanently a roltype from Open Zaak.
       summary: Delete an roltype
       parameters:
@@ -2296,9 +2312,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/statustypen/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/statustypen/:
     get:
-      operationId: service_zaaktypen_statustypen_retrieve
+      operationId: zgw_service_zaaktypen_statustypen_retrieve
       description: Retrive statustypen from Open Zaak.
       summary: Get statustypen
       parameters:
@@ -2371,7 +2387,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_zaaktypen_statustypen_create
+      operationId: zgw_service_zaaktypen_statustypen_create
       description: Create an statustypen.
       summary: Create an statustypen
       parameters:
@@ -2421,7 +2437,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/statustypen/{uuid}/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/statustypen/{uuid}/:
     get:
       operationId: service_statustypen_retrieve_one
       description: Retrieve an statustype from Open Zaak.
@@ -2474,7 +2490,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_zaaktypen_statustypen_update
+      operationId: zgw_service_zaaktypen_statustypen_update
       description: Fully update a statustype from Open Zaak.
       summary: Put an statustype
       parameters:
@@ -2537,7 +2553,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_zaaktypen_statustypen_partial_update
+      operationId: zgw_service_zaaktypen_statustypen_partial_update
       description: Partially update a statustype from Open Zaak.
       summary: Patch an statustype
       parameters:
@@ -2599,7 +2615,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_zaaktypen_statustypen_destroy
+      operationId: zgw_service_zaaktypen_statustypen_destroy
       description: Remove permanently a statustype from Open Zaak.
       summary: Delete an statustype
       parameters:
@@ -2645,9 +2661,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/zaakobjecttypen/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/zaakobjecttypen/:
     get:
-      operationId: service_zaaktypen_zaakobjecttypen_retrieve
+      operationId: zgw_service_zaaktypen_zaakobjecttypen_retrieve
       description: Retrive zaakobjecttypen from Open Zaak.
       summary: Get zaakobjecttypen
       parameters:
@@ -2741,7 +2757,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_zaaktypen_zaakobjecttypen_create
+      operationId: zgw_service_zaaktypen_zaakobjecttypen_create
       description: Create an zaakobjecttypen.
       summary: Create an zaakobjecttypen
       parameters:
@@ -2791,7 +2807,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/zaakobjecttypen/{uuid}/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/zaakobjecttypen/{uuid}/:
     get:
       operationId: service_zaakobjecttypen_retrieve_one
       description: Retrieve an zaakobjecttype from Open Zaak.
@@ -2844,7 +2860,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_zaaktypen_zaakobjecttypen_update
+      operationId: zgw_service_zaaktypen_zaakobjecttypen_update
       description: Fully update a zaakobjecttype from Open Zaak.
       summary: Put an zaakobjecttype
       parameters:
@@ -2907,7 +2923,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_zaaktypen_zaakobjecttypen_partial_update
+      operationId: zgw_service_zaaktypen_zaakobjecttypen_partial_update
       description: Partially update a zaakobjecttype from Open Zaak.
       summary: Patch an zaakobjecttype
       parameters:
@@ -2969,7 +2985,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_zaaktypen_zaakobjecttypen_destroy
+      operationId: zgw_service_zaaktypen_zaakobjecttypen_destroy
       description: Remove permanently a zaakobjecttype from Open Zaak.
       summary: Delete an zaakobjecttype
       parameters:
@@ -3015,9 +3031,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/zaaktypeinformatieobjecttypen/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/zaaktypeinformatieobjecttypen/:
     get:
-      operationId: service_zaaktypen_zaaktypeinformatieobjecttypen_retrieve
+      operationId: zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_retrieve
       description: Retrive zaaktype-informatieobjecttypen from Open Zaak.
       summary: Get zaaktype-informatieobjecttypen
       parameters:
@@ -3093,7 +3109,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     post:
-      operationId: service_zaaktypen_zaaktypeinformatieobjecttypen_create
+      operationId: zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_create
       description: Create a zaaktype-informatieobjecttype. The informatieobjecttype
         and the zaaktype need to belong to the same catalogus
       summary: Create a zaaktype-informatieobjecttype
@@ -3144,7 +3160,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/{slug}/zaaktypen/{zaaktype}/zaaktypeinformatieobjecttypen/{uuid}/:
+  /api/v2/zgw/service/{slug}/zaaktypen/{zaaktype}/zaaktypeinformatieobjecttypen/{uuid}/:
     get:
       operationId: service_zaaktypeinformatieobjecttypen_retrieve_one
       description: Retrieve an zaaktype_informatieobjecttype from Open Zaak.
@@ -3197,7 +3213,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     put:
-      operationId: service_zaaktypen_zaaktypeinformatieobjecttypen_update
+      operationId: zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_update
       description: Fully update a zaaktype_informatieobjecttype from Open Zaak.
       summary: Put an zaaktype_informatieobjecttype
       parameters:
@@ -3260,7 +3276,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     patch:
-      operationId: service_zaaktypen_zaaktypeinformatieobjecttypen_partial_update
+      operationId: zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_partial_update
       description: Partially update a zaaktype_informatieobjecttype from Open Zaak.
       summary: Patch an zaaktype_informatieobjecttype
       parameters:
@@ -3322,7 +3338,7 @@ paths:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
     delete:
-      operationId: service_zaaktypen_zaaktypeinformatieobjecttypen_destroy
+      operationId: zgw_service_zaaktypen_zaaktypeinformatieobjecttypen_destroy
       description: Remove permanently a zaaktype_informatieobjecttype from Open Zaak.
       summary: Delete an zaaktype_informatieobjecttype
       parameters:
@@ -3368,9 +3384,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
           description: ''
-  /api/v1/service/choices/:
+  /api/v2/zgw/service/choices/:
     get:
-      operationId: service_choices_retrieve
+      operationId: zgw_service_choices_retrieve
       description: Get the available Open Zaak catalogi instances. The value is the
         slug of the configured service, while the label is the name of the service.
       summary: Get Open Zaak choices
@@ -3385,7 +3401,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/list_OBOption_str_'
           description: ''
-  /api/v1/template/zaaktype/:
+  /api/v2/zgw/template/zaaktype/:
     get:
       operationId: template_zaaktype_list
       summary: Get ZaakTypeSjablonen
@@ -3400,9 +3416,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ZGWResponse_Sjabloon_OptionalExpandableZaakTypeRequest_'
           description: ''
-  /api/v1/template/zaaktype/{uuid}/:
+  /api/v2/zgw/template/zaaktype/{uuid}/:
     get:
-      operationId: template_zaaktype_retrieve
+      operationId: zgw_template_zaaktype_retrieve
       summary: Get ZaakTypeSjabloon
       parameters:
       - in: path
@@ -3421,22 +3437,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Sjabloon_OptionalExpandableZaakTypeRequest_'
-          description: ''
-  /api/v1/whoami/:
-    get:
-      operationId: whoami_retrieve
-      description: Returns the current logged in user.
-      summary: Who Am I
-      tags:
-      - Users
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/User'
           description: ''
 components:
   schemas:

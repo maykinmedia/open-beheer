@@ -39,27 +39,31 @@ from rest_framework.views import APIView as _APIView
 from typing_extensions import TypeIs
 
 from openbeheer.api.drf_spectacular.schema import MsgSpecFilterBackend
-from openbeheer.clients import iter_pages, ztc_client
+from openbeheer.clients import iter_pages
 from openbeheer.types import (
-    DetailResponse,
+    CamelCaseFieldName,
     ExternalServiceError,
-    FrontendFieldsets,
     OBField,
     OBList,
     OBOption,
     OBPagedQueryParams,
     OBPagination,
+)
+from openbeheer.utils.decorators import handle_service_errors
+from openbeheer.zgw.clients import ztc_client
+from openbeheer.zgw.types import (
+    DetailResponse,
+    FrontendFieldsets,
     VersionSummary,
     ZGWError,
     ZGWResponse,
 )
-from openbeheer.types._open_beheer import CamelCaseFieldName, ob_fields_of_type
-from openbeheer.utils.decorators import handle_service_errors
+from openbeheer.zgw.types._open_beheer import ob_fields_of_type
 
 if TYPE_CHECKING:
     from rest_framework.request import Request
 
-    from openbeheer.types._open_beheer import DetailResponseWithoutVersions
+    from openbeheer.zgw.types._open_beheer import DetailResponseWithoutVersions
 
     # poor man's Comprarable
     # don't want to import SupportsRichComparison from pyright's private _typeshed
