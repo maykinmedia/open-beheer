@@ -1,8 +1,7 @@
-import { use } from "react";
+import { useEffect, useState } from "react";
 import { useMatches } from "react-router";
 import type { RouteObject, UIMatch } from "react-router";
 
-const PROMISE_ROUTES = import("~/routes").then(({ getRoutes }) => getRoutes());
 /**
  * Returns the child routes for a given route ID.
  *
@@ -10,11 +9,17 @@ const PROMISE_ROUTES = import("~/routes").then(({ getRoutes }) => getRoutes());
  * @returns An array of child route objects, or an empty array if none are found.
  */
 export function useChildRoutes(id?: string) {
-  const routes = use(PROMISE_ROUTES);
+  const [routesState, setRoutesState] = useState<RouteObject[]>([]);
   const matches = useMatches();
 
+  useEffect(() => {
+    import("~/routes")
+      .then(({ getRoutes }) => getRoutes())
+      .then((routes) => setRoutesState(routes));
+  }, []);
+
   for (const currentMatch of matches.reverse()) {
-    const childRoutes = _resolveChildRoutes(id, currentMatch, routes);
+    const childRoutes = _resolveChildRoutes(id, currentMatch, routesState);
     if (childRoutes.length) {
       return childRoutes;
     }
