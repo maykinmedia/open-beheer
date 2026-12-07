@@ -12,33 +12,36 @@ from zgw_consumers.constants import APITypes
 from zgw_consumers.models import Service
 
 from openbeheer.clients import build_client
+from openbeheer.producten.config.models import ProductAPIConfig
 
 logger = structlog.get_logger(__name__)
 
 
 @cache
 def producttypen_client(slug: str = "") -> OpenProductClient | NoReturn:
-    """Return the OpenProductClient for the configured ProductTypen service
-
-    The empty slug `""` wil return whatever the "first" is if it exists.
     """
-    services = Service.objects.filter(api_type=APITypes.ptc)
-    if slug:
-        services = services.filter(slug=slug)
+    Return the OpenProductClient for the configured Producttypen service
+    """
+    api_config = ProductAPIConfig.get_solo()
 
-    if not (service := services.first()):
+    if api_config.producttypen_api_service is None:
         raise ImproperlyConfigured(__("No Producttypen service configured"))
 
-    client = build_client(
-        service,
-        client_factory=OpenProductClient,
+    return build_client(
+        api_config.producttypen_api_service, client_factory=OpenProductClient
     )
-    # passing as arg to build_client doesn't work
-    client.headers["Accept-Crs"] = "EPSG:4326"
-    return client
 
 
 @receiver([post_delete, post_save], sender=Service, weak=False)
 def _(sender, instance, **_):
     if instance.api_type == APITypes.ptc:
         producttypen_client.cache_clear()
+
+    api_config = ProductAPIConfig.get_solo()
+    if instance == api_config.producttypen_api_service:
+        ProductAPIConfig.clear_cache()
+
+
+@receiver([post_delete, post_save], sender=ProductAPIConfig, weak=False)
+def _(sender, instance, **_):
+    producttypen_client.cache_clear()
