@@ -1,5 +1,4 @@
 from functools import cache
-from typing import NoReturn
 
 from django.core.exceptions import ImproperlyConfigured
 from django.db.models.signals import post_delete, post_save
@@ -18,7 +17,7 @@ logger = structlog.get_logger(__name__)
 
 
 @cache
-def producttypen_client(slug: str = "") -> OpenProductClient | NoReturn:
+def producttypen_client() -> OpenProductClient:
     """
     Return the OpenProductClient for the configured Producttypen service
     """

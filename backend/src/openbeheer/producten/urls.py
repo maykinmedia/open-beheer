@@ -1,0 +1,10 @@
+from django.urls import include, path
+
+app_name = "producten"
+
+urlpatterns = [
+    path(
+        "producttypen/",
+        include("openbeheer.producten.producttypen.urls", namespace="producttypen"),
+    ),
+]
