@@ -19,6 +19,7 @@ class StatusTypeListViewTests(VCRAPITestCase):
         cls.service = ServiceFactory.create(
             api_type=APITypes.ztc,
             auth_type=AuthTypes.zgw,
+            api_root="http://localhost:8003/catalogi/api/v1",
             client_id="test-vcr",
             secret="test-vcr",
             slug="OZ",
