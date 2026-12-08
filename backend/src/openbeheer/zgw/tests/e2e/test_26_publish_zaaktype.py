@@ -20,7 +20,7 @@ from openbeheer.utils.tests import matcher_query_without_datum_geldigheid
         "query_without_datum_geldigheid",
     ],
 )
-def test_scenario_publish_informatieobjecttype(page: Page, runner: GherkinRunner):
+def test_scenario_publish_zaaktype(page: Page, runner: GherkinRunner):
     _ = runner
 
     _.given.user_exists()
@@ -41,6 +41,7 @@ def test_scenario_publish_informatieobjecttype(page: Page, runner: GherkinRunner
     _.given.resultaattype_exists(zaaktype)
 
     # Navigate to zaaktype
+    _.when.user_opens_application(page)
     _.when.user_logs_in(page)
     _.when.user_selects_catalogus(page, catalogus)
     _.when.user_navigates_to_zaaktype_detail_page(page, zaaktype)

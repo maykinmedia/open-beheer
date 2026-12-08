@@ -36,6 +36,7 @@ def test_scenario_publish_informatieobjecttype(page: Page, runner: GherkinRunner
     )
 
     # Navigate to informatieobjecttype
+    _.when.user_opens_application(page)
     _.when.user_logs_in(page)
     _.when.user_selects_catalogus(page, catalogus)
     _.when.user_navigates_to_informatieobjecttype_detail_page(
