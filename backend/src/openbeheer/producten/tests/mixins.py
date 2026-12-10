@@ -23,7 +23,7 @@ class ProductTypeMixin(BaseTestCase):
         ServiceFactory.create(
             label="Producttypen API",
             slug="producttypen-service",
-            api_root="http://localhost:8005/producttypen/api/v1/",
+            api_root="http://localhost:8005/",
             api_type=APITypes.ptc,
             auth_type=AuthTypes.api_key,
             header_key="Authorization",

@@ -474,7 +474,7 @@ maykin-2fa==1.0.2
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   -r requirements/type-checking.txt
-maykin-api-clients @ git+https://github.com/maykinmedia/maykin-api-clients@8559ba281576944ae42e9ef047993f3764338ede
+maykin-api-clients @ git+https://github.com/maykinmedia/maykin-api-clients@5b8b37d355a540d150f035ad2b719d2aedf2fc1d
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt

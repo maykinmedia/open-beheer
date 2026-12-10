@@ -71,7 +71,7 @@ zgw_consumers:
     auth_type: no_auth
   - identifier: producttypen-service
     label: Producttypen API
-    api_root: http://localhost:8005/producttypen/api/v1/
+    api_root: http://localhost:8005/
     api_type: ptc
     auth_type: api_key
     header_key: Authorization
