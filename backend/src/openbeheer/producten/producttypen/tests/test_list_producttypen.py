@@ -2,7 +2,6 @@ import requests_mock
 from requests.exceptions import ConnectionError
 from rest_framework import status
 from rest_framework.reverse import reverse
-from vcr.record_mode import RecordMode
 
 from openbeheer.accounts.tests.factories import UserFactory
 from openbeheer.producten.tests.mixins import ProductTypeMixin
@@ -10,8 +9,6 @@ from openbeheer.utils.tests import VCRAPITestCase
 
 
 class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
-    VCR_RECORD_MODE = RecordMode.ONCE
-
     @classmethod
     def setUpTestData(cls):
         super().setUpTestData()
@@ -52,8 +49,26 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
                 "editable": False,
                 "filterLookup": "naam",
             },
+            {
+                "name": "doelgroep",
+                "type": "string",
+                "editable": False,
+                "options": [
+                    {"label": "Burgers", "value": "burgers"},
+                    {"label": "Interne organisatie", "value": "interne_organisatie"},
+                    {
+                        "label": "Samenwerkingspartners",
+                        "value": "samenwerkingspartners",
+                    },
+                    {
+                        "label": "Bedrijven en instellingen",
+                        "value": "bedrijven_en_instellingen",
+                    },
+                ],
+            },
+            {"name": "themas", "type": "string", "editable": False},
             {"name": "samenvatting", "type": "text", "editable": False},
-            {"name": "aanmaakDatum", "type": "string", "editable": False},
+            {"name": "aanmaakDatum", "type": "date", "editable": False},
             {
                 "name": "gepubliceerd",
                 "type": "boolean",
