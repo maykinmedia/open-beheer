@@ -17,7 +17,7 @@ class ThemaSerializer(serializers.Serializer):
     naam = serializers.CharField()
 
 
-class ProductTypeSummarySerializer(serializers.Serializer):
+class ProductTypeDetailSerializer(serializers.Serializer):
     uuid = serializers.UUIDField()
     naam = serializers.CharField()
     doelgroep = serializers.ChoiceField(choices=DOELGROEP_CHOICES)
@@ -29,4 +29,4 @@ class ProductTypeSummarySerializer(serializers.Serializer):
 
 
 class ProductTypeListSerializer(PaginatedListSerializer):
-    results = ProductTypeSummarySerializer(many=True)
+    results = ProductTypeDetailSerializer(many=True)
