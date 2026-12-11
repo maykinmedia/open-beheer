@@ -582,7 +582,9 @@ requests==2.34.2
     #   sphinx
     #   zgw-consumers
 requests-mock==1.12.1
-    # via -r requirements/test-tools.in
+    # via
+    #   -r requirements/test-tools.in
+    #   -r requirements/type-checking.txt
 roman-numerals-py==3.1.0
     # via sphinx
 rpds-py==0.24.0

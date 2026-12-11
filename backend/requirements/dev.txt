@@ -719,6 +719,7 @@ requests-mock==1.12.1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
+    #   -r requirements/type-checking.txt
 rich==13.9.4
     # via
     #   bump-my-version
