@@ -2411,14 +2411,7 @@ export interface components {
          * @enum {unknown}
          */
         Procestermijn: "" | "bestaansduur_procesobject" | "ingeschatte_bestaansduur_procesobject" | "nihil" | "samengevoegd_met_bewaartermijn" | "vast_te_leggen_datum";
-        ProductTypeList: {
-            /** @description Metadata describing the available columns, filter lookups and display options. */
-            fields: components["schemas"]["FieldMetadata"][];
-            /** @description Pagination information for the returned results. */
-            pagination: components["schemas"]["Pagination"];
-            results: components["schemas"]["ProductTypeSummary"][];
-        };
-        ProductTypeSummary: {
+        ProductTypeDetail: {
             /** Format: uuid */
             uuid: string;
             naam: string;
@@ -2436,6 +2429,13 @@ export interface components {
             /** Format: date-time */
             aanmaakDatum: string;
             gepubliceerd: boolean;
+        };
+        ProductTypeList: {
+            /** @description Metadata describing the available columns, filter lookups and display options. */
+            fields: components["schemas"]["FieldMetadata"][];
+            /** @description Pagination information for the returned results. */
+            pagination: components["schemas"]["Pagination"];
+            results: components["schemas"]["ProductTypeDetail"][];
         };
         /** ReferentieProces */
         ReferentieProces: {
