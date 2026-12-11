@@ -1,3 +1,5 @@
+from django.conf import settings
+
 from drf_spectacular.utils import extend_schema
 from maykin_api_clients.contrib.open_product import ProductTypeParams
 from rest_framework.request import Request
@@ -12,9 +14,6 @@ from ...api.pagination import build_pagination
 from ...client import producttypen_client
 from .metadata import PRODUCTTYPE_LIST_FIELDS
 from .serializers import ProductTypeListSerializer, ProductTypeQuerySerializer
-
-# TODO move into settings
-PAGE_SIZE = 10
 
 
 class ProductTypeListView(APIView):
@@ -40,7 +39,7 @@ class ProductTypeListView(APIView):
         filters = query.validated_data
 
         # request API
-        params = ProductTypeParams(**filters, page_size=PAGE_SIZE)
+        params = ProductTypeParams(**filters, page_size=settings.PAGE_SIZE)
         with producttypen_client() as client:
             producttype_response = client.ProductType.list(params=params)
 
@@ -51,7 +50,7 @@ class ProductTypeListView(APIView):
                 request,
                 producttype_response,
                 page=filters["page"],
-                page_size=PAGE_SIZE,
+                page_size=settings.PAGE_SIZE,
             ),
             "results": producttype_response.results,
         }

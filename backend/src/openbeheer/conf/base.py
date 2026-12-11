@@ -770,3 +770,6 @@ LOG_OUTGOING_REQUESTS_HANDLER_ON_ERROR = sentry_sdk.capture_exception
 # For the time being the front-end hard codes to the first Service anyway.
 # So this is fine.
 OPEN_ZAAK_ADMIN_BASE_URL = config("OPEN_ZAAK_ADMIN_BASE_URL", default="")
+
+# Pagination
+PAGE_SIZE = config("PAGE_SIZE", default=10)
