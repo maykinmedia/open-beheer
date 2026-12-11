@@ -1,4 +1,6 @@
-from openbeheer.types import OBField, OBFieldType
+from openbeheer.types import OBField, OBFieldType, OBOption
+
+from .constants import DOELGROEP_CHOICES
 
 PRODUCTTYPE_LIST_FIELDS: tuple[OBField, ...] = (
     OBField(
@@ -16,12 +18,24 @@ PRODUCTTYPE_LIST_FIELDS: tuple[OBField, ...] = (
         filter_lookup="naam",
     ),
     OBField(
+        name="doelgroep",
+        type=OBFieldType.string,
+        options=[
+            OBOption(label=str(label), value=value)
+            for value, label in DOELGROEP_CHOICES
+        ],
+    ),
+    OBField(
+        name="themas",
+        type=OBFieldType.string,
+    ),
+    OBField(
         name="samenvatting",
         type=OBFieldType.text,
     ),
     OBField(
         name="aanmaak_datum",
-        type=OBFieldType.string,
+        type=OBFieldType.date,
     ),
     OBField(
         name="gepubliceerd",
