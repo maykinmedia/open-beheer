@@ -95,6 +95,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/producten/producttypen/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List producttypen */
+        get: operations["producten_producttypen_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/whoami/": {
         parameters: {
             query?: never;
@@ -1321,9 +1338,9 @@ export interface components {
             /** @default null */
             concept: boolean | null;
             /** @default null */
-            broncatalogus: null | components["schemas"]["BronCatalogus"];
+            broncatalogus: components["schemas"]["BronCatalogus"] | null;
             /** @default null */
-            bronzaaktype: null | components["schemas"]["BronZaaktype"];
+            bronzaaktype: components["schemas"]["BronZaaktype"] | null;
             /** @default null */
             eindeGeldigheid: string | null;
             /** @default null */
@@ -1454,9 +1471,9 @@ export interface components {
             /** @default null */
             selectielijstProcestype: string | null;
             /** @default null */
-            broncatalogus: null | components["schemas"]["BronCatalogusRequest"];
+            broncatalogus: components["schemas"]["BronCatalogusRequest"] | null;
             /** @default null */
-            bronzaaktype: null | components["schemas"]["BronZaaktypeRequest"];
+            bronzaaktype: components["schemas"]["BronZaaktypeRequest"] | null;
             /** @default null */
             eindeGeldigheid: string | null;
             /** @default null */
@@ -1468,6 +1485,45 @@ export interface components {
             title: string;
             detail: string;
             status: number;
+        };
+        FieldMetadata: {
+            /**
+             * Field name
+             * @description The name of the field.
+             */
+            name: string;
+            /**
+             * Field type
+             * @description The type used by the frontend to display the field.
+             *
+             *     * `boolean` - boolean
+             *     * `date` - date
+             *     * `duration` - duration
+             *     * `number` - number
+             *     * `string` - string
+             *     * `text` - text
+             * @enum {string}
+             */
+            type: "boolean" | "date" | "duration" | "number" | "string" | "text";
+            /**
+             * @description Indicates whether the field can be edited.
+             * @default false
+             */
+            editable: boolean;
+            /** @description Indicates whether a value is required. */
+            required?: boolean;
+            /** @description The currently applied filter value. */
+            filterValue?: unknown;
+            /** @description The query parameter used to filter results by this field. */
+            filterLookup?: string;
+            /** @description The available options for this field, if applicable. */
+            options?: components["schemas"]["FieldOption"][];
+        };
+        FieldOption: {
+            /** @description The human-readable label of the option. */
+            label: string;
+            /** @description The underlying value of the option. */
+            value: unknown;
         };
         /**
          * FormaatEnum
@@ -1540,7 +1596,7 @@ export interface components {
             /** @default null */
             trefwoord: string[] | null;
             /** @default null */
-            omschrijvingGeneriek: null | components["schemas"]["OmschrijvingGeneriek"];
+            omschrijvingGeneriek: components["schemas"]["OmschrijvingGeneriek"] | null;
             /** @default null */
             zaaktypen: string[] | null;
             /** @default null */
@@ -1584,7 +1640,7 @@ export interface components {
             /** @default null */
             trefwoord: string[] | null;
             /** @default null */
-            omschrijvingGeneriek: null | components["schemas"]["OmschrijvingGeneriekRequest"];
+            omschrijvingGeneriek: components["schemas"]["OmschrijvingGeneriekRequest"] | null;
         };
         /** InformatieObjectTypeSummary */
         InformatieObjectTypeSummary: {
@@ -1641,7 +1697,7 @@ export interface components {
             /** @default null */
             trefwoord: string[] | null;
             /** @default null */
-            omschrijvingGeneriek: null | components["schemas"]["OmschrijvingGeneriek"];
+            omschrijvingGeneriek: components["schemas"]["OmschrijvingGeneriek"] | null;
             /** @default null */
             zaaktypen: string[] | null;
             /** @default null */
@@ -2076,13 +2132,39 @@ export interface components {
             /** @default null */
             selectielijstProcestype: string | null;
             /** @default null */
-            broncatalogus: null | components["schemas"]["BronCatalogusRequest"];
+            broncatalogus: components["schemas"]["BronCatalogusRequest"] | null;
             /** @default null */
-            bronzaaktype: null | components["schemas"]["BronZaaktypeRequest"];
+            bronzaaktype: components["schemas"]["BronZaaktypeRequest"] | null;
             /** @default null */
             eindeGeldigheid: string | null;
             /** @default null */
             deelzaaktypen: (string | null)[] | null;
+        };
+        Pagination: {
+            /**
+             * Total count
+             * @description The total number of results matching the applied filters.
+             */
+            count: number;
+            /**
+             * Current page
+             * @description The page number of the current results.
+             */
+            page: number;
+            /** @description The maximum number of results returned per page. */
+            pageSize: number;
+            /**
+             * Next page
+             * Format: uri
+             * @description The URL of the next page of results, or null if there is none.
+             */
+            next: string | null;
+            /**
+             * Previous page
+             * Format: uri
+             * @description The URL of the previous page of results, or null if there is none.
+             */
+            previous: string | null;
         };
         /** PatchedBesluitTypeRequest */
         PatchedPatchedBesluitTypeRequest: {
@@ -2152,7 +2234,7 @@ export interface components {
             /** @default null */
             trefwoord: string[] | null;
             /** @default null */
-            omschrijvingGeneriek: null | components["schemas"]["OmschrijvingGeneriekRequest"];
+            omschrijvingGeneriek: components["schemas"]["OmschrijvingGeneriekRequest"] | null;
         };
         /** PatchedResultaatTypeRequest */
         PatchedPatchedResultaatTypeRequest: {
@@ -2171,7 +2253,7 @@ export interface components {
             /** @default null */
             archiefactietermijn: string | null;
             /** @default null */
-            brondatumArchiefprocedure: null | components["schemas"]["BrondatumArchiefprocedureRequest"];
+            brondatumArchiefprocedure: components["schemas"]["BrondatumArchiefprocedureRequest"] | null;
             /** @default null */
             procesobjectaard: string | null;
             /** @default null */
@@ -2302,13 +2384,13 @@ export interface components {
             /** @default null */
             selectielijstProcestype: string | null;
             /** @default null */
-            referentieproces: null | components["schemas"]["ReferentieProcesRequest"];
+            referentieproces: components["schemas"]["ReferentieProcesRequest"] | null;
             /** @default null */
             verantwoordelijke: string | null;
             /** @default null */
-            broncatalogus: null | components["schemas"]["BronCatalogusRequest"];
+            broncatalogus: components["schemas"]["BronCatalogusRequest"] | null;
             /** @default null */
-            bronzaaktype: null | components["schemas"]["BronZaaktypeRequest"];
+            bronzaaktype: components["schemas"]["BronZaaktypeRequest"] | null;
             /** @default null */
             beginGeldigheid: string | null;
             /** @default null */
@@ -2329,6 +2411,32 @@ export interface components {
          * @enum {unknown}
          */
         Procestermijn: "" | "bestaansduur_procesobject" | "ingeschatte_bestaansduur_procesobject" | "nihil" | "samengevoegd_met_bewaartermijn" | "vast_te_leggen_datum";
+        ProductTypeList: {
+            /** @description Metadata describing the available columns, filter lookups and display options. */
+            fields: components["schemas"]["FieldMetadata"][];
+            /** @description Pagination information for the returned results. */
+            pagination: components["schemas"]["Pagination"];
+            results: components["schemas"]["ProductTypeSummary"][];
+        };
+        ProductTypeSummary: {
+            /** Format: uuid */
+            uuid: string;
+            naam: string;
+            /**
+             * @description * `burgers` - Burgers
+             *     * `interne_organisatie` - Interne organisatie
+             *     * `samenwerkingspartners` - Samenwerkingspartners
+             *     * `bedrijven_en_instellingen` - Bedrijven en instellingen
+             * @enum {string}
+             */
+            doelgroep: "burgers" | "interne_organisatie" | "samenwerkingspartners" | "bedrijven_en_instellingen";
+            themas: components["schemas"]["Thema"][];
+            code: string;
+            samenvatting: string;
+            /** Format: date-time */
+            aanmaakDatum: string;
+            gepubliceerd: boolean;
+        };
         /** ReferentieProces */
         ReferentieProces: {
             /**
@@ -2375,7 +2483,7 @@ export interface components {
             /** @default null */
             archiefactietermijn: string | null;
             /** @default null */
-            brondatumArchiefprocedure: null | components["schemas"]["BrondatumArchiefprocedure"];
+            brondatumArchiefprocedure: components["schemas"]["BrondatumArchiefprocedure"] | null;
             /** @default null */
             procesobjectaard: string | null;
             /** @default null */
@@ -2421,7 +2529,7 @@ export interface components {
             /** @default null */
             archiefactietermijn: string | null;
             /** @default null */
-            brondatumArchiefprocedure: null | components["schemas"]["BrondatumArchiefprocedureRequest"];
+            brondatumArchiefprocedure: components["schemas"]["BrondatumArchiefprocedureRequest"] | null;
             /** @default null */
             procesobjectaard: string | null;
             /** @default null */
@@ -2468,7 +2576,7 @@ export interface components {
             /** @default null */
             archiefactietermijn: string | null;
             /** @default null */
-            brondatumArchiefprocedure: null | components["schemas"]["BrondatumArchiefprocedure"];
+            brondatumArchiefprocedure: components["schemas"]["BrondatumArchiefprocedure"] | null;
             /** @default null */
             procesobjectaard: string | null;
             /** @default null */
@@ -2763,6 +2871,11 @@ export interface components {
             /** @default null */
             eindeObject: string | null;
         };
+        Thema: {
+            /** Format: uuid */
+            uuid: string;
+            naam: string;
+        };
         /**
          * UpdateFrequencyEnum
          * @enum {unknown}
@@ -2782,7 +2895,7 @@ export interface components {
          * VersionSummary
          * @description Summary of the different version of a ZTC resource.
          *
-         *         # TODO: what do we need to show per version?
+         *     # TODO: what do we need to show per version?
          */
         VersionSummary: {
             uuid: string;
@@ -3094,9 +3207,9 @@ export interface components {
             /** @default null */
             selectielijstProcestype: string | null;
             /** @default null */
-            broncatalogus: null | components["schemas"]["BronCatalogusRequest"];
+            broncatalogus: components["schemas"]["BronCatalogusRequest"] | null;
             /** @default null */
-            bronzaaktype: null | components["schemas"]["BronZaaktypeRequest"];
+            bronzaaktype: components["schemas"]["BronZaaktypeRequest"] | null;
             /** @default null */
             eindeGeldigheid: string | null;
             /** @default null */
@@ -3255,6 +3368,63 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OIDCInfo"];
+                };
+            };
+        };
+    };
+    producten_producttypen_retrieve: {
+        parameters: {
+            query?: {
+                code?: string;
+                gepubliceerd?: boolean;
+                naam?: string;
+                /** @description The page number to retrieve, starting at 1. */
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductTypeList"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
                 };
             };
         };
