@@ -33,7 +33,7 @@ def test_errors(page: Page, runner: GherkinRunner):
     # Login
     _.when.user_opens_application(page)
     _.when.user_logs_in(page)
-    _.then.path_should_be(page, "/OZ/")
+    _.then.path_should_be(page, "/zgw/OZ/")
 
     # Open detail view
     _.when.user_selects_catalogus(page, catalogus)

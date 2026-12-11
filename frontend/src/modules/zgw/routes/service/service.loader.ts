@@ -1,3 +1,4 @@
+import { strip } from "@maykin-ui/client-common";
 import { LoaderFunctionArgs, replace } from "react-router";
 import { loginRequired } from "~/modules/accounts/loaders/loginRequired.loader";
 
@@ -15,7 +16,10 @@ export type ServiceLoaderData = object;
  * Loader data can be obtained using `useLoaderData()` in ServicePage.
  */
 export const serviceLoader = loginRequired(
-  async ({ request }: LoaderFunctionArgs): Promise<ServiceLoaderData> => {
+  async ({
+    request,
+    pattern,
+  }: LoaderFunctionArgs): Promise<ServiceLoaderData> => {
     // No service specified, naively resolve the first available service.
     const serviceChoices = await getServiceChoices();
     const serviceChoice = serviceChoices?.[0];
@@ -26,9 +30,12 @@ export const serviceLoader = loginRequired(
     }
 
     // Redirect to resolved service.
+    const namespace = strip(pattern, "/").split("/")[0];
+
     const url = new URL(request.url);
-    const path = url.pathname;
-    const redirectTo = "/" + serviceChoice.value + path;
+    const path = url.pathname.replace(namespace, "").replace(/\/+/, "/");
+
+    const redirectTo = `/${namespace}/${serviceChoice.value}${path}`;
     return replace(redirectTo);
   },
 );

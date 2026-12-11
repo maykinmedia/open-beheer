@@ -1,7 +1,8 @@
 import { Errors, useAlert } from "@maykin-ui/admin-ui";
-import { cacheGet, cacheSet } from "@maykin-ui/client-common";
+import { cacheGet, cacheSet, strip } from "@maykin-ui/client-common";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import { useCurrentMatch } from "~/hooks/useCurrentMatch.ts";
 import { getUUIDFromString, isAbortError } from "~/lib/format";
 import { components } from "~/types";
 
@@ -14,8 +15,11 @@ export function useCatalogi(
   service: components["schemas"]["OBOption_str_"] | null,
 ) {
   const navigate = useNavigate();
-  const params = useParams();
-  const selectedCatalogusId = params.catalogusId;
+  const { catalogusId: selectedCatalogusId } = useParams();
+
+  const currentMatch = useCurrentMatch();
+  const namespace = strip(currentMatch.pathname, "/").split("/")[0];
+
   const cacheKey = `selectedCatalogusId:${service?.value ?? "unknown"}`;
 
   const [catalogiChoices, setCatalogiChoices] = useState<
@@ -26,9 +30,11 @@ export function useCatalogi(
   const handleCatalogusChange = (newCatalogusId: string) => {
     if (newCatalogusId) {
       void cacheSet(cacheKey, newCatalogusId);
-      navigate(`/${service?.value}/${getUUIDFromString(newCatalogusId)}`);
+      navigate(
+        `/${namespace}/${service?.value}/${getUUIDFromString(newCatalogusId)}`,
+      );
     } else {
-      navigate(`/${service?.value}`);
+      navigate(`/${namespace}/${service?.value}`);
     }
   };
 

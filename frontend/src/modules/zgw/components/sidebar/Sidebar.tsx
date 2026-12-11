@@ -6,10 +6,12 @@ import {
   Toolbar,
   ToolbarItem,
 } from "@maykin-ui/admin-ui";
-import { string2Title } from "@maykin-ui/client-common";
+import { string2Title, strip } from "@maykin-ui/client-common";
+import { invariant } from "@maykin-ui/client-common/assert";
 import { useEffect, useMemo, useState } from "react";
 import { RouteObject, useMatches, useNavigate, useParams } from "react-router";
 import { useChildRoutes } from "~/hooks/useChildRoutes.ts";
+import { useCurrentMatch } from "~/hooks/useCurrentMatch.ts";
 import { getUUIDFromString, isAbortError } from "~/lib/format";
 import { whoAmI } from "~/modules/accounts/api/auth.ts";
 import { User } from "~/types";
@@ -27,6 +29,10 @@ export function ZgwSidebar() {
   const { service } = useService(user);
   const { catalogiChoices, handleCatalogusChange, selectedCatalogusId } =
     useCatalogi(service);
+
+  const currentMatch = useCurrentMatch();
+  const namespace = strip(currentMatch.pathname, "/").split("/")[0];
+  invariant(typeof namespace === "string");
 
   const serviceSlug = params[SERVICE_PARAM];
 
@@ -77,7 +83,9 @@ export function ZgwSidebar() {
           children: string2Title(path?.split("/").pop()?.trim() || ""),
           disabled: !selectedCatalogusId,
           onClick: () => {
-            navigate(`${serviceSlug}/${selectedCatalogusId}/${path}`);
+            navigate(
+              `/${namespace}/${serviceSlug}/${selectedCatalogusId}/${path}`,
+            );
           },
         };
       });

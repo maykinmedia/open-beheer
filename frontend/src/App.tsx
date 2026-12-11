@@ -64,7 +64,7 @@ function App() {
 
         // Nog logged in.
         if (error instanceof Response && error.status === 403) {
-          return navigate("/login");
+          return navigate("/login?next=/");
         }
         console.error("Failed to fetch user:", error);
       }
@@ -92,10 +92,10 @@ function App() {
       {
         componentType: "button",
 
-        key: "Catalogi",
+        key: "ZGW",
         children: <Outline.Squares2X2Icon />,
-        title: "Catalogi",
-        onClick: () => navigate("/"),
+        title: "ZGW",
+        onClick: () => navigate("/zgw"),
         align: "start",
         pad: true,
       },

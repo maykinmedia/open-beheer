@@ -1,4 +1,4 @@
-import { RouteObject } from "react-router";
+import { Navigate, RouteObject } from "react-router";
 import App from "~/App.tsx";
 
 /**
@@ -14,14 +14,18 @@ export async function getRoutes(): Promise<RouteObject[]> {
     getRoutes(),
   );
 
-  const [authRoutes, ZgwRoutes] = await Promise.all([pAuthRoutes, pZgwRoutes]);
+  const [authRoutes, zgwRoutes] = await Promise.all([pAuthRoutes, pZgwRoutes]);
 
   return [
     {
       id: "root",
       path: "/",
       element: <App />,
-      children: [...authRoutes, ...ZgwRoutes],
+      children: [
+        ...authRoutes,
+        { path: "", element: <Navigate to="zgw" replace={true} /> },
+        { path: "zgw", children: [...zgwRoutes] },
+      ],
     },
   ];
 }
