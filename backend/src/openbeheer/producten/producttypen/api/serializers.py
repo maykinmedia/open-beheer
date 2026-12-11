@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from ...api.serializers import PaginatedListSerializer, PaginationQuerySerializer
-from .constants import DoelGroepChoices
+from .constants import DOELGROEP_CHOICES
 
 
 # Query
@@ -20,7 +20,7 @@ class ThemaSerializer(serializers.Serializer):
 class ProductTypeSummarySerializer(serializers.Serializer):
     uuid = serializers.UUIDField()
     naam = serializers.CharField()
-    doelgroep = serializers.ChoiceField(choices=DoelGroepChoices.choices)
+    doelgroep = serializers.ChoiceField(choices=DOELGROEP_CHOICES)
     themas = ThemaSerializer(many=True)
     code = serializers.CharField(max_length=255)
     samenvatting = serializers.CharField()
