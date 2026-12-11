@@ -99,6 +99,10 @@
                 "oidcprovider"
             ],
             [
+                "producten_config",
+                "productapiconfig"
+            ],
+            [
                 "simple_certmanager",
                 "certificate"
             ],

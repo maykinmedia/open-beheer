@@ -1,0 +1,49 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      User-Agent:
+      - OpenProductClient/0.1.1
+    method: GET
+    uri: http://localhost:8005/producttypen/api/v1/producttypen?page=1&page_size=10
+  response:
+    body:
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"68faeb6a-8745-4eeb-b387-c9daabbeeb17","uniforme_product_naam":null,"doelgroep":"samenwerkingspartners","themas":[{"uuid":"5542dbd7-a696-4ab2-8111-7c8f2d140fba","naam":"Parkeren","beschrijving":"U
+        leest hier hoe u een parkeerkaart kunt aanvragen of verlengen\\.","gepubliceerd":true,"aanmaak_datum":"2026-09-02T16:20:54.287000+02:00","update_datum":"2026-09-02T16:20:54.287000+02:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Parkeervergunning","samenvatting":"Woont
+        u in een buurt met betaald parkeren\\? Dan kunt u een parkeervergunning bewoner
+        aanvragen\\. Als u aan de voorwaarden voldoet\\, dan krijgt u de parkeervergunning
+        meteen\\. Tenzij er een wachtlijst is in uw buurt\\. Of als de auto niet op
+        uw naam staat\\.","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":{"naam":"parkeervergunning-verbruik","schema":{"type":"array","items":{"type":"object","required":["datum","parkeerplaats"],"properties":{"datum":{"type":"string"},"parkeerplaats":{"type":"string"}}}}},"dataobject_schema":{"naam":"parkeervergunning-data","schema":{"type":"object","title":"parkeervergunning-data","required":["kenteken"],"properties":{"kenteken":{"type":"string"}},"additionalProperties":false}},"gepubliceerd":true,"publicatie_start_datum":"2026-09-02","publicatie_eind_datum":null,"aanmaak_datum":"2026-09-02T16:25:03.501000+02:00","update_datum":"2026-09-02T16:25:03.501000+02:00","code":"PARKVER","toegestane_statussen":["actief","verlopen"],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '1739'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+version: 1

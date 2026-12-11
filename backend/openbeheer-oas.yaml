@@ -80,6 +80,67 @@ paths:
               schema:
                 $ref: '#/components/schemas/OIDCInfo'
           description: ''
+  /api/v2/producten/producttypen/:
+    get:
+      operationId: producten_producttypen_retrieve
+      summary: List producttypen
+      parameters:
+      - in: query
+        name: code
+        schema:
+          type: string
+          minLength: 1
+      - in: query
+        name: gepubliceerd
+        schema:
+          type: boolean
+      - in: query
+        name: naam
+        schema:
+          type: string
+          minLength: 1
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+        description: The page number to retrieve, starting at 1.
+      tags:
+      - Producttypen
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductTypeList'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
   /api/v2/whoami/:
     get:
       operationId: whoami_retrieve
@@ -5042,13 +5103,13 @@ components:
           default: null
         broncatalogus:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronCatalogus'
+          - type: 'null'
           default: null
         bronzaaktype:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronZaaktype'
+          - type: 'null'
           default: null
         eindeGeldigheid:
           anyOf:
@@ -5406,13 +5467,13 @@ components:
           default: null
         broncatalogus:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronCatalogusRequest'
+          - type: 'null'
           default: null
         bronzaaktype:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronZaaktypeRequest'
+          - type: 'null'
           default: null
         eindeGeldigheid:
           anyOf:
@@ -5472,6 +5533,64 @@ components:
       - title
       - detail
       - status
+    FieldMetadata:
+      type: object
+      properties:
+        name:
+          type: string
+          title: Field name
+          description: The name of the field.
+        type:
+          enum:
+          - boolean
+          - date
+          - duration
+          - number
+          - string
+          - text
+          type: string
+          x-spec-enum-id: 1da5baeec91948b6
+          title: Field type
+          description: |-
+            The type used by the frontend to display the field.
+
+            * `boolean` - boolean
+            * `date` - date
+            * `duration` - duration
+            * `number` - number
+            * `string` - string
+            * `text` - text
+        editable:
+          type: boolean
+          default: false
+          description: Indicates whether the field can be edited.
+        required:
+          type: boolean
+          description: Indicates whether a value is required.
+        filterValue:
+          description: The currently applied filter value.
+        filterLookup:
+          type: string
+          description: The query parameter used to filter results by this field.
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldOption'
+          description: The available options for this field, if applicable.
+      required:
+      - name
+      - type
+    FieldOption:
+      type: object
+      properties:
+        label:
+          type: string
+          description: The human-readable label of the option.
+        value:
+          description: The underlying value of the option.
+      required:
+      - label
+      - value
     FormaatEnum:
       title: FormaatEnum
       enum:
@@ -5616,8 +5735,8 @@ components:
           default: null
         omschrijvingGeneriek:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/OmschrijvingGeneriek'
+          - type: 'null'
           default: null
         zaaktypen:
           anyOf:
@@ -5710,8 +5829,8 @@ components:
           default: null
         omschrijvingGeneriek:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/OmschrijvingGeneriekRequest'
+          - type: 'null'
           default: null
       required:
       - catalogus
@@ -5833,8 +5952,8 @@ components:
           default: null
         omschrijvingGeneriek:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/OmschrijvingGeneriek'
+          - type: 'null'
           default: null
         zaaktypen:
           anyOf:
@@ -6824,13 +6943,13 @@ components:
           default: null
         broncatalogus:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronCatalogusRequest'
+          - type: 'null'
           default: null
         bronzaaktype:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronZaaktypeRequest'
+          - type: 'null'
           default: null
         eindeGeldigheid:
           anyOf:
@@ -6853,6 +6972,41 @@ components:
           - type: 'null'
           default: null
       required: []
+    Pagination:
+      type: object
+      properties:
+        count:
+          type: integer
+          title: Total count
+          description: The total number of results matching the applied filters.
+        page:
+          type: integer
+          title: Current page
+          description: The page number of the current results.
+        pageSize:
+          type: integer
+          description: The maximum number of results returned per page.
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+          title: Next page
+          description: The URL of the next page of results, or null if there is none.
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+          title: Previous page
+          description: The URL of the previous page of results, or null if there is
+            none.
+      required:
+      - count
+      - next
+      - page
+      - pageSize
+      - previous
     PatchedPatchedBesluitTypeRequest:
       title: PatchedBesluitTypeRequest
       type: object
@@ -7066,8 +7220,8 @@ components:
           default: null
         omschrijvingGeneriek:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/OmschrijvingGeneriekRequest'
+          - type: 'null'
           default: null
       required: []
     PatchedPatchedResultaatTypeRequest:
@@ -7147,8 +7301,8 @@ components:
           default: null
         brondatumArchiefprocedure:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BrondatumArchiefprocedureRequest'
+          - type: 'null'
           default: null
         procesobjectaard:
           anyOf:
@@ -7689,8 +7843,8 @@ components:
           default: null
         referentieproces:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/ReferentieProcesRequest'
+          - type: 'null'
           default: null
         verantwoordelijke:
           anyOf:
@@ -7703,13 +7857,13 @@ components:
           default: null
         broncatalogus:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronCatalogusRequest'
+          - type: 'null'
           default: null
         bronzaaktype:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronZaaktypeRequest'
+          - type: 'null'
           default: null
         beginGeldigheid:
           anyOf:
@@ -7783,6 +7937,71 @@ components:
       - nihil
       - samengevoegd_met_bewaartermijn
       - vast_te_leggen_datum
+    ProductTypeDetail:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        naam:
+          type: string
+        doelgroep:
+          enum:
+          - burgers
+          - interne_organisatie
+          - samenwerkingspartners
+          - bedrijven_en_instellingen
+          type: string
+          description: |-
+            * `burgers` - Burgers
+            * `interne_organisatie` - Interne organisatie
+            * `samenwerkingspartners` - Samenwerkingspartners
+            * `bedrijven_en_instellingen` - Bedrijven en instellingen
+          x-spec-enum-id: da4afeb18ed4f13e
+        themas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Thema'
+        code:
+          type: string
+          maxLength: 255
+        samenvatting:
+          type: string
+        aanmaakDatum:
+          type: string
+          format: date-time
+        gepubliceerd:
+          type: boolean
+      required:
+      - aanmaakDatum
+      - code
+      - doelgroep
+      - gepubliceerd
+      - naam
+      - samenvatting
+      - themas
+      - uuid
+    ProductTypeList:
+      type: object
+      properties:
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldMetadata'
+          description: Metadata describing the available columns, filter lookups and
+            display options.
+        pagination:
+          allOf:
+          - $ref: '#/components/schemas/Pagination'
+          description: Pagination information for the returned results.
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductTypeDetail'
+      required:
+      - fields
+      - pagination
+      - results
     ReferentieProces:
       title: ReferentieProces
       type: object
@@ -7908,8 +8127,8 @@ components:
           default: null
         brondatumArchiefprocedure:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BrondatumArchiefprocedure'
+          - type: 'null'
           default: null
         procesobjectaard:
           anyOf:
@@ -8081,8 +8300,8 @@ components:
           default: null
         brondatumArchiefprocedure:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BrondatumArchiefprocedureRequest'
+          - type: 'null'
           default: null
         procesobjectaard:
           anyOf:
@@ -8246,8 +8465,8 @@ components:
           default: null
         brondatumArchiefprocedure:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BrondatumArchiefprocedure'
+          - type: 'null'
           default: null
         procesobjectaard:
           anyOf:
@@ -9030,6 +9249,17 @@ components:
       - omschrijving
       - zaaktype
       - volgnummer
+    Thema:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        naam:
+          type: string
+      required:
+      - naam
+      - uuid
     UpdateFrequencyEnum:
       title: UpdateFrequencyEnum
       enum:
@@ -9075,7 +9305,7 @@ components:
       description: |-
         Summary of the different version of a ZTC resource.
 
-            # TODO: what do we need to show per version?
+        # TODO: what do we need to show per version?
       type: object
       properties:
         uuid:
@@ -9859,13 +10089,13 @@ components:
           default: null
         broncatalogus:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronCatalogusRequest'
+          - type: 'null'
           default: null
         bronzaaktype:
           anyOf:
-          - type: 'null'
           - $ref: '#/components/schemas/BronZaaktypeRequest'
+          - type: 'null'
           default: null
         eindeGeldigheid:
           anyOf:

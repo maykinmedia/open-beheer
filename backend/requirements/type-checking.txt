@@ -4,9 +4,10 @@ annotated-types==0.7.0
     # via
     #   -r requirements/base.txt
     #   pydantic
-ape-pie==0.2.0
+ape-pie==0.3.0
     # via
     #   -r requirements/base.txt
+    #   maykin-api-clients
     #   zgw-consumers
 asgiref==3.8.1
     # via
@@ -227,6 +228,8 @@ jsonschema-specifications==2024.10.1
     #   jsonschema
 maykin-2fa==1.0.2
     # via -r requirements/base.txt
+maykin-api-clients==0.1.1
+    # via -r requirements/base.txt
 maykin-common==0.23.0
     # via
     #   -r requirements/base.txt
@@ -237,8 +240,10 @@ mozilla-django-oidc==4.0.1
     #   mozilla-django-oidc-db
 mozilla-django-oidc-db==1.0.2
     # via -r requirements/base.txt
-msgspec==0.19.0
-    # via -r requirements/base.txt
+msgspec==0.23.0
+    # via
+    #   -r requirements/base.txt
+    #   maykin-api-clients
 orderedmultidict==1.0.1
     # via
     #   -r requirements/base.txt
@@ -288,6 +293,7 @@ pygments==2.21.0
 pyjwt==2.15.1
     # via
     #   -r requirements/base.txt
+    #   maykin-api-clients
     #   zgw-consumers
 pyopenssl==26.4.0
     # via
@@ -351,7 +357,10 @@ requests==2.34.2
     #   djangorestframework-stubs
     #   maykin-common
     #   mozilla-django-oidc
+    #   requests-mock
     #   zgw-consumers
+requests-mock==1.12.1
+    # via -r requirements/type-checking.in
 rpds-py==0.24.0
     # via
     #   -r requirements/base.txt
@@ -400,6 +409,7 @@ typing-extensions==4.16.0
     #   django-stubs
     #   django-stubs-ext
     #   djangorestframework-stubs
+    #   maykin-api-clients
     #   mozilla-django-oidc-db
     #   pydantic
     #   pydantic-core

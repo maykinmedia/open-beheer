@@ -1,0 +1,32 @@
+from rest_framework import serializers
+
+from ...api.serializers import PaginatedListSerializer, PaginationQuerySerializer
+from .constants import DOELGROEP_CHOICES
+
+
+# Query
+class ProductTypeQuerySerializer(PaginationQuerySerializer):
+    code = serializers.CharField(required=False)
+    naam = serializers.CharField(required=False)
+    gepubliceerd = serializers.BooleanField(required=False)
+
+
+# Response
+class ThemaSerializer(serializers.Serializer):
+    uuid = serializers.UUIDField()
+    naam = serializers.CharField()
+
+
+class ProductTypeDetailSerializer(serializers.Serializer):
+    uuid = serializers.UUIDField()
+    naam = serializers.CharField()
+    doelgroep = serializers.ChoiceField(choices=DOELGROEP_CHOICES)
+    themas = ThemaSerializer(many=True)
+    code = serializers.CharField(max_length=255)
+    samenvatting = serializers.CharField()
+    aanmaak_datum = serializers.DateTimeField()
+    gepubliceerd = serializers.BooleanField()
+
+
+class ProductTypeListSerializer(PaginatedListSerializer):
+    results = ProductTypeDetailSerializer(many=True)

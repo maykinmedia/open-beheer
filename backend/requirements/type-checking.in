@@ -8,3 +8,4 @@ playwright
 pytest-playwright
 pytest-django
 maykin-common[vcr]
+requests-mock

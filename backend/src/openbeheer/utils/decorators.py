@@ -3,6 +3,11 @@ from typing import Callable, ParamSpec
 
 from django.core.exceptions import ImproperlyConfigured
 
+from maykin_api_clients.core.exceptions import (
+    ClientResourceNotFoundError,
+    ClientResponseError,
+)
+from msgspec import to_builtins
 from requests.exceptions import ConnectionError, ReadTimeout
 from rest_framework.response import Response
 
@@ -37,7 +42,7 @@ def handle_service_errors(
                 code="connection_error",
                 status=502,
             )
-            return Response(data, status=502)
+            return Response(to_builtins(data), status=502)
         except ReadTimeout:
             data = ExternalServiceError(
                 title="Timeout error",
@@ -45,7 +50,7 @@ def handle_service_errors(
                 code="timeout_error",
                 status=504,
             )
-            return Response(data, status=504)
+            return Response(to_builtins(data), status=504)
         except ImproperlyConfigured as e:
             data = ExternalServiceError(
                 title="Configuration error",
@@ -53,7 +58,25 @@ def handle_service_errors(
                 code="configuration_error",
                 status=503,  # Service Unavailable
             )
-            return Response(data, status=503)
+            return Response(to_builtins(data), status=503)
+
+        # maykin-api-clients errors
+        except ClientResourceNotFoundError:
+            data = ExternalServiceError(
+                title="Not found",
+                detail="The requested resource was not found.",
+                code="not_found",
+                status=404,
+            )
+            return Response(to_builtins(data), status=404)
+        except ClientResponseError:
+            data = ExternalServiceError(
+                title="External service error",
+                detail="The external service returned an invalid response.",
+                code="external_service_error",
+                status=502,
+            )
+            return Response(to_builtins(data), status=502)
 
         return response
 
