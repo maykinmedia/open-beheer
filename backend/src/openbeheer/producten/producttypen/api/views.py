@@ -1,21 +1,50 @@
-from maykin_api_clients.contrib.open_product import ProductType
+from drf_spectacular.utils import extend_schema
+from maykin_api_clients.contrib.open_product import ProductTypeParams
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from ...api.metadata import get_fields_with_filter_values
+from ...api.pagination import build_pagination
 from ...client import producttypen_client
-from .serializers import ProductTypeSummarySerializer
+from .metadata import PRODUCTTYPE_LIST_FIELDS
+from .serializers import ProductTypeListSerializer, ProductTypeQuerySerializer
+
+# TODO move into settings
+PAGE_SIZE = 10
 
 
 class ProductTypeListView(APIView):
-    serializer_class = ProductTypeSummarySerializer
+    serializer_class = ProductTypeListSerializer
 
-    def get_objects(self) -> list[ProductType]:
-        with producttypen_client() as client:
-            response = client.ProductType.list()
-            producttypes = response.results
-        return producttypes
-
+    @extend_schema(
+        tags=["Producttypen"],
+        summary="List producttypen",
+        parameters=[ProductTypeQuerySerializer],
+        responses={200: ProductTypeListSerializer},
+    )
     def get(self, request: Request) -> Response:
-        serializer = self.serializer_class(self.get_objects(), many=True)
-        return Response(serializer.data)
+        # build query params
+        query = ProductTypeQuerySerializer(data=request.query_params.dict())
+        query.is_valid(raise_exception=True)
+        filters = query.validated_data
+
+        # request API
+        params = ProductTypeParams(**filters, page_size=PAGE_SIZE)
+        with producttypen_client() as client:
+            producttype_response = client.ProductType.list(params=params)
+
+        # transform response
+        data = {
+            "fields": get_fields_with_filter_values(
+                PRODUCTTYPE_LIST_FIELDS, filters
+            ),
+            "pagination": build_pagination(
+                request,
+                producttype_response,
+                page=filters["page"],
+                page_size=PAGE_SIZE,
+            ),
+            "results": producttype_response.results,
+        }
+        return Response(self.serializer_class(data).data)
