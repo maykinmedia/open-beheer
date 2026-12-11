@@ -1,3 +1,4 @@
+import { strip } from "@maykin-ui/client-common";
 import { ActionFunctionArgs, redirect } from "react-router";
 import { request as _request } from "~/api/request";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
@@ -14,7 +15,10 @@ export type InformatieObjectTypeCreateActionPayload =
 export async function informatieobjecttypeCreateAction({
   request,
   params,
+  pattern,
 }: ActionFunctionArgs): Promise<Response> {
+  const namespace = strip(pattern, "/").split("/")[0];
+
   const data = await request.json();
 
   try {
@@ -35,6 +39,6 @@ export async function informatieobjecttypeCreateAction({
   // const iotUrl = responseData.url!; // We know that Open Zaak always returns a URL
   // const nextPath = `/${params.serviceSlug}/${params.catalogusId}/informatieobjecttypen/${getUUIDFromString(iotUrl)}`;
   return redirect(
-    `/${params.serviceSlug}/${params.catalogusId}/informatieobjecttypen`,
+    `/${namespace}/${params.serviceSlug}/${params.catalogusId}/informatieobjecttypen`,
   );
 }

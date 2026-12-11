@@ -5,6 +5,15 @@ import { vi } from "vitest";
 import { getCatalogiChoices } from "../api/catalogi";
 import { useCatalogi } from "./useCatalogi";
 
+vi.mock(import("react-router"), async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    useParams: vi
+      .fn()
+      .mockReturnValue({ catalogusId: "catalogi-service", namespace: "zgw" }),
+  };
+});
 vi.mock("../api/catalogi", () => ({
   getCatalogiChoices: vi.fn(),
 }));

@@ -1,3 +1,4 @@
+import { strip } from "@maykin-ui/client-common";
 import { ActionFunctionArgs, redirect } from "react-router";
 import { request } from "~/api/request";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
@@ -21,27 +22,25 @@ export type ZaaktypeCreateActionPayload = {
  * Zaaktypecreate action.
  * Action data can be obtained using `useActionData()` in ZaaktypeCreatePage.
  */
-export async function zaaktypeCreateAction({
-  request,
-}: ActionFunctionArgs): Promise<
-  ZaaktypeCreateActionPayload["zaaktype"] | Response
-> {
-  const data = await request.clone().json();
+export async function zaaktypeCreateAction(
+  actionFunctionArgs: ActionFunctionArgs,
+): Promise<ZaaktypeCreateActionPayload["zaaktype"] | Response> {
+  const data = await actionFunctionArgs.request.clone().json();
   const action = data as ZaakTypeCreateAction;
 
   switch (action.type) {
     case "ZAAKTYPE_CREATE":
-      return await createZaaktypeAction({
-        request,
-      });
+      return await createZaaktypeAction(actionFunctionArgs);
     default:
       throw new Error("INVALID ACTION TYPE SPECIFIED!");
   }
 }
 
-async function createZaaktypeAction(actionFunctionArgs: {
-  request: ActionFunctionArgs["request"];
-}): Promise<ZaaktypeCreateActionPayload["zaaktype"] | Response> {
+async function createZaaktypeAction(
+  actionFunctionArgs: ActionFunctionArgs,
+): Promise<ZaaktypeCreateActionPayload["zaaktype"] | Response> {
+  const namespace = strip(actionFunctionArgs.pattern, "/").split("/")[0];
+
   const data = await actionFunctionArgs.request.json();
   const payload = data.payload as ZaaktypeCreateActionPayload;
 
@@ -53,7 +52,7 @@ async function createZaaktypeAction(actionFunctionArgs: {
       { ...payload.zaaktype, catalogus: payload.catalogus },
     )) as components["schemas"]["ExpandableZaakType"];
     const uuid = getUUIDFromObject({ url: data.url });
-    const nextPath = `/${payload.serviceSlug}/${getUUIDFromString(payload.catalogus)}/zaaktypen/${uuid}`;
+    const nextPath = `/${namespace}/${payload.serviceSlug}/${getUUIDFromString(payload.catalogus)}/zaaktypen/${uuid}`;
     return redirect(nextPath);
   } catch (e: unknown) {
     if (e instanceof Response) {
