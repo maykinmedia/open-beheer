@@ -1,3 +1,5 @@
+import requests_mock
+from requests.exceptions import ConnectionError
 from rest_framework import status
 from rest_framework.reverse import reverse
 
@@ -193,3 +195,35 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
 
         if self.cassette:
             self.assertEqual(len(self.cassette.requests), 0)
+
+    def test_upstream_invalid_page(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(self.url, {"page": 9999})
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_upstream_server_error(self):
+        self.client.force_login(self.user)
+
+        with requests_mock.Mocker() as mock:
+            mock.get(
+                "http://localhost:8005/producttypen/api/v1/producttypen",
+                status_code=500,
+            )
+            response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
+
+    def test_upstream_connection_error(self):
+        self.client.force_login(self.user)
+
+        with requests_mock.Mocker() as mock:
+            mock.get(
+                "http://localhost:8005/producttypen/api/v1/producttypen",
+                exc=ConnectionError,
+            )
+
+            response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
