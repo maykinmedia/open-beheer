@@ -7937,28 +7937,7 @@ components:
       - nihil
       - samengevoegd_met_bewaartermijn
       - vast_te_leggen_datum
-    ProductTypeList:
-      type: object
-      properties:
-        fields:
-          type: array
-          items:
-            $ref: '#/components/schemas/FieldMetadata'
-          description: Metadata describing the available columns, filter lookups and
-            display options.
-        pagination:
-          allOf:
-          - $ref: '#/components/schemas/Pagination'
-          description: Pagination information for the returned results.
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/ProductTypeSummary'
-      required:
-      - fields
-      - pagination
-      - results
-    ProductTypeSummary:
+    ProductTypeDetail:
       type: object
       properties:
         uuid:
@@ -8002,6 +7981,27 @@ components:
       - samenvatting
       - themas
       - uuid
+    ProductTypeList:
+      type: object
+      properties:
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldMetadata'
+          description: Metadata describing the available columns, filter lookups and
+            display options.
+        pagination:
+          allOf:
+          - $ref: '#/components/schemas/Pagination'
+          description: Pagination information for the returned results.
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductTypeDetail'
+      required:
+      - fields
+      - pagination
+      - results
     ReferentieProces:
       title: ReferentieProces
       type: object
