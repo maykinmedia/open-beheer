@@ -357,7 +357,10 @@ requests==2.34.2
     #   djangorestframework-stubs
     #   maykin-common
     #   mozilla-django-oidc
+    #   requests-mock
     #   zgw-consumers
+requests-mock==1.12.1
+    # via -r requirements/type-checking.in
 rpds-py==0.24.0
     # via
     #   -r requirements/base.txt
