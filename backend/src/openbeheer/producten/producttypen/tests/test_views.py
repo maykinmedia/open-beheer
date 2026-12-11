@@ -2,6 +2,7 @@ import requests_mock
 from requests.exceptions import ConnectionError
 from rest_framework import status
 from rest_framework.reverse import reverse
+from vcr.record_mode import RecordMode
 
 from openbeheer.accounts.tests.factories import UserFactory
 from openbeheer.producten.tests.mixins import ProductTypeMixin
@@ -9,6 +10,8 @@ from openbeheer.utils.tests import VCRAPITestCase
 
 
 class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
+    VCR_RECORD_MODE = RecordMode.ONCE
+
     @classmethod
     def setUpTestData(cls):
         super().setUpTestData()
@@ -202,6 +205,15 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
         response = self.client.get(self.url, {"page": 9999})
 
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(
+            response.json(),
+            {
+                "title": "Not found",
+                "detail": "The requested resource was not found.",
+                "code": "not_found",
+                "status": 404,
+            },
+        )
 
     def test_upstream_server_error(self):
         self.client.force_login(self.user)
@@ -214,6 +226,15 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
             response = self.client.get(self.url)
 
         self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
+        self.assertEqual(
+            response.json(),
+            {
+                "title": "External service error",
+                "detail": "The external service returned an invalid response.",
+                "code": "external_service_error",
+                "status": 502,
+            },
+        )
 
     def test_upstream_connection_error(self):
         self.client.force_login(self.user)
@@ -227,3 +248,12 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
             response = self.client.get(self.url)
 
         self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
+        self.assertEqual(
+            response.json(),
+            {
+                "title": "Connection error",
+                "detail": "Could not connect to external service.",
+                "code": "connection_error",
+                "status": 502,
+            },
+        )
