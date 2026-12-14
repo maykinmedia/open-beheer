@@ -1486,39 +1486,6 @@ export interface components {
             detail: string;
             status: number;
         };
-        FieldMetadata: {
-            /**
-             * Field name
-             * @description The name of the field.
-             */
-            name: string;
-            /**
-             * Field type
-             * @description The type used by the frontend to display the field.
-             *
-             *     * `boolean` - boolean
-             *     * `date` - date
-             *     * `duration` - duration
-             *     * `number` - number
-             *     * `string` - string
-             *     * `text` - text
-             * @enum {string}
-             */
-            type: "boolean" | "date" | "duration" | "number" | "string" | "text";
-            /**
-             * @description Indicates whether the field can be edited.
-             * @default false
-             */
-            editable: boolean;
-            /** @description Indicates whether a value is required. */
-            required?: boolean;
-            /** @description The currently applied filter value. */
-            filterValue?: unknown;
-            /** @description The query parameter used to filter results by this field. */
-            filterLookup?: string;
-            /** @description The available options for this field, if applicable. */
-            options?: components["schemas"]["FieldOption"][];
-        };
         FieldOption: {
             /** @description The human-readable label of the option. */
             label: string;
@@ -2430,9 +2397,52 @@ export interface components {
             aanmaakDatum: string;
             gepubliceerd: boolean;
         };
+        ProductTypeFieldMetadata: {
+            /**
+             * Field name
+             * @description The name of the corresponding producttype field.
+             *
+             *     * `uuid` - uuid
+             *     * `code` - code
+             *     * `naam` - naam
+             *     * `doelgroep` - doelgroep
+             *     * `themas` - themas
+             *     * `samenvatting` - samenvatting
+             *     * `aanmaakDatum` - aanmaakDatum
+             *     * `gepubliceerd` - gepubliceerd
+             * @enum {string}
+             */
+            name: "uuid" | "code" | "naam" | "doelgroep" | "themas" | "samenvatting" | "aanmaakDatum" | "gepubliceerd";
+            /**
+             * Field type
+             * @description The type used by the frontend to display the field.
+             *
+             *     * `boolean` - boolean
+             *     * `date` - date
+             *     * `duration` - duration
+             *     * `number` - number
+             *     * `string` - string
+             *     * `text` - text
+             * @enum {string}
+             */
+            type: "boolean" | "date" | "duration" | "number" | "string" | "text";
+            /**
+             * @description Indicates whether the field can be edited.
+             * @default false
+             */
+            editable: boolean;
+            /** @description Indicates whether a value is required. */
+            required?: boolean;
+            /** @description The currently applied filter value. */
+            filterValue?: unknown;
+            /** @description The query parameter used to filter results by this field. */
+            filterLookup?: string;
+            /** @description The available options for this field, if applicable. */
+            options?: components["schemas"]["FieldOption"][];
+        };
         ProductTypeList: {
-            /** @description Metadata describing the available columns, filter lookups and display options. */
-            fields: components["schemas"]["FieldMetadata"][];
+            /** @description Metadata describing the producttype fields. */
+            fields: components["schemas"]["ProductTypeFieldMetadata"][];
             /** @description Pagination information for the returned results. */
             pagination: components["schemas"]["Pagination"];
             results: components["schemas"]["ProductTypeDetail"][];

@@ -1,7 +1,14 @@
+from django.utils.translation import gettext_lazy as _
+
 from rest_framework import serializers
 
-from ...api.serializers import PaginatedListSerializer, PaginationQuerySerializer
+from ...api.serializers import (
+    FieldMetadataSerializer,
+    PaginatedListSerializer,
+    PaginationQuerySerializer,
+)
 from .constants import DOELGROEP_CHOICES
+from .metadata import PRODUCTTYPE_LIST_FIELDS
 
 
 # Query
@@ -12,6 +19,14 @@ class ProductTypeQuerySerializer(PaginationQuerySerializer):
 
 
 # Response
+class ProductTypeFieldMetadataSerializer(FieldMetadataSerializer):
+    name = serializers.ChoiceField(
+        label=_("Field name"),
+        help_text=_("The name of the corresponding producttype field."),
+        choices=[field.name for field in PRODUCTTYPE_LIST_FIELDS],
+    )
+
+
 class ThemaSerializer(serializers.Serializer):
     uuid = serializers.UUIDField()
     naam = serializers.CharField()
@@ -29,4 +44,9 @@ class ProductTypeDetailSerializer(serializers.Serializer):
 
 
 class ProductTypeListSerializer(PaginatedListSerializer):
+    fields = ProductTypeFieldMetadataSerializer(
+        label=_("Fields"),
+        help_text=_("Metadata describing the producttype fields."),
+        many=True,
+    )
     results = ProductTypeDetailSerializer(many=True)
