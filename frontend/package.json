@@ -14,8 +14,8 @@
     "start": "npm run dev",
     "test": "vitest",
     "test:coverage": "vitest --coverage --watch=false",
-    "update-types": "npx openapi-typescript ../backend/openbeheer-oas.yaml -o ./src/types/api.d.ts",
-    "check-types": "npx openapi-typescript ../backend/openbeheer-oas.yaml -o ./src/types/api.d.ts --check",
+    "update-types": "npx openapi-typesafe ../backend/openbeheer-oas.yaml -o ./src/types/api.d.ts",
+    "check-types": "npx openapi-typesafe ../backend/openbeheer-oas.yaml -o ./src/types/api.d.ts --check",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -52,6 +52,7 @@
     "jsdom": "^26.0.0",
     "lint-staged": "^15.5.0",
     "msw-storybook-addon": "^2.0.4",
+    "openapi-typesafe": "^1.0.0-rc.16",
     "openapi-typescript": "^7.8.0",
     "playwright": "^1.65.1",
     "prettier": "^3.5.3",
