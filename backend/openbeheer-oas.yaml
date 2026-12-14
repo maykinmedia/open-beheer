@@ -5533,53 +5533,6 @@ components:
       - title
       - detail
       - status
-    FieldMetadata:
-      type: object
-      properties:
-        name:
-          type: string
-          title: Field name
-          description: The name of the field.
-        type:
-          enum:
-          - boolean
-          - date
-          - duration
-          - number
-          - string
-          - text
-          type: string
-          x-spec-enum-id: 1da5baeec91948b6
-          title: Field type
-          description: |-
-            The type used by the frontend to display the field.
-
-            * `boolean` - boolean
-            * `date` - date
-            * `duration` - duration
-            * `number` - number
-            * `string` - string
-            * `text` - text
-        editable:
-          type: boolean
-          default: false
-          description: Indicates whether the field can be edited.
-        required:
-          type: boolean
-          description: Indicates whether a value is required.
-        filterValue:
-          description: The currently applied filter value.
-        filterLookup:
-          type: string
-          description: The query parameter used to filter results by this field.
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/FieldOption'
-          description: The available options for this field, if applicable.
-      required:
-      - name
-      - type
     FieldOption:
       type: object
       properties:
@@ -7981,15 +7934,81 @@ components:
       - samenvatting
       - themas
       - uuid
+    ProductTypeFieldMetadata:
+      type: object
+      properties:
+        name:
+          enum:
+          - uuid
+          - code
+          - naam
+          - doelgroep
+          - themas
+          - samenvatting
+          - aanmaakDatum
+          - gepubliceerd
+          type: string
+          x-spec-enum-id: bad2e0cd34746a37
+          title: Field name
+          description: |-
+            The name of the corresponding producttype field.
+
+            * `uuid` - uuid
+            * `code` - code
+            * `naam` - naam
+            * `doelgroep` - doelgroep
+            * `themas` - themas
+            * `samenvatting` - samenvatting
+            * `aanmaakDatum` - aanmaakDatum
+            * `gepubliceerd` - gepubliceerd
+        type:
+          enum:
+          - boolean
+          - date
+          - duration
+          - number
+          - string
+          - text
+          type: string
+          x-spec-enum-id: 1da5baeec91948b6
+          title: Field type
+          description: |-
+            The type used by the frontend to display the field.
+
+            * `boolean` - boolean
+            * `date` - date
+            * `duration` - duration
+            * `number` - number
+            * `string` - string
+            * `text` - text
+        editable:
+          type: boolean
+          default: false
+          description: Indicates whether the field can be edited.
+        required:
+          type: boolean
+          description: Indicates whether a value is required.
+        filterValue:
+          description: The currently applied filter value.
+        filterLookup:
+          type: string
+          description: The query parameter used to filter results by this field.
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldOption'
+          description: The available options for this field, if applicable.
+      required:
+      - name
+      - type
     ProductTypeList:
       type: object
       properties:
         fields:
           type: array
           items:
-            $ref: '#/components/schemas/FieldMetadata'
-          description: Metadata describing the available columns, filter lookups and
-            display options.
+            $ref: '#/components/schemas/ProductTypeFieldMetadata'
+          description: Metadata describing the producttype fields.
         pagination:
           allOf:
           - $ref: '#/components/schemas/Pagination'
