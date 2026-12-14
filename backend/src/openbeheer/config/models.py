@@ -26,6 +26,16 @@ class APIConfig(SingletonModel):
         limit_choices_to={"api_type": APITypes.orc},
         related_name="+",
     )
+    producttypen_api_service = models.ForeignKey(
+        to="zgw_consumers.Service",
+        verbose_name=_("Producttypen API service"),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        help_text=_("Which service to use to query the Producttypen API."),
+        limit_choices_to={"api_type": APITypes.ptc},
+        related_name="+",
+    )
 
     class Meta:  # pyright:ignore[reportIncompatibleVariableOverride]
         verbose_name = _("API configuration")
