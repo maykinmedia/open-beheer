@@ -30,10 +30,11 @@ class APIConfigConfigurationStepTests(VCRAPITestCase):
 
         services = Service.objects.all()
 
-        self.assertEqual(3, services.count())
+        self.assertEqual(4, services.count())
         self.assertTrue(services.filter(slug="objecttypen-service").exists())
         self.assertTrue(services.filter(slug="catalogi-service").exists())
         self.assertTrue(services.filter(slug="selectielijst-service").exists())
+        self.assertTrue(services.filter(slug="producttypen-service").exists())
 
         api_config = APIConfig.get_solo()
 
@@ -43,6 +44,10 @@ class APIConfigConfigurationStepTests(VCRAPITestCase):
         )
         self.assertEqual(
             api_config.objecttypen_api_service, services.get(slug="objecttypen-service")
+        )
+        self.assertEqual(
+            api_config.producttypen_api_service,
+            services.get(slug="producttypen-service"),
         )
 
         oidc_providers = OIDCProvider.objects.all()
@@ -86,6 +91,10 @@ class APIConfigConfigurationStepTests(VCRAPITestCase):
         )
         self.assertEqual(
             api_config.objecttypen_api_service, services.get(slug="objecttypen-service")
+        )
+        self.assertEqual(
+            api_config.producttypen_api_service,
+            services.get(slug="producttypen-service"),
         )
 
         oidc_providers = OIDCProvider.objects.all()
