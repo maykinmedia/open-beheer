@@ -81,3 +81,4 @@ api_configuration_enabled: true
 api_configuration:
   selectielijst_service_identifier: selectielijst-service
   objecttypen_service_identifier: objecttypen-service
+  producttypen_service_identifier: producttypen-service

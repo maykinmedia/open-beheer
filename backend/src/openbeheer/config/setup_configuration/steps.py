@@ -37,6 +37,20 @@ class APIConfigConfigurationStep(BaseConfigurationStep[APIConfigConfigurationMod
                 " Make sure it is already configured, manually or by first running the configuration step of `zgw_consumers`."
             ) from exc
 
+        try:
+            config.producttypen_api_service = Service.objects.get(
+                slug=model.producttypen_service_identifier
+            )
+        except Service.DoesNotExist as exc:
+            raise ConfigurationRunFailed(
+                f"Could not find an existing `producttypen` service with identifier `{model.producttypen_service_identifier}`."
+                " Make sure it is already configured, manually or by first running the configuration step of `zgw_consumers`."
+            ) from exc
+
         config.save(
-            update_fields=["selectielijst_api_service", "objecttypen_api_service"]
+            update_fields=[
+                "selectielijst_api_service",
+                "objecttypen_api_service",
+                "producttypen_api_service",
+            ]
         )

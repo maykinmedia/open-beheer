@@ -11,3 +11,6 @@ class APIConfigConfigurationModel(ConfigurationModel):
     objecttypen_service_identifier: str = DjangoModelRef(
         APIConfig, "objecttypen_api_service"
     )
+    producttypen_service_identifier: str = DjangoModelRef(
+        APIConfig, "producttypen_api_service"
+    )
