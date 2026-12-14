@@ -27,6 +27,8 @@ PRODUCTTYPE_LIST_FIELDS: tuple[OBField, ...] = (
     ),
     OBField(
         name="themas",
+        # TODO: change a type to something more suitable for the collection
+        # when FE could support it
         type=OBFieldType.string,
     ),
     OBField(
