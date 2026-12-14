@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from django.conf import settings
 
 from drf_spectacular.utils import extend_schema
@@ -13,7 +15,11 @@ from ...api.metadata import get_fields_with_filter_values
 from ...api.pagination import build_pagination
 from ...client import producttypen_client
 from .metadata import PRODUCTTYPE_LIST_FIELDS
-from .serializers import ProductTypeListSerializer, ProductTypeQuerySerializer
+from .serializers import (
+    ProductTypeDetailSerializer,
+    ProductTypeListSerializer,
+    ProductTypeQuerySerializer,
+)
 
 
 class ProductTypeListView(APIView):
@@ -55,3 +61,25 @@ class ProductTypeListView(APIView):
             "results": producttype_response.results,
         }
         return Response(self.serializer_class(data).data)
+
+
+class ProductTypeDetailView(APIView):
+    serializer_class = ProductTypeDetailSerializer
+
+    @extend_schema(
+        tags=["Producttypen"],
+        summary="Retrieve a producttype",
+        responses={
+            200: ProductTypeDetailSerializer,
+            404: ExternalServiceError,
+            502: ExternalServiceError,
+            503: ExternalServiceError,
+            504: ExternalServiceError,
+        },
+    )
+    @handle_service_errors
+    def get(self, request: Request, uuid: UUID) -> Response:
+        with producttypen_client() as client:
+            producttype_response = client.ProductType.retrieve(uuid=uuid)
+
+        return Response(self.serializer_class(producttype_response).data)
