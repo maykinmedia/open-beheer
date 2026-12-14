@@ -4,7 +4,7 @@ import {
   reactRouterParameters,
   withRouter,
 } from "storybook-addon-remix-react-router";
-import { API_BASE_URL } from "~/api/request";
+import { API_BASE_URL } from "~/env.ts";
 import { getUUIDFromString } from "~/lib/format";
 import { FIXTURE_USER } from "~/modules/accounts/fixtures/user";
 

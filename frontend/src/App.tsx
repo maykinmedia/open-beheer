@@ -19,7 +19,7 @@ import {
   useState,
 } from "react";
 import { Outlet, useLocation, useNavigate, useNavigation } from "react-router";
-import { API_URL } from "~/api/request";
+import { API_URL } from "~/env.ts";
 import { useSidebar } from "~/hooks/useSidebar.tsx";
 import { isAbortError } from "~/lib/format";
 import { whoAmI } from "~/modules/accounts/api/auth";

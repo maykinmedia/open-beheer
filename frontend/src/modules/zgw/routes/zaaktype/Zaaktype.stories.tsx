@@ -4,7 +4,7 @@ import {
   reactRouterParameters,
   withRouter,
 } from "storybook-addon-remix-react-router";
-import { API_BASE_URL } from "~/api/request";
+import { API_BASE_URL } from "~/env.ts";
 import { FIXTURE_USER } from "~/modules/accounts/fixtures/user.ts";
 import { FIXTURE_CATALOGI_CHOICES } from "~/modules/zgw/fixtures/catalogi.ts";
 import { FIXTURE_SERVICE_CHOICES } from "~/modules/zgw/fixtures/service.ts";
