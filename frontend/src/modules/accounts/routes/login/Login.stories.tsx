@@ -5,7 +5,7 @@ import {
   withRouter,
 } from "storybook-addon-remix-react-router";
 import { expect, within } from "storybook/test";
-import { API_BASE_URL } from "~/api/request";
+import { API_BASE_URL } from "~/env";
 import { User } from "~/types";
 
 import { OidcInfoType } from "../../api/types";
