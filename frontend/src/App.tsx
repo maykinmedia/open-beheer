@@ -94,8 +94,18 @@ function App() {
 
         key: "ZGW",
         children: <Outline.Squares2X2Icon />,
-        title: "ZGW",
+        title: "ZGW (zaaktypen)",
         onClick: () => navigate("/zgw"),
+        align: "start",
+        pad: true,
+      },
+      {
+        componentType: "button",
+
+        key: "PTC",
+        children: <Outline.ShoppingBagIcon />,
+        title: "PTC (producttypen)",
+        onClick: () => navigate("/ptc"),
         align: "start",
         pad: true,
       },

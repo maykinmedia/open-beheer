@@ -7,7 +7,6 @@ import {
   ToolbarItem,
 } from "@maykin-ui/admin-ui";
 import { string2Title, strip } from "@maykin-ui/client-common";
-import { invariant } from "@maykin-ui/client-common/assert";
 import { useEffect, useMemo, useState } from "react";
 import { RouteObject, useMatches, useNavigate, useParams } from "react-router";
 import { useChildRoutes } from "~/hooks/useChildRoutes.ts";
@@ -32,7 +31,6 @@ export function ZgwSidebar() {
 
   const currentMatch = useCurrentMatch();
   const namespace = strip(currentMatch.pathname, "/").split("/")[0];
-  invariant(typeof namespace === "string");
 
   const serviceSlug = params[SERVICE_PARAM];
 
@@ -90,7 +88,7 @@ export function ZgwSidebar() {
         };
       });
     return [
-      <H2 key="product-name">Open Beheer</H2>,
+      <H2 key="product-name">Open Beheer (ZTC)</H2>,
       <Hr key="hr" margin="xs" />,
       <Select
         key="catalogi-select"

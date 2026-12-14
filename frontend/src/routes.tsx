@@ -14,7 +14,15 @@ export async function getRoutes(): Promise<RouteObject[]> {
     getRoutes(),
   );
 
-  const [authRoutes, zgwRoutes] = await Promise.all([pAuthRoutes, pZgwRoutes]);
+  const pPtcRoutes = import("~/modules/ptc/routes").then(({ getRoutes }) =>
+    getRoutes(),
+  );
+
+  const [authRoutes, zgwRoutes, ptcRoutes] = await Promise.all([
+    pAuthRoutes,
+    pZgwRoutes,
+    pPtcRoutes,
+  ]);
 
   return [
     {
@@ -25,6 +33,7 @@ export async function getRoutes(): Promise<RouteObject[]> {
         ...authRoutes,
         { path: "", element: <Navigate to="zgw" replace={true} /> },
         { path: "zgw", children: [...zgwRoutes] },
+        { path: "ptc", children: [...ptcRoutes] },
       ],
     },
   ];

@@ -22,6 +22,7 @@
   "dependencies": {
     "@maykin-ui/admin-ui": "^3.0.2",
     "@maykin-ui/client-common": "^0.0.8",
+    "openapi-typesafe-fetch": "^1.0.0-rc.16",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router": "^8.3.0"
