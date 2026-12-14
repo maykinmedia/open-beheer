@@ -1,7 +1,11 @@
 /**
  * This file overrides auto-generated api.d.ts, fixing issues in created type.
  */
-import { components as generatedComponents } from "~/types/api";
+import { components as generatedComponents, paths } from "~/types/api";
+
+//
+// ZGW
+//
 
 type ExpandableZaakType = Omit<
   generatedComponents["schemas"]["ExpandableZaakType"],
@@ -23,3 +27,17 @@ export type components = Omit<generatedComponents, "schemas"> & {
     DetailResponse_ExpandableZaakType_: DetailResponse_ExpandableZaakType_;
   };
 };
+
+//
+// PTC
+//
+
+export type PtcPaths = {
+  [
+    K in keyof paths as K extends `/api/v${string}/producten/${string}`
+      ? K
+      : never
+  ]: paths[K];
+};
+
+export type ProductTypeSummary = components["schemas"]["ProductTypeSummary"];
