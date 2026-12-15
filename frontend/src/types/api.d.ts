@@ -1490,7 +1490,7 @@ export interface components {
             /** @description The human-readable label of the option. */
             label: string;
             /** @description The underlying value of the option. */
-            value: unknown;
+            value: string;
         };
         /**
          * FormaatEnum
@@ -2434,7 +2434,7 @@ export interface components {
             /** @description Indicates whether a value is required. */
             required?: boolean;
             /** @description The currently applied filter value. */
-            filterValue?: unknown;
+            filterValue?: string;
             /** @description The query parameter used to filter results by this field. */
             filterLookup?: string;
             /** @description The available options for this field, if applicable. */

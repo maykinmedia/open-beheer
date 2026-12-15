@@ -23,7 +23,9 @@ class FieldOptionSerializer(serializers.Serializer):
         label=_("Label"),
         help_text=_("The human-readable label of the option."),
     )
-    value = serializers.JSONField(
+    # TypedField expects string | number | undefined as type but string should do here.
+    # Full compliance requires introduction of a custom field/extend_schema.
+    value = serializers.CharField(
         label=_("Value"),
         help_text=_("The underlying value of the option."),
     )
@@ -49,7 +51,9 @@ class FieldMetadataSerializer(serializers.Serializer):
         help_text=_("Indicates whether a value is required."),
         required=False,
     )
-    filter_value = serializers.JSONField(
+    # TypedField expects string | number | undefined as type but string should do here.
+    # Full compliance requires introduction of a custom field/extend_schema.
+    filter_value = serializers.CharField(
         label=_("Filter value"),
         help_text=_("The currently applied filter value."),
         required=False,
