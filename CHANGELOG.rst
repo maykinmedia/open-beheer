@@ -2,6 +2,17 @@
 Changelog
 =========
 
+[Unreleased]
+
+**New features**
+
+* Add list producttypen.
+* Add a "PTC" (producttype) module.
+
+**Project maintenance**
+
+* Reworked the project to allow support for multiple modules.
+
 
 [Unreleased]
 
