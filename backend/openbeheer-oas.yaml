@@ -5540,6 +5540,7 @@ components:
           type: string
           description: The human-readable label of the option.
         value:
+          type: string
           description: The underlying value of the option.
       required:
       - label
@@ -7989,6 +7990,7 @@ components:
           type: boolean
           description: Indicates whether a value is required.
         filterValue:
+          type: string
           description: The currently applied filter value.
         filterLookup:
           type: string
