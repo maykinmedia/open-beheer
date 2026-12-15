@@ -12,6 +12,15 @@ vi.mock(import("react-router"), async (importOriginal) => {
     useParams: vi
       .fn()
       .mockReturnValue({ catalogusId: "catalogi-service", namespace: "zgw" }),
+    useMatches: vi.fn().mockReturnValue([
+      {
+        handle: undefined,
+        id: "my-first-route",
+        loaderData: undefined,
+        params: {},
+        pathname: "",
+      },
+    ]),
   };
 });
 vi.mock("../api/catalogi", () => ({

@@ -65,7 +65,7 @@ export const ZaaktypeCreatePage: Story = {
     },
     reactRouter: reactRouterParameters({
       location: {
-        path: `/${FIXTURE_SERVICE_CHOICE.value}/$${getUUIDFromString(FIXTURE_CATALOGI_CHOICE.value)}/zaaktypen/create`,
+        path: `/zgw/${FIXTURE_SERVICE_CHOICE.value}/$${getUUIDFromString(FIXTURE_CATALOGI_CHOICE.value)}/zaaktypen/create`,
       },
       routing: await getRoute(),
     }),
