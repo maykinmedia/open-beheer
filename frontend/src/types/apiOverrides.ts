@@ -40,4 +40,5 @@ export type PtcPaths = {
   ]: paths[K];
 };
 
-export type ProductTypeSummary = components["schemas"]["ProductTypeSummary"];
+export type ProductTypeList = components["schemas"]["ProductTypeList"];
+export type ProductTypeDetail = components["schemas"]["ProductTypeDetail"];

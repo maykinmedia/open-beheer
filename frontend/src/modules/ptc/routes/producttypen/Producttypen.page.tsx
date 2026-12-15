@@ -1,11 +1,14 @@
-import { invariant } from "@maykin-ui/client-common/assert";
+import { Outline, TypedField } from "@maykin-ui/admin-ui";
+import { debounce } from "@maykin-ui/client-common";
+import { type ChangeEventHandler, useMemo, useRef } from "react";
 import { useLoaderData } from "react-router";
-import { ProductTypeSummary } from "~/types";
+import { useSubmitAction } from "~/hooks/useSubmitAction.tsx";
+import { type ProductTypeDetail } from "~/types";
 import { ListView } from "~/views/ListView";
 
-import { producttypenLoader } from ".";
+import { ProductTypenAction, producttypenLoader } from "./";
 
-const ALLOWED_FIELD_NAMES: (keyof ProductTypeSummary)[] = [
+const ALLOWED_FIELD_NAMES: (keyof ProductTypeDetail)[] = [
   "naam",
   // TODO: "leverancier"
   "aanmaakDatum",
@@ -16,21 +19,53 @@ const ALLOWED_FIELD_NAMES: (keyof ProductTypeSummary)[] = [
  * Zaaktypen page
  */
 export function ProducttypenPage() {
-  const loaderData =
-    useLoaderData<Awaited<ReturnType<typeof producttypenLoader>>>();
-  invariant(loaderData, "producttypenLoader returned nothing!");
+  const {
+    fields: _fields,
+    pagination,
+    results,
+  } = useLoaderData<typeof producttypenLoader>();
+  const submitAction = useSubmitAction<ProductTypenAction>();
+  const debouncedSubmitAction = useRef(debounce(submitAction)).current;
 
-  const { fields: _fields, pagination, results } = loaderData;
-
-  const fields = _fields.filter((f) =>
-    ALLOWED_FIELD_NAMES.includes(f.name as keyof ProductTypeSummary),
+  /**
+   * Memoized fields, subset of `_fields` listed in `ALLOWED_FIELD_NAMES`.
+   */
+  const fields: TypedField<ProductTypeDetail>[] = useMemo(
+    () =>
+      _fields.filter((f) =>
+        ALLOWED_FIELD_NAMES.includes(f.name as keyof ProductTypeDetail),
+      ),
+    [_fields, ALLOWED_FIELD_NAMES],
   );
 
+  /**
+   * Handles change to search field.
+   * Triggers (debounce) SEARCH action.
+   */
+  const handleChange: ChangeEventHandler<HTMLInputElement> = ({ target }) => {
+    debouncedSubmitAction({
+      type: "SEARCH",
+      payload: { q: target.value },
+    });
+  };
+
   return (
-    <ListView<ProductTypeSummary>
+    <ListView<ProductTypeDetail>
       fields={fields}
       pagination={pagination}
       results={results}
+      toolbarItems={[
+        {
+          componentType: "formControl",
+          "aria-label": "Zoeken",
+          name: "q",
+          placeholder: "Zoeken",
+          size: "s",
+          suffix: <Outline.MagnifyingGlassIcon />,
+          type: "search",
+          onChange: handleChange,
+        },
+      ]}
     />
   );
 }
