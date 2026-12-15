@@ -308,7 +308,9 @@ class GherkinRunner:
 
             if check_url:
                 assert catalogus.url
-                expected_path = f"/zgw/OZ/{furl(catalogus.url).path.segments[-1]}/zaaktypen"
+                expected_path = (
+                    f"/zgw/OZ/{furl(catalogus.url).path.segments[-1]}/zaaktypen"
+                )
                 expect(page).to_have_url(self.runner.live_server.url + expected_path)
 
         def user_navigates_to_zaaktype_list_page(self, page: Page) -> None:
