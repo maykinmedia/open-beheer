@@ -3,6 +3,16 @@ Changelog
 =========
 
 
+[Unreleased]
+
+**Bug fixes**
+
+* Fixed a bug causing various inputs to appear in error state.
+
+**Project maintenance**
+
+* Updated maykin-ui/admin-ui to 3.0.2.
+
 0.9.1 (2026-07-30)
 ==================
 

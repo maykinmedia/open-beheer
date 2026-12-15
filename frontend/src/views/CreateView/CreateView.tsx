@@ -13,6 +13,7 @@ import {
   Modal,
   Outline,
   P,
+  SerializedFormData,
   ToolbarItem,
   Ul,
 } from "@maykin-ui/admin-ui";
@@ -42,7 +43,7 @@ export type CreateViewProps<T extends TemplateBase> = {
   nonFieldErrors?: string[];
   resourceName: string;
   templates: T[];
-  onValidate?: FormValidator;
+  onValidate?: FormValidator<T["waarden"]>;
   onSubmit: (event: FormEvent<HTMLFormElement>, data: T["waarden"]) => void;
 };
 
@@ -86,7 +87,7 @@ export function CreateView<T extends TemplateBase = TemplateBase>({
       >
         <Body fullHeight>
           {Boolean(modalText) && <P>{modalText}</P>}
-          <Form
+          <Form<SerializedFormData>
             aria-label="Zaaktype aanmaken"
             nonFieldErrors={valuesState ? nonFieldErrors : undefined}
             fields={formFields}
