@@ -88,7 +88,7 @@ export function ZgwSidebar() {
         };
       });
     return [
-      <H2 key="product-name">Open Beheer (ZTC)</H2>,
+      <H2 key="product-name">Open Beheer (ZGW)</H2>,
       <Hr key="hr" margin="xs" />,
       <Select
         key="catalogi-select"

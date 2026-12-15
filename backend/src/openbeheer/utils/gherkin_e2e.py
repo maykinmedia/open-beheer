@@ -317,8 +317,7 @@ class GherkinRunner:
             """
 
             page.wait_for_load_state("networkidle")
-            button = page.get_by_role(role="button", name="Zaaktypen")
-            button.click()
+            self.runner.when.user_clicks_on_button(page, "Zaaktypen")
             page.wait_for_load_state("networkidle")
 
         # deprecated

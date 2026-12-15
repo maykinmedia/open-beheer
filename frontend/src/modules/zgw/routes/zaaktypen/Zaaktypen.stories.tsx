@@ -56,7 +56,7 @@ export const ZaaktypenPage: Story = {
     },
     reactRouter: reactRouterParameters({
       location: {
-        path: `/open-zaak-catalogi-api/85028f4f-3d70-4ce9-8dbe-16a6b8613a54/zaaktypen/`,
+        path: `/zgw/open-zaak-catalogi-api/85028f4f-3d70-4ce9-8dbe-16a6b8613a54/zaaktypen/`,
       },
       routing: await getRoute(),
     }),
