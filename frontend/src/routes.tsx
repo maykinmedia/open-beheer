@@ -32,8 +32,16 @@ export async function getRoutes(): Promise<RouteObject[]> {
       children: [
         ...authRoutes,
         { path: "", element: <Navigate to="zgw" replace={true} /> },
-        { path: "zgw", children: [...zgwRoutes] },
-        { path: "ptc", children: [...ptcRoutes] },
+        {
+          path: "zgw",
+          children: [...zgwRoutes],
+          handle: { breadCrumbName: "ZGW (Zaaktypen)" },
+        },
+        {
+          path: "ptc",
+          children: [...ptcRoutes],
+          handle: { breadCrumbName: "PTC (Producttypen)" },
+        },
       ],
     },
   ];
