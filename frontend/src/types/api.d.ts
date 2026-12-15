@@ -3388,6 +3388,7 @@ export interface operations {
                 code?: string;
                 gepubliceerd?: boolean;
                 naam?: string;
+                naam__icontains?: string;
                 /** @description The page number to retrieve, starting at 1. */
                 page?: number;
             };

@@ -15,6 +15,7 @@ from .metadata import PRODUCTTYPE_LIST_FIELDS
 class ProductTypeQuerySerializer(PaginationQuerySerializer):
     code = serializers.CharField(required=False)
     naam = serializers.CharField(required=False)
+    naam__icontains = serializers.CharField(required=False)
     gepubliceerd = serializers.BooleanField(required=False)
 
 
