@@ -21,6 +21,7 @@ export async function getRoutes(): Promise<RouteObject[]> {
       Component: ProducttypenPage,
       loader: producttypenLoader,
       handle: {
+        breadCrumbName: "Producttypen",
         Sidebar: PtcSidebar,
       },
     },

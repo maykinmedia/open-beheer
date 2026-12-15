@@ -1,36 +1,38 @@
-import { string2Title } from "@maykin-ui/client-common";
-import { useMatches } from "react-router";
+import { UIMatch, useMatches } from "react-router";
+
+type BreadCrumbItem = {
+  label: string;
+  href: string;
+};
+
+type BreadCrumbHandle = {
+  breadCrumbName: string;
+};
 
 /**
- * Generates breadcrumb items based on the current route matches.
+ * useBreadcrumbItems - Fetches and returns an array of BreadCrumbItem objects based on UI matches.
  *
- * Each breadcrumb item includes a capitalized label derived from the route `id`
- * and a corresponding `href` from the route `pathname`. Routes with a pathname
- * of `/` are excluded.
+ * This function filters the `matches` array to include only those matches that have a `breadCrumbName` property in their corresponding handle object.
+ * It then maps each filtered match to a new BreadCrumbItem object, using the `breadCrumbName` as the label and the pathname as the href.
  *
- * @returns An array of breadcrumb items with `label` and `href` properties.
+ * @returns An array of BreadCrumbItem objects with label and href properties.
  */
-export function useBreadcrumbItems() {
+export function useBreadcrumbItems(): BreadCrumbItem[] {
   const matches = useMatches();
-  const result = matches
-    .filter((m) => m.pathname !== "/") // Exclude root
-    .filter(
-      // Exclude list views
-      (m) =>
-        !(
-          m.loaderData &&
-          typeof m.loaderData == "object" &&
-          "results" in m.loaderData
-        ),
-    )
-    .map((m) => ({
-      label:
-        //@ts-expect-error - loaderdata is untyped here.
-        m.loaderData?.result?.identificatie ||
-        //@ts-expect-error - loaderdata is untyped here.
-        m.loaderData?.result?.omschrijving ||
-        string2Title(m.id),
-      href: m.pathname,
-    }));
-  return result;
+
+  const breadCrumbMatches = matches.filter(
+    (
+      m: UIMatch<unknown, unknown> | UIMatch<unknown, BreadCrumbHandle>,
+    ): m is UIMatch<unknown, BreadCrumbHandle> =>
+      Boolean(
+        m.handle &&
+        typeof m.handle === "object" &&
+        "breadCrumbName" in m.handle,
+      ),
+  );
+
+  return breadCrumbMatches.map((bi) => ({
+    label: bi.handle.breadCrumbName,
+    href: bi.pathname,
+  }));
 }

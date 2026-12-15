@@ -45,9 +45,11 @@ export async function getRoutes(): Promise<RouteObject[]> {
       loader: serviceLoader,
     },
     {
-      id: "service",
       path: `:${SERVICE_PARAM}`,
       element: <Module />,
+      handle: {
+        breadCrumbName: "Service",
+      },
       children: [
         {
           index: true,
@@ -61,6 +63,7 @@ export async function getRoutes(): Promise<RouteObject[]> {
           path: `:${CATALOGUS_PARAM}`,
           element: <Outlet />,
           handle: {
+            breadCrumbName: "Catalogus",
             Sidebar: ZgwSidebar,
           },
           children: [
@@ -69,9 +72,11 @@ export async function getRoutes(): Promise<RouteObject[]> {
               element: <Navigate to="zaaktypen" replace={true} />,
             },
             {
-              id: "zaaktypen",
               path: "zaaktypen",
               element: <Outlet />,
+              handle: {
+                breadCrumbName: "Zaaktypen",
+              },
               children: [
                 {
                   index: true,
@@ -79,18 +84,22 @@ export async function getRoutes(): Promise<RouteObject[]> {
                   loader: zaaktypenLoader,
                 },
                 {
-                  id: "create-zaaktype",
                   path: "create",
                   element: <ZaaktypeCreatePage />,
                   loader: zaaktypeCreateLoader,
                   action: zaaktypeCreateAction,
+                  handle: {
+                    breadCrumbName: "Nieuw zaaktype",
+                  },
                 },
                 {
-                  id: "zaaktype",
                   path: ":zaaktypeUUID",
                   element: <ZaaktypePage />,
                   action: zaaktypeAction,
                   loader: zaaktypeLoader,
+                  handle: {
+                    breadCrumbName: "Zaaktype",
+                  },
                   shouldRevalidate: ({ currentUrl, nextUrl }) => {
                     const baseCurrent =
                       currentUrl.origin +
@@ -114,7 +123,6 @@ export async function getRoutes(): Promise<RouteObject[]> {
               ],
             },
             {
-              id: "informatieobjecttypen",
               path: "informatieobjecttypen",
               element: <Outlet />,
               children: [
@@ -122,19 +130,26 @@ export async function getRoutes(): Promise<RouteObject[]> {
                   index: true,
                   element: <InformatieObjectTypenPage />,
                   loader: informatieobjecttypenLoader,
+                  handle: {
+                    breadCrumbName: "Informatieobjecttypen",
+                  },
                 },
                 {
-                  id: "create-informatieobjecttype",
                   path: "create",
                   element: <InformatieObjectTypeCreatePage />,
                   action: informatieobjecttypeCreateAction,
+                  handle: {
+                    breadCrumbName: "Niew informatieobjecttype",
+                  },
                 },
                 {
-                  id: "informatieobjecttype",
                   path: ":informatieobjecttypeUUID",
                   element: <InformatieObjectTypePage />,
                   action: informatieobjecttypeAction,
                   loader: informatieobjecttypeLoader,
+                  handle: {
+                    breadCrumbName: "Zaaktype",
+                  },
                 },
               ],
             },
