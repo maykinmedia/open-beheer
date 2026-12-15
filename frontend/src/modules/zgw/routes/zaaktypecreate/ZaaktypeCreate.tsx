@@ -44,15 +44,14 @@ export function ZaaktypeCreatePage() {
 
   const [isValidState, setIsValidState] = React.useState(false);
 
-  const handleValidate = useCallback<FormValidator>(
-    (values: object, fields: FormField[], validators) => {
-      const errors = validateForm(values, fields, validators);
-      const isValid = Object.keys(errors).length === 0;
-      setIsValidState(isValid);
-      return errors;
-    },
-    [],
-  );
+  const handleValidate = useCallback<
+    FormValidator<ZaaktypeTemplate["waarden"]>
+  >((values: object, fields: FormField[], validators) => {
+    const errors = validateForm(values, fields, validators);
+    const isValid = Object.keys(errors).length === 0;
+    setIsValidState(isValid);
+    return errors;
+  }, []);
 
   const handleSubmit = useCallback(
     async (

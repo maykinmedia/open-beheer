@@ -20,7 +20,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@maykin-ui/admin-ui": "3.0.0-rc.1",
+    "@maykin-ui/admin-ui": "^3.0.2",
     "@maykin-ui/client-common": "^0.0.8",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
@@ -74,8 +74,8 @@
     ]
   },
   "overrides": {
-    "@storybook/addon-vitest": {
-      "@vitest/browser": "$@vitest/browser"
+    "@storybook/addon-coverage": {
+      "glob": "^15.0.5"
     },
     "@joshwooding/vite-plugin-react-docgen-typescript": {
       "glob": ">=14.0.6"

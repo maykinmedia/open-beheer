@@ -173,7 +173,7 @@ export function ArchiveForm({
   }, [formState, afleidingswijzen, resultaatType]);
 
   // Validation handler.
-  const handleValidate = useCallback<FormValidator>(
+  const handleValidate = useCallback<FormValidator<ArchiveFormData>>(
     (data, fields, validators) => {
       setFormState(data as ArchiveFormData);
       return validateForm(data, fields, validators);
