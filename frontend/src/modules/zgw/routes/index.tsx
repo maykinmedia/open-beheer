@@ -148,7 +148,7 @@ export async function getRoutes(): Promise<RouteObject[]> {
                   action: informatieobjecttypeAction,
                   loader: informatieobjecttypeLoader,
                   handle: {
-                    breadCrumbName: "Zaaktype",
+                    breadCrumbName: "Informatieobjecttype",
                   },
                 },
               ],
