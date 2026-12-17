@@ -30,6 +30,7 @@ export function ProducttypenPage() {
   /**
    * Memoized fields, subset of `_fields` listed in `ALLOWED_FIELD_NAMES`.
    */
+  // @ts-expect-error -- TypedField does not yet support boolean filter values.
   const fields: TypedField<ProductTypeDetail>[] = useMemo(
     () =>
       _fields.filter((f) =>
