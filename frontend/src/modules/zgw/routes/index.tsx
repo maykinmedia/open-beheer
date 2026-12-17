@@ -139,7 +139,7 @@ export async function getRoutes(): Promise<RouteObject[]> {
                   element: <InformatieObjectTypeCreatePage />,
                   action: informatieobjecttypeCreateAction,
                   handle: {
-                    breadCrumbName: "Niew informatieobjecttype",
+                    breadCrumbName: "Nieuw informatieobjecttype",
                   },
                 },
                 {
