@@ -53,6 +53,7 @@ export async function productTypenSearchAction(
   { request }: ActionFunctionArgs,
 ) {
   const url = new URL(request.url);
+  url.searchParams.delete("page");
 
   if (payload.q) {
     url.searchParams.set("search", payload.q);
