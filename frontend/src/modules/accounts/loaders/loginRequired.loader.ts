@@ -1,4 +1,4 @@
-import { LoaderFunction, redirect } from "react-router";
+import { LoaderFunctionArgs, redirect } from "react-router";
 
 /**
  * Wraps an existing loader with authentication protection handling. Redirects
@@ -7,22 +7,21 @@ import { LoaderFunction, redirect } from "react-router";
  * NOTE: This does not perform any actual authentication checks.
  *
  * @param wrappedLoader - Loader function to wrap.
- * @returns A function that, when called, executes the wrapped loader with the
- *  provided arguments.
+ * @returns A loader with the same signature and return type as `wrappedLoader`.
  */
-export function loginRequired<T extends object>(
-  wrappedLoader: LoaderFunction<T>,
-): LoaderFunction<T> {
+export function loginRequired<A extends LoaderFunctionArgs, R>(
+  wrappedLoader: (args: A, handlerCtx?: unknown) => R | Promise<R>,
+): (args: A, handlerCtx?: unknown) => Promise<R> {
   return async (loaderFunctionArgs, handlerCtx) => {
     try {
       return await wrappedLoader(loaderFunctionArgs, handlerCtx);
     } catch (e: unknown) {
-      const url = new URL(window.location.toString());
       if ((e as Response)?.status === 403) {
+        const url = new URL(window.location.toString());
         const next = url.searchParams.get("next")
           ? "/"
           : new URL(loaderFunctionArgs.request.url).pathname;
-        return redirect(`/login?next=${next}`);
+        throw redirect(`/login?next=${encodeURIComponent(next)}`);
       }
       throw e;
     }
