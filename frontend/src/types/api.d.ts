@@ -103,6 +103,23 @@ export interface paths {
             cookie?: never;
         };
         /** List producttypen */
+        get: operations["producten_producttypen_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/producten/producttypen/{uuid}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieve a producttype */
         get: operations["producten_producttypen_retrieve"];
         put?: never;
         post?: never;
@@ -1490,7 +1507,7 @@ export interface components {
             /** @description The human-readable label of the option. */
             label: string;
             /** @description The underlying value of the option. */
-            value: string;
+            value: string | number | boolean;
         };
         /**
          * FormaatEnum
@@ -2434,7 +2451,7 @@ export interface components {
             /** @description Indicates whether a value is required. */
             required?: boolean;
             /** @description The currently applied filter value. */
-            filterValue?: string;
+            filterValue?: string | number | boolean;
             /** @description The query parameter used to filter results by this field. */
             filterLookup?: string;
             /** @description The available options for this field, if applicable. */
@@ -3382,7 +3399,7 @@ export interface operations {
             };
         };
     };
-    producten_producttypen_retrieve: {
+    producten_producttypen_list: {
         parameters: {
             query?: {
                 code?: string;
@@ -3404,6 +3421,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductTypeList"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+        };
+    };
+    producten_producttypen_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductTypeDetail"];
                 };
             };
             404: {

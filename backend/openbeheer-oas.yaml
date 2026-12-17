@@ -82,7 +82,7 @@ paths:
           description: ''
   /api/v2/producten/producttypen/:
     get:
-      operationId: producten_producttypen_retrieve
+      operationId: producten_producttypen_list
       summary: List producttypen
       parameters:
       - in: query
@@ -121,6 +121,52 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProductTypeList'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+  /api/v2/producten/producttypen/{uuid}/:
+    get:
+      operationId: producten_producttypen_retrieve
+      summary: Retrieve a producttype
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Producttypen
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductTypeDetail'
           description: ''
         '404':
           content:
@@ -5545,7 +5591,10 @@ components:
           type: string
           description: The human-readable label of the option.
         value:
-          type: string
+          oneOf:
+          - type: string
+          - type: number
+          - type: boolean
           description: The underlying value of the option.
       required:
       - label
@@ -7995,7 +8044,10 @@ components:
           type: boolean
           description: Indicates whether a value is required.
         filterValue:
-          type: string
+          oneOf:
+          - type: string
+          - type: number
+          - type: boolean
           description: The currently applied filter value.
         filterLookup:
           type: string
