@@ -74,9 +74,6 @@
     ]
   },
   "overrides": {
-    "@storybook/addon-coverage": {
-      "glob": "^15.0.5"
-    },
     "@joshwooding/vite-plugin-react-docgen-typescript": {
       "glob": ">=14.0.6"
     },
