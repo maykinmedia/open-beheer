@@ -1,5 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 
+from drf_spectacular.utils import extend_schema_serializer
 from msgspec import UNSET
 from msgspec.structs import asdict
 from rest_framework import serializers
@@ -107,6 +108,7 @@ class PaginationSerializer(serializers.Serializer):
     )
 
 
+@extend_schema_serializer(many=False)
 class PaginatedListSerializer(serializers.Serializer):
     fields = FieldMetadataSerializer(  # pyright: ignore[reportAssignmentType]
         label=_("Fields"),

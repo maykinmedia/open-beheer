@@ -6,7 +6,7 @@ from drf_spectacular.utils import extend_schema
 from maykin_api_clients.contrib.open_product import ProductTypeParams
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from rest_framework.viewsets import ViewSet
 
 from openbeheer.types import ExternalServiceError
 from openbeheer.utils.decorators import handle_service_errors
@@ -22,9 +22,7 @@ from .serializers import (
 )
 
 
-class ProductTypeListView(APIView):
-    serializer_class = ProductTypeListSerializer
-
+class ProductTypeViewSet(ViewSet):
     @extend_schema(
         tags=["Producttypen"],
         summary="List producttypen",
@@ -38,7 +36,7 @@ class ProductTypeListView(APIView):
         },
     )
     @handle_service_errors
-    def get(self, request: Request) -> Response:
+    def list(self, request: Request) -> Response:
         # build query params
         query = ProductTypeQuerySerializer(data=request.query_params.dict())
         query.is_valid(raise_exception=True)
@@ -60,11 +58,7 @@ class ProductTypeListView(APIView):
             ),
             "results": producttype_response.results,
         }
-        return Response(self.serializer_class(data).data)
-
-
-class ProductTypeDetailView(APIView):
-    serializer_class = ProductTypeDetailSerializer
+        return Response(ProductTypeListSerializer(data).data)
 
     @extend_schema(
         tags=["Producttypen"],
@@ -78,8 +72,8 @@ class ProductTypeDetailView(APIView):
         },
     )
     @handle_service_errors
-    def get(self, request: Request, uuid: UUID) -> Response:
+    def retrieve(self, request: Request, uuid: UUID) -> Response:
         with producttypen_client() as client:
             producttype_response = client.ProductType.retrieve(uuid=uuid)
 
-        return Response(self.serializer_class(producttype_response).data)
+        return Response(ProductTypeDetailSerializer(producttype_response).data)

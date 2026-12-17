@@ -1,18 +1,18 @@
 from django.urls import path
 
-from .api.views import ProductTypeDetailView, ProductTypeListView
+from .api.views import ProductTypeViewSet
 
 app_name = "api:producten:producttypen"
 
 urlpatterns = [
     path(
         "",
-        ProductTypeListView.as_view(),
+        ProductTypeViewSet.as_view({"get": "list"}),
         name="producttype-list",
     ),
     path(
         "<uuid:uuid>/",
-        ProductTypeDetailView.as_view(),
+        ProductTypeViewSet.as_view({"get": "retrieve"}),
         name="producttype-detail",
     ),
 ]
