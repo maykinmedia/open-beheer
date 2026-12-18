@@ -1,8 +1,8 @@
 import { createFactory } from "@maykin-ui/client-common";
 
 import {
-  type ProductTypeDetail,
   type ProductTypeList,
+  type ProductTypeListItem,
   type Thema,
   type User,
 } from "../../src/types";
@@ -20,13 +20,12 @@ export const themaFactory = createFactory<Thema>({
   naam: "Thema naam",
 });
 
-export const productTypeDetailFactory = createFactory<ProductTypeDetail>({
+export const productTypeListItemFactory = createFactory<ProductTypeListItem>({
   uuid: "00000000-0000-0000-0000-000000000000",
   naam: "Producttype naam",
   doelgroep: "burgers", // 🍔🍔
   themas: themaFactory.batch(3),
   code: "PT-01",
-  samenvatting: "Voorbeeld producttype",
   aanmaakDatum: "2023-09-15T00:00:00+01:00",
   gepubliceerd: true,
 });
@@ -56,5 +55,5 @@ export const productTypeListFactory = createFactory<ProductTypeList>({
     pageSize: 2,
     previous: null,
   },
-  results: productTypeDetailFactory.batch(101),
+  results: productTypeListItemFactory.batch(101),
 });
