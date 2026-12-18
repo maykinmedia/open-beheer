@@ -166,7 +166,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ProductTypeDetail'
+                $ref: '#/components/schemas/ProductTypeDetailResponse'
           description: ''
         '404':
           content:
@@ -3588,6 +3588,47 @@ components:
       required:
       - password
       - username
+    BaseProductType:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        naam:
+          type: string
+        doelgroep:
+          enum:
+          - burgers
+          - interne_organisatie
+          - samenwerkingspartners
+          - bedrijven_en_instellingen
+          type: string
+          description: |-
+            * `burgers` - Burgers
+            * `interne_organisatie` - Interne organisatie
+            * `samenwerkingspartners` - Samenwerkingspartners
+            * `bedrijven_en_instellingen` - Bedrijven en instellingen
+          x-spec-enum-id: da4afeb18ed4f13e
+        themas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Thema'
+        code:
+          type: string
+          maxLength: 255
+        aanmaakDatum:
+          type: string
+          format: date-time
+        gepubliceerd:
+          type: boolean
+      required:
+      - aanmaakDatum
+      - code
+      - doelgroep
+      - gepubliceerd
+      - naam
+      - themas
+      - uuid
     BesluitType:
       title: BesluitType
       type: object
@@ -7973,22 +8014,34 @@ components:
         code:
           type: string
           maxLength: 255
-        samenvatting:
-          type: string
         aanmaakDatum:
           type: string
           format: date-time
         gepubliceerd:
           type: boolean
+        samenvatting:
+          type: string
+        interneOpmerkingen:
+          type: string
       required:
       - aanmaakDatum
       - code
       - doelgroep
       - gepubliceerd
+      - interneOpmerkingen
       - naam
       - samenvatting
       - themas
       - uuid
+    ProductTypeDetailResponse:
+      type: object
+      properties:
+        result:
+          allOf:
+          - $ref: '#/components/schemas/ProductTypeDetail'
+          description: The requested producttype.
+      required:
+      - result
     ProductTypeFieldMetadata:
       type: object
       properties:
@@ -7999,11 +8052,10 @@ components:
           - naam
           - doelgroep
           - themas
-          - samenvatting
           - aanmaakDatum
           - gepubliceerd
           type: string
-          x-spec-enum-id: bad2e0cd34746a37
+          x-spec-enum-id: c5777b510e4f919c
           title: Field name
           description: |-
             The name of the corresponding producttype field.
@@ -8013,7 +8065,6 @@ components:
             * `naam` - naam
             * `doelgroep` - doelgroep
             * `themas` - themas
-            * `samenvatting` - samenvatting
             * `aanmaakDatum` - aanmaakDatum
             * `gepubliceerd` - gepubliceerd
         type:
@@ -8075,7 +8126,7 @@ components:
         results:
           type: array
           items:
-            $ref: '#/components/schemas/ProductTypeDetail'
+            $ref: '#/components/schemas/BaseProductType'
       required:
       - fields
       - pagination

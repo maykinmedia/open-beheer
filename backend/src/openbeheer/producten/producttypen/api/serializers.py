@@ -33,15 +33,19 @@ class ThemaSerializer(serializers.Serializer):
     naam = serializers.CharField()
 
 
-class ProductTypeDetailSerializer(serializers.Serializer):
+class BaseProductTypeSerializer(serializers.Serializer):
     uuid = serializers.UUIDField()
     naam = serializers.CharField()
     doelgroep = serializers.ChoiceField(choices=DOELGROEP_CHOICES)
     themas = ThemaSerializer(many=True)
     code = serializers.CharField(max_length=255)
-    samenvatting = serializers.CharField()
     aanmaak_datum = serializers.DateTimeField()
     gepubliceerd = serializers.BooleanField()
+
+
+class ProductTypeDetailSerializer(BaseProductTypeSerializer):
+    samenvatting = serializers.CharField()
+    interne_opmerkingen = serializers.CharField()
 
 
 class ProductTypeListSerializer(PaginatedListSerializer):
@@ -50,4 +54,11 @@ class ProductTypeListSerializer(PaginatedListSerializer):
         help_text=_("Metadata describing the producttype fields."),
         many=True,
     )
-    results = ProductTypeDetailSerializer(many=True)
+    results = BaseProductTypeSerializer(many=True)
+
+
+class ProductTypeDetailResponseSerializer(serializers.Serializer):
+    result = ProductTypeDetailSerializer(
+        label=_("Result"),
+        help_text=_("The requested producttype."),
+    )

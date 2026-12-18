@@ -47,25 +47,28 @@ class ProductTypeDetailViewTests(ProductTypeMixin, VCRAPITestCase):
         self.assertEqual(
             response.json(),
             {
-                "uuid": str(PRODUCTTYPE_UUID),
-                "naam": "Parkeervergunning",
-                "doelgroep": "samenwerkingspartners",
-                "themas": [
-                    {
-                        "uuid": "5542dbd7-a696-4ab2-8111-7c8f2d140fba",
-                        "naam": "Parkeren",
-                    }
-                ],
-                "code": "PARKVER",
-                "samenvatting": (
-                    "Woont u in een buurt met betaald parkeren\\? "
-                    "Dan kunt u een parkeervergunning bewoner aanvragen\\. "
-                    "Als u aan de voorwaarden voldoet\\, dan krijgt u de "
-                    "parkeervergunning meteen\\. Tenzij er een wachtlijst "
-                    "is in uw buurt\\. Of als de auto niet op uw naam staat\\."
-                ),
-                "aanmaakDatum": "2026-09-02T16:25:03.501000+02:00",
-                "gepubliceerd": True,
+                "result": {
+                    "uuid": str(PRODUCTTYPE_UUID),
+                    "naam": "Parkeervergunning",
+                    "doelgroep": "samenwerkingspartners",
+                    "themas": [
+                        {
+                            "uuid": "5542dbd7-a696-4ab2-8111-7c8f2d140fba",
+                            "naam": "Parkeren",
+                        }
+                    ],
+                    "code": "PARKVER",
+                    "samenvatting": (
+                        "Woont u in een buurt met betaald parkeren\\? "
+                        "Dan kunt u een parkeervergunning bewoner aanvragen\\. "
+                        "Als u aan de voorwaarden voldoet\\, dan krijgt u de "
+                        "parkeervergunning meteen\\. Tenzij er een wachtlijst "
+                        "is in uw buurt\\. Of als de auto niet op uw naam staat\\."
+                    ),
+                    "aanmaakDatum": "2026-09-02T16:25:03.501000+02:00",
+                    "gepubliceerd": True,
+                    "interneOpmerkingen": "",
+                }
             },
         )
 
