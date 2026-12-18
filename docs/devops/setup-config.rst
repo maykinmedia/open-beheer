@@ -24,8 +24,8 @@ ZGW Services
 General API configuration
 -------------------------
 
-The values of the ``selectielijst_service_identifier`` and the ``objecttypen_service_identifier`` should refer to
-the ``identifier`` (slug) of the corresponding ZGW service.
+The values of the ``selectielijst_service_identifier``, the ``objecttypen_service_identifier`` and
+``Producttypen API service``should refer to the ``identifier`` (slug) of the corresponding service.
 
 .. setup-config-example:: openbeheer.config.setup_configuration.steps.APIConfigConfigurationStep
 

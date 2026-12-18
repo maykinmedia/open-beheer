@@ -2,6 +2,13 @@
 Gebruikershandleiding
 =====================
 
+.. note::
+
+   Deze handleiding is geschreven met behulp van taalmodellen (LLM's).
+   De inhoud is door mensen gecontroleerd, maar kan desondanks onjuistheden
+   bevatten. Meld fouten of onduidelijkheden aan de beheerders.
+
+
 .. toctree::
    :maxdepth: 2
    :caption: Aan de slag
@@ -28,3 +35,9 @@ Gebruikershandleiding
    informatieobjecttypen/aanmaken
    informatieobjecttypen/bewerken
    informatieobjecttypen/publiceren
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Producttypen
+
+   producttypen/overzicht
