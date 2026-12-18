@@ -20,3 +20,7 @@ def test_scenario_navigates_ptc_module(page: Page, runner: GherkinRunner):
     _.then.page_should_contain_text(page, "Naam")
     _.then.page_should_contain_text(page, "Aanmaak Datum")
     _.then.page_should_contain_text(page, "Gepubliceerd")
+
+    page.screenshot(
+        path="../docs/manual/_assets/test_scenario_navigate_producttype_list.png"
+    )
