@@ -1,10 +1,40 @@
+from typing import TypeAlias
+
 from django.utils.translation import gettext_lazy as _
 
+from drf_spectacular.utils import extend_schema_field, extend_schema_serializer
 from msgspec import UNSET
 from msgspec.structs import asdict
 from rest_framework import serializers
 
 from openbeheer.types import OBField, OBFieldType
+
+Scalar: TypeAlias = str | int | float | bool
+
+
+@extend_schema_field(
+    {
+        "oneOf": [
+            {"type": "string"},
+            {"type": "number"},
+            {"type": "boolean"},
+        ]
+    }
+)
+class ScalarField(serializers.JSONField):
+    """A JSON field that accepts only scalar values."""
+
+    default_error_messages = {
+        "invalid_type": _("Expected a string, number or boolean."),
+    }
+
+    def to_internal_value(self, data):
+        value = super().to_internal_value(data)
+
+        if not isinstance(value, Scalar):
+            self.fail("invalid_type")
+
+        return value
 
 
 # Query serializer
@@ -23,9 +53,7 @@ class FieldOptionSerializer(serializers.Serializer):
         label=_("Label"),
         help_text=_("The human-readable label of the option."),
     )
-    # TypedField expects string | number | undefined as type but string should do here.
-    # Full compliance requires introduction of a custom field/extend_schema.
-    value = serializers.CharField(
+    value = ScalarField(
         label=_("Value"),
         help_text=_("The underlying value of the option."),
     )
@@ -51,9 +79,7 @@ class FieldMetadataSerializer(serializers.Serializer):
         help_text=_("Indicates whether a value is required."),
         required=False,
     )
-    # TypedField expects string | number | undefined as type but string should do here.
-    # Full compliance requires introduction of a custom field/extend_schema.
-    filter_value = serializers.CharField(
+    filter_value = ScalarField(
         label=_("Filter value"),
         help_text=_("The currently applied filter value."),
         required=False,
@@ -107,6 +133,7 @@ class PaginationSerializer(serializers.Serializer):
     )
 
 
+@extend_schema_serializer(many=False)
 class PaginatedListSerializer(serializers.Serializer):
     fields = FieldMetadataSerializer(  # pyright: ignore[reportAssignmentType]
         label=_("Fields"),

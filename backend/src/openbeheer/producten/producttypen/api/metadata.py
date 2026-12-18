@@ -32,10 +32,6 @@ PRODUCTTYPE_LIST_FIELDS: tuple[OBField, ...] = (
         type=OBFieldType.string,
     ),
     OBField(
-        name="samenvatting",
-        type=OBFieldType.text,
-    ),
-    OBField(
         name="aanmaak_datum",
         type=OBFieldType.date,
     ),

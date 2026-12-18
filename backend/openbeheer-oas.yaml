@@ -82,7 +82,7 @@ paths:
           description: ''
   /api/v2/producten/producttypen/:
     get:
-      operationId: producten_producttypen_retrieve
+      operationId: producten_producttypen_list
       summary: List producttypen
       parameters:
       - in: query
@@ -121,6 +121,52 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProductTypeList'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+  /api/v2/producten/producttypen/{uuid}/:
+    get:
+      operationId: producten_producttypen_retrieve
+      summary: Retrieve a producttype
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Producttypen
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductTypeDetailResponse'
           description: ''
         '404':
           content:
@@ -3542,6 +3588,47 @@ components:
       required:
       - password
       - username
+    BaseProductType:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        naam:
+          type: string
+        doelgroep:
+          enum:
+          - burgers
+          - interne_organisatie
+          - samenwerkingspartners
+          - bedrijven_en_instellingen
+          type: string
+          description: |-
+            * `burgers` - Burgers
+            * `interne_organisatie` - Interne organisatie
+            * `samenwerkingspartners` - Samenwerkingspartners
+            * `bedrijven_en_instellingen` - Bedrijven en instellingen
+          x-spec-enum-id: da4afeb18ed4f13e
+        themas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Thema'
+        code:
+          type: string
+          maxLength: 255
+        aanmaakDatum:
+          type: string
+          format: date-time
+        gepubliceerd:
+          type: boolean
+      required:
+      - aanmaakDatum
+      - code
+      - doelgroep
+      - gepubliceerd
+      - naam
+      - themas
+      - uuid
     BesluitType:
       title: BesluitType
       type: object
@@ -5545,7 +5632,10 @@ components:
           type: string
           description: The human-readable label of the option.
         value:
-          type: string
+          oneOf:
+          - type: string
+          - type: number
+          - type: boolean
           description: The underlying value of the option.
       required:
       - label
@@ -7924,22 +8014,34 @@ components:
         code:
           type: string
           maxLength: 255
-        samenvatting:
-          type: string
         aanmaakDatum:
           type: string
           format: date-time
         gepubliceerd:
           type: boolean
+        samenvatting:
+          type: string
+        interneOpmerkingen:
+          type: string
       required:
       - aanmaakDatum
       - code
       - doelgroep
       - gepubliceerd
+      - interneOpmerkingen
       - naam
       - samenvatting
       - themas
       - uuid
+    ProductTypeDetailResponse:
+      type: object
+      properties:
+        result:
+          allOf:
+          - $ref: '#/components/schemas/ProductTypeDetail'
+          description: The requested producttype.
+      required:
+      - result
     ProductTypeFieldMetadata:
       type: object
       properties:
@@ -7950,11 +8052,10 @@ components:
           - naam
           - doelgroep
           - themas
-          - samenvatting
           - aanmaakDatum
           - gepubliceerd
           type: string
-          x-spec-enum-id: bad2e0cd34746a37
+          x-spec-enum-id: c5777b510e4f919c
           title: Field name
           description: |-
             The name of the corresponding producttype field.
@@ -7964,7 +8065,6 @@ components:
             * `naam` - naam
             * `doelgroep` - doelgroep
             * `themas` - themas
-            * `samenvatting` - samenvatting
             * `aanmaakDatum` - aanmaakDatum
             * `gepubliceerd` - gepubliceerd
         type:
@@ -7995,7 +8095,10 @@ components:
           type: boolean
           description: Indicates whether a value is required.
         filterValue:
-          type: string
+          oneOf:
+          - type: string
+          - type: number
+          - type: boolean
           description: The currently applied filter value.
         filterLookup:
           type: string
@@ -8023,7 +8126,7 @@ components:
         results:
           type: array
           items:
-            $ref: '#/components/schemas/ProductTypeDetail'
+            $ref: '#/components/schemas/BaseProductType'
       required:
       - fields
       - pagination
