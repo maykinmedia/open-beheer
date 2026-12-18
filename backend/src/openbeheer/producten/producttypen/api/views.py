@@ -16,7 +16,7 @@ from ...api.pagination import build_pagination
 from ...client import producttypen_client
 from .metadata import PRODUCTTYPE_LIST_FIELDS
 from .serializers import (
-    ProductTypeDetailSerializer,
+    ProductTypeDetailResponseSerializer,
     ProductTypeListSerializer,
     ProductTypeQuerySerializer,
 )
@@ -64,7 +64,7 @@ class ProductTypeViewSet(ViewSet):
         tags=["Producttypen"],
         summary="Retrieve a producttype",
         responses={
-            200: ProductTypeDetailSerializer,
+            200: ProductTypeDetailResponseSerializer,
             404: ExternalServiceError,
             502: ExternalServiceError,
             503: ExternalServiceError,
@@ -76,4 +76,6 @@ class ProductTypeViewSet(ViewSet):
         with producttypen_client() as client:
             producttype_response = client.ProductType.retrieve(uuid=uuid)
 
-        return Response(ProductTypeDetailSerializer(producttype_response).data)
+        return Response(
+            ProductTypeDetailResponseSerializer({"result": producttype_response}).data
+        )

@@ -810,6 +810,24 @@ export interface components {
             username: string;
             password: string;
         };
+        BaseProductType: {
+            /** Format: uuid */
+            uuid: string;
+            naam: string;
+            /**
+             * @description * `burgers` - Burgers
+             *     * `interne_organisatie` - Interne organisatie
+             *     * `samenwerkingspartners` - Samenwerkingspartners
+             *     * `bedrijven_en_instellingen` - Bedrijven en instellingen
+             * @enum {string}
+             */
+            doelgroep: "burgers" | "interne_organisatie" | "samenwerkingspartners" | "bedrijven_en_instellingen";
+            themas: components["schemas"]["Thema"][];
+            code: string;
+            /** Format: date-time */
+            aanmaakDatum: string;
+            gepubliceerd: boolean;
+        };
         /** BesluitType */
         BesluitType: {
             /** @description URL-referentie naar de CATALOGUS waartoe dit BESLUITTYPE behoort. */
@@ -2409,10 +2427,15 @@ export interface components {
             doelgroep: "burgers" | "interne_organisatie" | "samenwerkingspartners" | "bedrijven_en_instellingen";
             themas: components["schemas"]["Thema"][];
             code: string;
-            samenvatting: string;
             /** Format: date-time */
             aanmaakDatum: string;
             gepubliceerd: boolean;
+            samenvatting: string;
+            interneOpmerkingen: string;
+        };
+        ProductTypeDetailResponse: {
+            /** @description The requested producttype. */
+            result: components["schemas"]["ProductTypeDetail"];
         };
         ProductTypeFieldMetadata: {
             /**
@@ -2424,12 +2447,11 @@ export interface components {
              *     * `naam` - naam
              *     * `doelgroep` - doelgroep
              *     * `themas` - themas
-             *     * `samenvatting` - samenvatting
              *     * `aanmaakDatum` - aanmaakDatum
              *     * `gepubliceerd` - gepubliceerd
              * @enum {string}
              */
-            name: "uuid" | "code" | "naam" | "doelgroep" | "themas" | "samenvatting" | "aanmaakDatum" | "gepubliceerd";
+            name: "uuid" | "code" | "naam" | "doelgroep" | "themas" | "aanmaakDatum" | "gepubliceerd";
             /**
              * Field type
              * @description The type used by the frontend to display the field.
@@ -2462,7 +2484,7 @@ export interface components {
             fields: components["schemas"]["ProductTypeFieldMetadata"][];
             /** @description Pagination information for the returned results. */
             pagination: components["schemas"]["Pagination"];
-            results: components["schemas"]["ProductTypeDetail"][];
+            results: components["schemas"]["BaseProductType"][];
         };
         /** ReferentieProces */
         ReferentieProces: {
@@ -3473,7 +3495,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ProductTypeDetail"];
+                    "application/json": components["schemas"]["ProductTypeDetailResponse"];
                 };
             };
             404: {

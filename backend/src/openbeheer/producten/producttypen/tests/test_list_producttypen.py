@@ -67,7 +67,6 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
                 ],
             },
             {"name": "themas", "type": "string", "editable": False},
-            {"name": "samenvatting", "type": "text", "editable": False},
             {"name": "aanmaakDatum", "type": "date", "editable": False},
             {
                 "name": "gepubliceerd",
@@ -89,7 +88,6 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
                     }
                 ],
                 "code": "PARKVER",
-                "samenvatting": "Woont u in een buurt met betaald parkeren\\? Dan kunt u een parkeervergunning bewoner aanvragen\\. Als u aan de voorwaarden voldoet\\, dan krijgt u de parkeervergunning meteen\\. Tenzij er een wachtlijst is in uw buurt\\. Of als de auto niet op uw naam staat\\.",
                 "aanmaakDatum": "2026-09-02T16:25:03.501000+02:00",
                 "gepubliceerd": True,
             }
