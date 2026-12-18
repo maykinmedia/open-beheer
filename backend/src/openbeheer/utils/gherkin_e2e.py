@@ -131,6 +131,20 @@ class GherkinRunner:
                 secret="test-vcr",
             )
 
+        def ptc_service_exists(self) -> Service:
+            """
+            Creates ptc Service for testing.
+            """
+
+            return ServiceFactory.create(
+                slug="PTC",
+                api_type=APITypes.ptc,
+                api_root="http://localhost:8005",
+                auth_type=AuthTypes.api_key,
+                header_key="Authorization",
+                header_value="Token ba9d233e95e04c4a8a661a27daffe7c9bd019067",
+            )
+
         def ztc_service_exists(self) -> Service:
             """
             Creates ztc Service for testing.
