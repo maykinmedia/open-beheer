@@ -3,12 +3,12 @@ import { debounce } from "@maykin-ui/client-common";
 import { type ChangeEventHandler, useMemo, useRef } from "react";
 import { useLoaderData } from "react-router";
 import { useSubmitAction } from "~/hooks/useSubmitAction.tsx";
-import { type ProductTypeDetail } from "~/types";
+import { type ProductTypeListItem } from "~/types";
 import { ListView } from "~/views/ListView";
 
 import { ProductTypenAction, producttypenLoader } from "./";
 
-const ALLOWED_FIELD_NAMES: (keyof ProductTypeDetail)[] = [
+const ALLOWED_FIELD_NAMES: (keyof ProductTypeListItem)[] = [
   "naam",
   // TODO: "leverancier"
   "aanmaakDatum",
@@ -31,10 +31,10 @@ export function ProducttypenPage() {
    * Memoized fields, subset of `_fields` listed in `ALLOWED_FIELD_NAMES`.
    */
   // @ts-expect-error -- TypedField does not yet support boolean filter values.
-  const fields: TypedField<ProductTypeDetail>[] = useMemo(
+  const fields: TypedField<ProductTypeListItem>[] = useMemo(
     () =>
       _fields.filter((f) =>
-        ALLOWED_FIELD_NAMES.includes(f.name as keyof ProductTypeDetail),
+        ALLOWED_FIELD_NAMES.includes(f.name as keyof ProductTypeListItem),
       ),
     [_fields, ALLOWED_FIELD_NAMES],
   );
@@ -51,7 +51,7 @@ export function ProducttypenPage() {
   };
 
   return (
-    <ListView<ProductTypeDetail>
+    <ListView<ProductTypeListItem>
       fields={fields}
       pagination={pagination}
       results={results}
