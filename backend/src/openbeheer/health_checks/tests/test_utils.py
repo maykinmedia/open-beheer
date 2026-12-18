@@ -31,6 +31,7 @@ class RunningHealthChecksTests(VCRTestCase):
         APIConfigFactory.create(
             objecttypen_api_service=service_objecttypes,
             selectielijst_api_service=service_selectielijst,
+            producttypen_api_service=None,
         )
 
         results = run_health_checks()
@@ -56,7 +57,9 @@ class RunningHealthChecksTests(VCRTestCase):
 
         # No selectielijst configured
         APIConfigFactory.create(
-            objecttypen_api_service=None, selectielijst_api_service=None
+            objecttypen_api_service=None,
+            selectielijst_api_service=None,
+            producttypen_api_service=None,
         )
 
         results = run_health_checks(with_traceback=True)
