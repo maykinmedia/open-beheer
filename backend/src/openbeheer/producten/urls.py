@@ -7,4 +7,8 @@ urlpatterns = [
         "producttypen/",
         include("openbeheer.producten.producttypen.urls", namespace="producttypen"),
     ),
+    path(
+        "contentlabels/",
+        include("openbeheer.producten.contentlabels.urls", namespace="contentlabels"),
+    ),
 ]
