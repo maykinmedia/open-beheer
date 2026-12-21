@@ -4413,6 +4413,24 @@ components:
       required:
       - itemnaam
       - vraagstelling
+    Content:
+      title: Content
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        content:
+          type: string
+        aanvullendeInformatie:
+          type: string
+        labels:
+          type: array
+          items:
+            type: string
+      required:
+      - uuid
+      - content
     DataClassificationEnum:
       title: DataClassificationEnum
       enum:
@@ -7956,6 +7974,10 @@ components:
           type: string
         interneOpmerkingen:
           type: string
+        contentElementen:
+          type: array
+          items:
+            $ref: '#/components/schemas/Content'
       required:
       - uuid
       - naam
@@ -7965,6 +7987,7 @@ components:
       - aanmaakDatum
       - gepubliceerd
       - samenvatting
+      - contentElementen
     ProductTypeDetailResponse:
       title: ProductTypeDetailResponse
       type: object
