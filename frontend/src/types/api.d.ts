@@ -1067,6 +1067,14 @@ export interface components {
             /** @default null */
             verplicht: boolean | null;
         };
+        /** Content */
+        Content: {
+            /** Format: uuid */
+            uuid: string;
+            content: string;
+            aanvullendeInformatie?: string;
+            labels?: string[];
+        };
         /**
          * DataClassificationEnum
          * @enum {unknown}
@@ -2388,6 +2396,7 @@ export interface components {
             gepubliceerd: boolean;
             samenvatting: string;
             interneOpmerkingen?: string;
+            contentElementen: components["schemas"]["Content"][];
         };
         /** ProductTypeDetailResponse */
         ProductTypeDetailResponse: {
