@@ -4,7 +4,8 @@ from django.conf import settings
 
 import msgspec
 from drf_spectacular.utils import extend_schema
-from maykin_api_clients.contrib.open_product import ProductTypeParams
+from maykin_api_clients.contrib.open_product import ProductTypeCreate, ProductTypeParams
+from rest_framework import status
 from rest_framework.exceptions import ValidationError
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -20,6 +21,7 @@ from ...client import producttypen_client
 from .metadata import PRODUCTTYPE_LIST_FIELDS
 from .types import (
     BaseProductType,
+    ProductTypeCreateRequest,
     ProductTypeDetail,
     ProductTypeDetailResponse,
     ProductTypeList,
@@ -30,6 +32,9 @@ from .types import (
 class ProductTypeViewSet(ViewSet):
     filter_backends = (MsgSpecFilterBackend,)
     query_type = ProductTypeQuery
+    serializer_class = None
+    lookup_field = "uuid"
+    lookup_value_converter = "uuid"
 
     @extend_schema(
         tags=["Producttypen"],
@@ -115,3 +120,44 @@ class ProductTypeViewSet(ViewSet):
         )
 
         return Response(msgspec.to_builtins(data))
+
+    @extend_schema(
+        tags=["Producttypen"],
+        summary="Create a producttype",
+        responses={
+            200: ProductTypeList,
+            # fixme add nice validation error response
+            404: ExternalServiceError,
+            502: ExternalServiceError,
+            503: ExternalServiceError,
+            504: ExternalServiceError,
+        },
+    )
+    @handle_service_errors
+    def create(self, request: Request) -> Response:
+        # prepare request body
+        try:
+            data = msgspec.convert(
+                request.data,
+                type=ProductTypeCreateRequest,
+            )
+        except msgspec.ValidationError as exc:
+            raise ValidationError(str(exc)) from exc
+
+        payload = ProductTypeCreate(
+            **msgspec.structs.asdict(data),
+            samenvatting="-",
+        )
+
+        # request API
+        with producttypen_client() as client:
+            producttype = client.ProductType.create(payload=payload)
+
+        # transform response
+        result = msgspec.convert(
+            producttype,
+            type=BaseProductType,
+            from_attributes=True,
+        )
+
+        return Response(msgspec.to_builtins(result), status=status.HTTP_201_CREATED)
