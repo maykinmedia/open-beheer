@@ -16,3 +16,16 @@ credentials.
 ## Load fixtures
 
 The fixtures in `./fixtures` are automatically loaded when the Open Product container starts.
+
+To update a fixture run:
+
+```shell
+docker exec -it openproduct-openproduct-web-1 \
+    python src/manage.py dumpdata \
+    authtoken.token \
+    producttypen \
+    --natural-foreign \
+    --natural-primary \
+    --indent 4 \
+    -o ./fixtures/data.json
+```

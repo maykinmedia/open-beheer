@@ -73,7 +73,7 @@
     "fields": {
         "uuid": "68faeb6a-8745-4eeb-b387-c9daabbeeb17",
         "aanmaak_datum": "2026-09-02T14:25:03.501Z",
-        "update_datum": "2026-09-02T14:25:03.501Z",
+        "update_datum": "2026-12-21T09:08:45.889Z",
         "code": "PARKVER",
         "verbruiksobject_schema": 2,
         "dataobject_schema": 1,
@@ -88,8 +88,6 @@
         "themas": [
             1
         ],
-        "organisaties": [],
-        "contacten": [],
         "locaties": []
     }
 },
@@ -101,6 +99,68 @@
         "master": 1,
         "naam": "Parkeervergunning",
         "samenvatting": "Woont u in een buurt met betaald parkeren\\? Dan kunt u een parkeervergunning bewoner aanvragen\\. Als u aan de voorwaarden voldoet\\, dan krijgt u de parkeervergunning meteen\\. Tenzij er een wachtlijst is in uw buurt\\. Of als de auto niet op uw naam staat\\."
+    }
+},
+{
+    "model": "producttypen.contentlabel",
+    "pk": 1,
+    "fields": {
+        "uuid": "8a65f761-865b-4057-a466-41ba73d75c74",
+        "naam": "Beschrijving"
+    }
+},
+{
+    "model": "producttypen.contentlabel",
+    "pk": 2,
+    "fields": {
+        "uuid": "f3eb2d3b-d4fe-4bb2-9062-b2198db473e4",
+        "naam": "Contact"
+    }
+},
+{
+    "model": "producttypen.contentelement",
+    "pk": 1,
+    "fields": {
+        "order": 0,
+        "uuid": "258b1a6a-5caf-4905-a75b-54a2f205251b",
+        "producttype": 1,
+        "thema": null,
+        "labels": [
+            1
+        ]
+    }
+},
+{
+    "model": "producttypen.contentelement",
+    "pk": 2,
+    "fields": {
+        "order": 1,
+        "uuid": "082c34ea-6212-4540-aa77-19d3fc320dfd",
+        "producttype": 1,
+        "thema": null,
+        "labels": [
+            2
+        ]
+    }
+},
+{
+    "model": "producttypen.contentelementtranslation",
+    "pk": 1,
+    "fields": {
+        "language_code": "nl",
+        "master": 1,
+        "content": "Woont u in een gebied waar betaald parkeren geldt\\? Dan kunt u mogelijk een bewonersparkeervergunning aanvragen\\. Met deze vergunning kunt u parkeren binnen het parkeergebied waarvoor uw vergunning geldig is\\.",
+        "aanvullende_informatie": "Voor leaseauto\\'s en bedrijfsauto\\'s kunnen aanvullende bewijsstukken nodig zijn\\."
+    }
+},
+{
+    "model": "producttypen.contentelementtranslation",
+    "pk": 2,
+    "fields": {
+        "language_code": "nl",
+        "master": 2,
+        "content": "Hebt u vragen over uw parkeervergunning\\? Neem contact op met de gemeente of maak een afspraak bij de gemeentelijke balie\\.",
+        "aanvullende_informatie": ""
     }
 }
 ]
