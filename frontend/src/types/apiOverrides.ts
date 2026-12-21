@@ -46,5 +46,6 @@ export type ProductTypeListItem = ProductTypeList["results"][number];
 export type ProductTypeDetailResponse =
   components["schemas"]["ProductTypeDetailResponse"];
 export type ProductTypeDetail = components["schemas"]["ProductTypeDetail"];
+export type ContentElement = components["schemas"]["Content"];
 
 export type Thema = components["schemas"]["Thema"];

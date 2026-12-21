@@ -10,7 +10,7 @@ import {
 } from "~/../.storybook/factories";
 import { API_BASE_URL } from "~/env.ts";
 
-import { ProducttypePage as ProducttypeComponent } from "./Producttype.page.tsx";
+import { ProducttypePage as ProducttypeComponent } from "./producttype.page";
 
 const getRoute = async () => {
   const { getRoutes } = await import("~/routes");

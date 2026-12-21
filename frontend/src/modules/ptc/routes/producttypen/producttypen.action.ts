@@ -1,6 +1,6 @@
 import { invariant } from "@maykin-ui/client-common/assert";
 import { ActionFunctionArgs, redirect } from "react-router";
-import { TypedAction } from "~/hooks/useSubmitAction.tsx";
+import { TypedAction } from "~/hooks/useSubmitAction";
 
 export type ProducttypenAction = TypedAction<
   "SEARCH",

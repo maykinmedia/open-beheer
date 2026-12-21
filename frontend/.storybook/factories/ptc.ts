@@ -70,5 +70,6 @@ export const productTypeDetailResponseFactory =
       samenvatting: "",
       themas: [],
       uuid: "",
+      contentElementen: [],
     },
   });

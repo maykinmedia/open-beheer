@@ -2,7 +2,7 @@ import { invariant } from "@maykin-ui/client-common/assert";
 import { ActionFunctionArgs, redirect } from "react-router";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
 
-import { EditableProducttype } from "./Producttype.page";
+import { EditableProducttype } from "./producttype.page.tsx";
 
 export type ProducttypeAction = TypedAction<"SAVE", EditableProducttype>;
 

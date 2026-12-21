@@ -1,0 +1,161 @@
+import {
+  Body,
+  Button,
+  CardBaseTemplate,
+  Column,
+  Form,
+  FormControl,
+  Grid,
+  Solid,
+  Toolbar,
+} from "@maykin-ui/admin-ui";
+import { FormEvent, JSX, useCallback, useId, useMemo, useState } from "react";
+import { useLoaderData } from "react-router";
+import { useBreadcrumbItems } from "~/hooks/useBreadcrumbItems";
+import { useSubmitAction } from "~/hooks/useSubmitAction";
+import { ContentElement, ProductTypeDetail } from "~/types";
+
+import { ProducttypeAction, producttypeLoader } from "./";
+import "./producttype.style.css";
+
+export type EditableProducttype = Pick<
+  ProductTypeDetail,
+  "uuid" | "samenvatting" | "interneOpmerkingen"
+>;
+
+/**
+ * Producttype page
+ */
+export function ProducttypePage() {
+  const formId = useId();
+  const { result } = useLoaderData<typeof producttypeLoader>();
+  const breadcrumbItems = useBreadcrumbItems();
+  const submitAction = useSubmitAction<ProducttypeAction>();
+
+  const handleSubmit = useCallback(
+    (_: FormEvent<HTMLFormElement>, data: EditableProducttype) => {
+      submitAction({ type: "SAVE", payload: data });
+    },
+    [],
+  );
+
+  const renderContentElements = useMemo<JSX.Element[]>(
+    () =>
+      result.contentElementen.map((c) => (
+        <ContentElementEditor key={c.uuid} formId={formId} contentElement={c} />
+      )),
+    [result],
+  );
+
+  return (
+    <CardBaseTemplate breadcrumbItems={breadcrumbItems}>
+      <Body fullHeight>
+        <Grid>
+          <Column span={8}>
+            <FormControl
+              form={formId}
+              label="Samenvatting"
+              name="samenvatting"
+              type="textarea"
+              value={result.samenvatting}
+            />
+          </Column>
+          <Column span={4}>
+            <FormControl
+              form={formId}
+              helptext="Voeg hier informatie toe die relevant is. Deze informatie is alleen voor intern."
+              label="Interne opmerkingen"
+              name="interneOpmerkingen"
+              type="textarea"
+              value={result.interneOpmerkingen}
+            />
+          </Column>
+        </Grid>
+
+        {renderContentElements}
+      </Body>
+
+      <Form<EditableProducttype>
+        id={formId}
+        showActions={false}
+        showRequiredExplanation={false}
+        useTypedResults
+        onSubmit={handleSubmit}
+      >
+        <input type="hidden" name="uuid" value={result.uuid} />
+
+        <Toolbar align="end" pad variant="transparent" sticky="bottom">
+          <Button variant="primary" type="submit">
+            Verzenden
+          </Button>
+        </Toolbar>
+      </Form>
+    </CardBaseTemplate>
+  );
+}
+
+type ContentElementEditorProps = {
+  formId: string;
+  contentElement: ContentElement;
+};
+
+function ContentElementEditor({
+  formId,
+  contentElement,
+}: ContentElementEditorProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  return (
+    <Body>
+      <Grid>
+        <Column span={12}>
+          <Toolbar
+            variant="alt"
+            items={[
+              {
+                componentType: "button",
+                align: "start",
+                children: (
+                  <>
+                    <Solid.ChevronDownIcon flipX={isExpanded} />
+                    Contentblok
+                  </>
+                ),
+                // justify: true,
+                size: "md",
+                variant: "transparent",
+                onClick: () => setIsExpanded(!isExpanded),
+              },
+            ]}
+          ></Toolbar>
+        </Column>
+
+        {isExpanded ? (
+          <>
+            <Column span={8}>
+              <FormControl
+                form={formId}
+                label="Indeling content"
+                name={`contentElementen.${contentElement.uuid}.content`}
+                type="textarea"
+                value={contentElement.content}
+              />
+            </Column>
+
+            <Column span={4}>
+              <FormControl
+                form={formId}
+                helptext="Voeg hier informatie toe die relevant is voor collega’s wanneer een
+inwoner vragen heeft over deze content."
+                label="Aanvullende informatie"
+                name={`contentElementen.${contentElement.uuid}.aanvullendeInformatie`}
+                type="textarea"
+                value={contentElement.aanvullendeInformatie}
+              ></FormControl>
+            </Column>
+          </>
+        ) : null}
+      </Grid>
+    </Body>
+  );
+}
