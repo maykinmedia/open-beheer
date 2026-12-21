@@ -1,8 +1,10 @@
 import { invariant } from "@maykin-ui/client-common/assert";
-import { ActionFunctionArgs } from "react-router";
+import { ActionFunctionArgs, redirect } from "react-router";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
 
-export type ProducttypeAction = TypedAction;
+import { EditableProducttype } from "./Producttype.page";
+
+export type ProducttypeAction = TypedAction<"SAVE", EditableProducttype>;
 
 /**
  * Producttype action.
@@ -25,12 +27,28 @@ export async function producttypeAction(
 
 export async function performAction(
   action: ProducttypeAction,
-  // @ts-expect-error - placeholder
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   actionFunctionArgs: ActionFunctionArgs,
 ): Promise<unknown> {
   switch (action.type) {
+    case "SAVE":
+      return await producttypeSaveAction(action, actionFunctionArgs);
     default:
       throw new Error("INVALID ACTION TYPE SPECIFIED!");
   }
+}
+
+/**
+ * Payload for `producttypeSaveAction`
+ */
+export type ProducttypeSavePayload = EditableProducttype;
+
+/**
+ * Savees producttype.
+ */
+export async function producttypeSaveAction(
+  { payload }: TypedAction<"SAVE", ProducttypeSavePayload>,
+  { request }: ActionFunctionArgs,
+) {
+  console.log(payload);
+  return redirect(request.url);
 }

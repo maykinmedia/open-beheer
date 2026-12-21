@@ -2,7 +2,7 @@ import { invariant } from "@maykin-ui/client-common/assert";
 import { ActionFunctionArgs, redirect } from "react-router";
 import { TypedAction } from "~/hooks/useSubmitAction.tsx";
 
-export type ProductTypenAction = TypedAction<
+export type ProducttypenAction = TypedAction<
   "SEARCH",
   ProductTypenSearchPayload
 >;
@@ -22,12 +22,12 @@ export async function productTypenAction(
   invariant("type" in data, "type is missing from data!");
   invariant("payload" in data, "payload is missing from data!");
 
-  const action: ProductTypenAction = data;
+  const action: ProducttypenAction = data;
   return await performAction(action, actionFunctionArgs);
 }
 
 export async function performAction(
-  action: ProductTypenAction,
+  action: ProducttypenAction,
   actionFunctionArgs: ActionFunctionArgs,
 ): Promise<unknown> {
   switch (action.type) {

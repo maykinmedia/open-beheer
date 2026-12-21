@@ -2,12 +2,12 @@ import { Outline, TypedField } from "@maykin-ui/admin-ui";
 import { debounce } from "@maykin-ui/client-common";
 import { type ChangeEventHandler, useCallback, useMemo, useRef } from "react";
 import { useLoaderData, useLocation } from "react-router";
-import { useSubmitAction } from "~/hooks/useSubmitAction.tsx";
+import { useSubmitAction } from "~/hooks/useSubmitAction";
 import { getUUIDFromObject } from "~/lib/format";
 import { type ProductTypeListItem } from "~/types";
 import { ListView } from "~/views/ListView";
 
-import { ProductTypenAction, producttypenLoader } from "./";
+import { ProducttypenAction, producttypenLoader } from "./";
 
 const ALLOWED_FIELD_NAMES: (keyof ProductTypeListItem)[] = [
   "naam",
@@ -17,7 +17,7 @@ const ALLOWED_FIELD_NAMES: (keyof ProductTypeListItem)[] = [
 ];
 
 /**
- * Zaaktypen page
+ * Producttypen page
  */
 export function ProducttypenPage() {
   const {
@@ -26,7 +26,7 @@ export function ProducttypenPage() {
     results,
   } = useLoaderData<typeof producttypenLoader>();
   const { pathname } = useLocation();
-  const submitAction = useSubmitAction<ProductTypenAction>();
+  const submitAction = useSubmitAction<ProducttypenAction>();
   const debouncedSubmitAction = useRef(debounce(submitAction)).current;
 
   /**

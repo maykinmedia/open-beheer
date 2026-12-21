@@ -41,8 +41,10 @@ export type PtcPaths = {
 };
 
 export type ProductTypeList = components["schemas"]["ProductTypeList"];
+export type ProductTypeListItem = ProductTypeList["results"][number];
+
 export type ProductTypeDetailResponse =
   components["schemas"]["ProductTypeDetailResponse"];
-export type ProductTypeListItem = ProductTypeList["results"][number];
 export type ProductTypeDetail = components["schemas"]["ProductTypeDetail"];
+
 export type Thema = components["schemas"]["Thema"];
