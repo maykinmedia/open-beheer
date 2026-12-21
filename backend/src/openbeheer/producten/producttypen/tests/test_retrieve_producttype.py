@@ -68,15 +68,32 @@ class ProductTypeDetailViewTests(ProductTypeMixin, VCRAPITestCase):
                     "aanmaakDatum": "2026-09-02T16:25:03.501000+02:00",
                     "gepubliceerd": True,
                     "interneOpmerkingen": "",
+                    "contentElementen": [
+                        {
+                            "uuid": "258b1a6a-5caf-4905-a75b-54a2f205251b",
+                            "content": "Woont u in een gebied waar betaald parkeren geldt\\? Dan kunt u mogelijk een bewonersparkeervergunning aanvragen\\. Met deze vergunning kunt u parkeren binnen het parkeergebied waarvoor uw vergunning geldig is\\.",
+                            "aanvullendeInformatie": "Voor leaseauto\\'s en bedrijfsauto\\'s kunnen aanvullende bewijsstukken nodig zijn\\.",
+                            "labels": ["Beschrijving"],
+                        },
+                        {
+                            "uuid": "082c34ea-6212-4540-aa77-19d3fc320dfd",
+                            "content": "Hebt u vragen over uw parkeervergunning\\? Neem contact op met de gemeente of maak een afspraak bij de gemeentelijke balie\\.",
+                            "aanvullendeInformatie": "",
+                            "labels": ["Contact"],
+                        },
+                    ],
                 }
             },
         )
 
         if self.cassette:
-            self.assertEqual(len(self.cassette.requests), 1)
-            request = self.cassette.requests[0]
-            self.assertEqual(request.method, "GET")
-            self.assertEqual(request.uri, self.op_url)
+            self.assertEqual(len(self.cassette.requests), 2)
+            request_1, request_2 = self.cassette.requests
+            self.assertEqual(request_1.method, "GET")
+            self.assertEqual(request_1.uri, self.op_url)
+
+            self.assertEqual(request_2.method, "GET")
+            self.assertEqual(request_2.uri, f"{self.op_url}/content")
 
     def test_producttype_not_found(self):
         self.client.force_login(self.user)

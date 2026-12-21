@@ -2,6 +2,7 @@ from drf_spectacular.utils import extend_schema_serializer
 from maykin_api_clients.contrib.open_product import ProductType
 from maykin_api_clients.contrib.open_product.product_types.product_types import (
     NestedThema,
+    ProductTypeContent,
     ProductTypeParams,
 )
 
@@ -26,6 +27,12 @@ Thema = derive_struct(
     "Thema",
     NestedThema,
     fields=("uuid", "naam"),
+)
+
+Content = derive_struct(
+    "Content",
+    ProductTypeContent,
+    fields=("uuid", "content", "aanvullende_informatie", "labels"),
 )
 
 BASE_PRODUCTTYPE_FIELDS = (
@@ -65,6 +72,9 @@ ProductTypeDetail = derive_struct(
         "interne_opmerkingen",
     ),
     overrides={"themas": list[Thema]},
+    extra_fields={
+        "content_elementen": list[Content],
+    },
 )
 
 
