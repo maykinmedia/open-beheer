@@ -1,6 +1,7 @@
 import { createFactory } from "@maykin-ui/client-common";
 
 import {
+  ProductTypeDetailResponse,
   type ProductTypeList,
   type ProductTypeListItem,
   type Thema,
@@ -57,3 +58,17 @@ export const productTypeListFactory = createFactory<ProductTypeList>({
   },
   results: productTypeListItemFactory.batch(101),
 });
+
+export const productTypeDetailResponseFactory =
+  createFactory<ProductTypeDetailResponse>({
+    result: {
+      aanmaakDatum: "",
+      code: "",
+      doelgroep: "burgers", // 🍔🍔
+      gepubliceerd: false,
+      naam: "",
+      samenvatting: "",
+      themas: [],
+      uuid: "",
+    },
+  });

@@ -1,8 +1,9 @@
 import { Outline, TypedField } from "@maykin-ui/admin-ui";
 import { debounce } from "@maykin-ui/client-common";
-import { type ChangeEventHandler, useMemo, useRef } from "react";
-import { useLoaderData } from "react-router";
+import { type ChangeEventHandler, useCallback, useMemo, useRef } from "react";
+import { useLoaderData, useLocation } from "react-router";
 import { useSubmitAction } from "~/hooks/useSubmitAction.tsx";
+import { getUUIDFromObject } from "~/lib/format";
 import { type ProductTypeListItem } from "~/types";
 import { ListView } from "~/views/ListView";
 
@@ -24,8 +25,18 @@ export function ProducttypenPage() {
     pagination,
     results,
   } = useLoaderData<typeof producttypenLoader>();
+  const { pathname } = useLocation();
   const submitAction = useSubmitAction<ProductTypenAction>();
   const debouncedSubmitAction = useRef(debounce(submitAction)).current;
+
+  /**
+   * Splits `obj.url` into parts, using the last part as UUID.
+   * @param obj - An object which implements a `url` key.
+   */
+  const getAbsolutePath = useCallback(
+    (obj: { uuid: string }) => `${pathname}/${getUUIDFromObject(obj)}`,
+    [pathname],
+  );
 
   /**
    * Memoized fields, subset of `_fields` listed in `ALLOWED_FIELD_NAMES`.
@@ -53,6 +64,7 @@ export function ProducttypenPage() {
   return (
     <ListView<ProductTypeListItem>
       fields={fields}
+      getHref={getAbsolutePath}
       pagination={pagination}
       results={results}
       toolbarItems={[

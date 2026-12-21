@@ -1,5 +1,10 @@
 import { Navigate, RouteObject } from "react-router";
 import { PtcSidebar } from "~/modules/ptc/components/sidebar";
+import {
+  ProducttypePage,
+  producttypeAction,
+  producttypeLoader,
+} from "~/modules/ptc/routes/producttype";
 
 import {
   ProducttypenPage,
@@ -29,6 +34,17 @@ export async function getRoutes(): Promise<RouteObject[]> {
         breadCrumbName: "Producttypen",
         Sidebar: PtcSidebar,
       },
+      children: [
+        {
+          path: ":uuid",
+          Component: ProducttypePage,
+          loader: producttypeLoader,
+          action: producttypeAction,
+          handle: {
+            breadCrumbName: "Producttype",
+          },
+        },
+      ],
     },
   ];
 }
