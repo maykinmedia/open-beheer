@@ -2,9 +2,13 @@
 
 import enum
 from typing import (
+    Literal,
     Self,
     Sequence,
     TypeAlias,
+    TypeAliasType,
+    get_args,
+    get_origin,
 )
 
 import msgspec
@@ -46,6 +50,17 @@ class OBOption[T](Struct, frozen=True):
         return [
             cls(label=str(e.value), value=e.value) for e in enum._member_map_.values()
         ]
+
+    @classmethod
+    def from_literal(cls, annotation) -> list[Self]:
+        """Create options from a Literal type or type alias."""
+        if isinstance(annotation, TypeAliasType):
+            annotation = annotation.__value__
+
+        if get_origin(annotation) is not Literal:
+            raise TypeError("Expected a Literal type.")
+
+        return [cls(label=str(value), value=value) for value in get_args(annotation)]
 
 
 class OBFieldType(enum.StrEnum):
@@ -116,3 +131,7 @@ class ExternalServiceError(Struct):
     title: str
     detail: str
     status: int
+
+
+class DetailResponse[T](Struct):
+    result: T

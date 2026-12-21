@@ -810,21 +810,15 @@ export interface components {
             username: string;
             password: string;
         };
+        /** BaseProductType */
         BaseProductType: {
             /** Format: uuid */
             uuid: string;
             naam: string;
-            /**
-             * @description * `burgers` - Burgers
-             *     * `interne_organisatie` - Interne organisatie
-             *     * `samenwerkingspartners` - Samenwerkingspartners
-             *     * `bedrijven_en_instellingen` - Bedrijven en instellingen
-             * @enum {string}
-             */
-            doelgroep: "burgers" | "interne_organisatie" | "samenwerkingspartners" | "bedrijven_en_instellingen";
+            /** @enum {unknown} */
+            doelgroep: "bedrijven_en_instellingen" | "burgers" | "interne_organisatie" | "samenwerkingspartners";
             themas: components["schemas"]["Thema"][];
             code: string;
-            /** Format: date-time */
             aanmaakDatum: string;
             gepubliceerd: boolean;
         };
@@ -1521,12 +1515,6 @@ export interface components {
             detail: string;
             status: number;
         };
-        FieldOption: {
-            /** @description The human-readable label of the option. */
-            label: string;
-            /** @description The underlying value of the option. */
-            value: string | number | boolean;
-        };
         /**
          * FormaatEnum
          * @enum {unknown}
@@ -2142,32 +2130,6 @@ export interface components {
             /** @default null */
             deelzaaktypen: (string | null)[] | null;
         };
-        Pagination: {
-            /**
-             * Total count
-             * @description The total number of results matching the applied filters.
-             */
-            count: number;
-            /**
-             * Current page
-             * @description The page number of the current results.
-             */
-            page: number;
-            /** @description The maximum number of results returned per page. */
-            pageSize: number;
-            /**
-             * Next page
-             * Format: uri
-             * @description The URL of the next page of results, or null if there is none.
-             */
-            next: string | null;
-            /**
-             * Previous page
-             * Format: uri
-             * @description The URL of the previous page of results, or null if there is none.
-             */
-            previous: string | null;
-        };
         /** PatchedBesluitTypeRequest */
         PatchedPatchedBesluitTypeRequest: {
             /** @default null */
@@ -2413,77 +2375,28 @@ export interface components {
          * @enum {unknown}
          */
         Procestermijn: "" | "bestaansduur_procesobject" | "ingeschatte_bestaansduur_procesobject" | "nihil" | "samengevoegd_met_bewaartermijn" | "vast_te_leggen_datum";
+        /** ProductTypeDetail */
         ProductTypeDetail: {
             /** Format: uuid */
             uuid: string;
             naam: string;
-            /**
-             * @description * `burgers` - Burgers
-             *     * `interne_organisatie` - Interne organisatie
-             *     * `samenwerkingspartners` - Samenwerkingspartners
-             *     * `bedrijven_en_instellingen` - Bedrijven en instellingen
-             * @enum {string}
-             */
-            doelgroep: "burgers" | "interne_organisatie" | "samenwerkingspartners" | "bedrijven_en_instellingen";
+            /** @enum {unknown} */
+            doelgroep: "bedrijven_en_instellingen" | "burgers" | "interne_organisatie" | "samenwerkingspartners";
             themas: components["schemas"]["Thema"][];
             code: string;
-            /** Format: date-time */
             aanmaakDatum: string;
             gepubliceerd: boolean;
             samenvatting: string;
-            interneOpmerkingen: string;
+            interneOpmerkingen?: string;
         };
+        /** ProductTypeDetailResponse */
         ProductTypeDetailResponse: {
-            /** @description The requested producttype. */
             result: components["schemas"]["ProductTypeDetail"];
         };
-        ProductTypeFieldMetadata: {
-            /**
-             * Field name
-             * @description The name of the corresponding producttype field.
-             *
-             *     * `uuid` - uuid
-             *     * `code` - code
-             *     * `naam` - naam
-             *     * `doelgroep` - doelgroep
-             *     * `themas` - themas
-             *     * `aanmaakDatum` - aanmaakDatum
-             *     * `gepubliceerd` - gepubliceerd
-             * @enum {string}
-             */
-            name: "uuid" | "code" | "naam" | "doelgroep" | "themas" | "aanmaakDatum" | "gepubliceerd";
-            /**
-             * Field type
-             * @description The type used by the frontend to display the field.
-             *
-             *     * `boolean` - boolean
-             *     * `date` - date
-             *     * `duration` - duration
-             *     * `number` - number
-             *     * `string` - string
-             *     * `text` - text
-             * @enum {string}
-             */
-            type: "boolean" | "date" | "duration" | "number" | "string" | "text";
-            /**
-             * @description Indicates whether the field can be edited.
-             * @default false
-             */
-            editable: boolean;
-            /** @description Indicates whether a value is required. */
-            required?: boolean;
-            /** @description The currently applied filter value. */
-            filterValue?: string | number | boolean;
-            /** @description The query parameter used to filter results by this field. */
-            filterLookup?: string;
-            /** @description The available options for this field, if applicable. */
-            options?: components["schemas"]["FieldOption"][];
-        };
+        /** ProductTypeList */
         ProductTypeList: {
-            /** @description Metadata describing the producttype fields. */
-            fields: components["schemas"]["ProductTypeFieldMetadata"][];
-            /** @description Pagination information for the returned results. */
-            pagination: components["schemas"]["Pagination"];
+            fields: components["schemas"]["OBField"][];
+            pagination: components["schemas"]["OBPagination"];
             results: components["schemas"]["BaseProductType"][];
         };
         /** ReferentieProces */
@@ -2920,6 +2833,7 @@ export interface components {
             /** @default null */
             eindeObject: string | null;
         };
+        /** Thema */
         Thema: {
             /** Format: uuid */
             uuid: string;
@@ -3428,7 +3342,6 @@ export interface operations {
                 gepubliceerd?: boolean;
                 naam?: string;
                 naam__icontains?: string;
-                /** @description The page number to retrieve, starting at 1. */
                 page?: number;
             };
             header?: never;
