@@ -101,10 +101,16 @@ class ProductTypeViewSet(ViewSet):
     def retrieve(self, request: Request, uuid: UUID) -> Response:
         with producttypen_client() as client:
             producttype_response = client.ProductType.retrieve(uuid=uuid)
+            content_elementen_response = client.ProductType.list_content(uuid=uuid)
 
         data = ProductTypeDetailResponse(
             result=msgspec.convert(
-                producttype_response, type=ProductTypeDetail, from_attributes=True
+                {
+                    **msgspec.structs.asdict(producttype_response),
+                    "content_elementen": content_elementen_response,
+                },
+                type=ProductTypeDetail,
+                from_attributes=True,
             ),
         )
 
