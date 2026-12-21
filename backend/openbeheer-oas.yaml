@@ -89,7 +89,7 @@ paths:
         name: code
         schema:
           type: string
-          minLength: 1
+          pattern: ^[A-Z0-9-]+$
       - in: query
         name: gepubliceerd
         schema:
@@ -98,19 +98,14 @@ paths:
         name: naam
         schema:
           type: string
-          minLength: 1
       - in: query
         name: naam__icontains
         schema:
           type: string
-          minLength: 1
       - in: query
         name: page
         schema:
           type: integer
-          minimum: 1
-          default: 1
-        description: The page number to retrieve, starting at 1.
       tags:
       - Producttypen
       security:
@@ -3589,6 +3584,7 @@ components:
       - password
       - username
     BaseProductType:
+      title: BaseProductType
       type: object
       properties:
         uuid:
@@ -3596,39 +3592,32 @@ components:
           format: uuid
         naam:
           type: string
+          maxLength: 255
         doelgroep:
           enum:
+          - bedrijven_en_instellingen
           - burgers
           - interne_organisatie
           - samenwerkingspartners
-          - bedrijven_en_instellingen
-          type: string
-          description: |-
-            * `burgers` - Burgers
-            * `interne_organisatie` - Interne organisatie
-            * `samenwerkingspartners` - Samenwerkingspartners
-            * `bedrijven_en_instellingen` - Bedrijven en instellingen
-          x-spec-enum-id: da4afeb18ed4f13e
         themas:
           type: array
           items:
             $ref: '#/components/schemas/Thema'
         code:
           type: string
-          maxLength: 255
+          pattern: ^[A-Z0-9-]+$
         aanmaakDatum:
           type: string
-          format: date-time
         gepubliceerd:
           type: boolean
       required:
-      - aanmaakDatum
-      - code
-      - doelgroep
-      - gepubliceerd
-      - naam
-      - themas
       - uuid
+      - naam
+      - doelgroep
+      - themas
+      - code
+      - aanmaakDatum
+      - gepubliceerd
     BesluitType:
       title: BesluitType
       type: object
@@ -5625,21 +5614,6 @@ components:
       - title
       - detail
       - status
-    FieldOption:
-      type: object
-      properties:
-        label:
-          type: string
-          description: The human-readable label of the option.
-        value:
-          oneOf:
-          - type: string
-          - type: number
-          - type: boolean
-          description: The underlying value of the option.
-      required:
-      - label
-      - value
     FormaatEnum:
       title: FormaatEnum
       enum:
@@ -7021,41 +6995,6 @@ components:
           - type: 'null'
           default: null
       required: []
-    Pagination:
-      type: object
-      properties:
-        count:
-          type: integer
-          title: Total count
-          description: The total number of results matching the applied filters.
-        page:
-          type: integer
-          title: Current page
-          description: The page number of the current results.
-        pageSize:
-          type: integer
-          description: The maximum number of results returned per page.
-        next:
-          type:
-          - string
-          - 'null'
-          format: uri
-          title: Next page
-          description: The URL of the next page of results, or null if there is none.
-        previous:
-          type:
-          - string
-          - 'null'
-          format: uri
-          title: Previous page
-          description: The URL of the previous page of results, or null if there is
-            none.
-      required:
-      - count
-      - next
-      - page
-      - pageSize
-      - previous
     PatchedPatchedBesluitTypeRequest:
       title: PatchedBesluitTypeRequest
       type: object
@@ -7987,6 +7926,7 @@ components:
       - samengevoegd_met_bewaartermijn
       - vast_te_leggen_datum
     ProductTypeDetail:
+      title: ProductTypeDetail
       type: object
       properties:
         uuid:
@@ -7994,29 +7934,22 @@ components:
           format: uuid
         naam:
           type: string
+          maxLength: 255
         doelgroep:
           enum:
+          - bedrijven_en_instellingen
           - burgers
           - interne_organisatie
           - samenwerkingspartners
-          - bedrijven_en_instellingen
-          type: string
-          description: |-
-            * `burgers` - Burgers
-            * `interne_organisatie` - Interne organisatie
-            * `samenwerkingspartners` - Samenwerkingspartners
-            * `bedrijven_en_instellingen` - Bedrijven en instellingen
-          x-spec-enum-id: da4afeb18ed4f13e
         themas:
           type: array
           items:
             $ref: '#/components/schemas/Thema'
         code:
           type: string
-          maxLength: 255
+          pattern: ^[A-Z0-9-]+$
         aanmaakDatum:
           type: string
-          format: date-time
         gepubliceerd:
           type: boolean
         samenvatting:
@@ -8024,105 +7957,32 @@ components:
         interneOpmerkingen:
           type: string
       required:
-      - aanmaakDatum
-      - code
-      - doelgroep
-      - gepubliceerd
-      - interneOpmerkingen
-      - naam
-      - samenvatting
-      - themas
       - uuid
+      - naam
+      - doelgroep
+      - themas
+      - code
+      - aanmaakDatum
+      - gepubliceerd
+      - samenvatting
     ProductTypeDetailResponse:
+      title: ProductTypeDetailResponse
       type: object
       properties:
         result:
-          allOf:
-          - $ref: '#/components/schemas/ProductTypeDetail'
-          description: The requested producttype.
+          $ref: '#/components/schemas/ProductTypeDetail'
       required:
       - result
-    ProductTypeFieldMetadata:
-      type: object
-      properties:
-        name:
-          enum:
-          - uuid
-          - code
-          - naam
-          - doelgroep
-          - themas
-          - aanmaakDatum
-          - gepubliceerd
-          type: string
-          x-spec-enum-id: c5777b510e4f919c
-          title: Field name
-          description: |-
-            The name of the corresponding producttype field.
-
-            * `uuid` - uuid
-            * `code` - code
-            * `naam` - naam
-            * `doelgroep` - doelgroep
-            * `themas` - themas
-            * `aanmaakDatum` - aanmaakDatum
-            * `gepubliceerd` - gepubliceerd
-        type:
-          enum:
-          - boolean
-          - date
-          - duration
-          - number
-          - string
-          - text
-          type: string
-          x-spec-enum-id: 1da5baeec91948b6
-          title: Field type
-          description: |-
-            The type used by the frontend to display the field.
-
-            * `boolean` - boolean
-            * `date` - date
-            * `duration` - duration
-            * `number` - number
-            * `string` - string
-            * `text` - text
-        editable:
-          type: boolean
-          default: false
-          description: Indicates whether the field can be edited.
-        required:
-          type: boolean
-          description: Indicates whether a value is required.
-        filterValue:
-          oneOf:
-          - type: string
-          - type: number
-          - type: boolean
-          description: The currently applied filter value.
-        filterLookup:
-          type: string
-          description: The query parameter used to filter results by this field.
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/FieldOption'
-          description: The available options for this field, if applicable.
-      required:
-      - name
-      - type
     ProductTypeList:
+      title: ProductTypeList
       type: object
       properties:
         fields:
           type: array
           items:
-            $ref: '#/components/schemas/ProductTypeFieldMetadata'
-          description: Metadata describing the producttype fields.
+            $ref: '#/components/schemas/OBField'
         pagination:
-          allOf:
-          - $ref: '#/components/schemas/Pagination'
-          description: Pagination information for the returned results.
+          $ref: '#/components/schemas/OBPagination'
         results:
           type: array
           items:
@@ -9379,6 +9239,7 @@ components:
       - zaaktype
       - volgnummer
     Thema:
+      title: Thema
       type: object
       properties:
         uuid:
@@ -9387,8 +9248,8 @@ components:
         naam:
           type: string
       required:
-      - naam
       - uuid
+      - naam
     UpdateFrequencyEnum:
       title: UpdateFrequencyEnum
       enum:

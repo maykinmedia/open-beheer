@@ -2,12 +2,15 @@ from uuid import UUID
 
 from django.conf import settings
 
+import msgspec
 from drf_spectacular.utils import extend_schema
 from maykin_api_clients.contrib.open_product import ProductTypeParams
+from rest_framework.exceptions import ValidationError
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.viewsets import ViewSet
 
+from openbeheer.api.drf_spectacular.schema import MsgSpecFilterBackend
 from openbeheer.types import ExternalServiceError
 from openbeheer.utils.decorators import handle_service_errors
 
@@ -15,20 +18,25 @@ from ...api.metadata import get_fields_with_filter_values
 from ...api.pagination import build_pagination
 from ...client import producttypen_client
 from .metadata import PRODUCTTYPE_LIST_FIELDS
-from .serializers import (
-    ProductTypeDetailResponseSerializer,
-    ProductTypeListSerializer,
-    ProductTypeQuerySerializer,
+from .types import (
+    BaseProductType,
+    ProductTypeDetail,
+    ProductTypeDetailResponse,
+    ProductTypeList,
+    ProductTypeQuery,
 )
 
 
 class ProductTypeViewSet(ViewSet):
+    filter_backends = (MsgSpecFilterBackend,)
+    query_type = ProductTypeQuery
+
     @extend_schema(
         tags=["Producttypen"],
         summary="List producttypen",
-        parameters=[ProductTypeQuerySerializer],
+        filters=True,
         responses={
-            200: ProductTypeListSerializer,
+            200: ProductTypeList,
             404: ExternalServiceError,
             502: ExternalServiceError,
             503: ExternalServiceError,
@@ -38,9 +46,23 @@ class ProductTypeViewSet(ViewSet):
     @handle_service_errors
     def list(self, request: Request) -> Response:
         # build query params
-        query = ProductTypeQuerySerializer(data=request.query_params.dict())
-        query.is_valid(raise_exception=True)
-        filters = query.validated_data
+        try:
+            query = msgspec.convert(
+                {"page": "1", **request.query_params.dict()},
+                type=self.query_type,
+                strict=False,
+            )
+        except msgspec.ValidationError as exc:
+            raise ValidationError(str(exc)) from exc
+
+        # unfortunately we can't use msgspec.convert to convert directly
+        # ProductTypeQuery to ProductTypeParams, because it doesn't work
+        # correctly if the value is UNSET, so we need to remove them first.
+        filters = {
+            name: value
+            for name, value in msgspec.structs.asdict(query).items()
+            if value is not msgspec.UNSET
+        }
 
         # request API
         params = ProductTypeParams(**filters, page_size=settings.PAGE_SIZE)
@@ -48,23 +70,27 @@ class ProductTypeViewSet(ViewSet):
             producttype_response = client.ProductType.list(params=params)
 
         # transform response
-        data = {
-            "fields": get_fields_with_filter_values(PRODUCTTYPE_LIST_FIELDS, filters),
-            "pagination": build_pagination(
+        results = [
+            msgspec.convert(producttype, BaseProductType, from_attributes=True)
+            for producttype in producttype_response.results
+        ]
+        data = ProductTypeList(
+            fields=get_fields_with_filter_values(PRODUCTTYPE_LIST_FIELDS, filters),
+            pagination=build_pagination(
                 request,
                 producttype_response,
                 page=filters["page"],
                 page_size=settings.PAGE_SIZE,
             ),
-            "results": producttype_response.results,
-        }
-        return Response(ProductTypeListSerializer(data).data)
+            results=results,
+        )
+        return Response(msgspec.to_builtins(data))
 
     @extend_schema(
         tags=["Producttypen"],
         summary="Retrieve a producttype",
         responses={
-            200: ProductTypeDetailResponseSerializer,
+            200: ProductTypeDetailResponse,
             404: ExternalServiceError,
             502: ExternalServiceError,
             503: ExternalServiceError,
@@ -76,6 +102,10 @@ class ProductTypeViewSet(ViewSet):
         with producttypen_client() as client:
             producttype_response = client.ProductType.retrieve(uuid=uuid)
 
-        return Response(
-            ProductTypeDetailResponseSerializer({"result": producttype_response}).data
+        data = ProductTypeDetailResponse(
+            result=msgspec.convert(
+                producttype_response, type=ProductTypeDetail, from_attributes=True
+            ),
         )
+
+        return Response(msgspec.to_builtins(data))

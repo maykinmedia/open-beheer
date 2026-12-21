@@ -3,6 +3,7 @@
 from ._oidc import OIDCInfo
 from ._open_beheer import (
     CamelCaseFieldName,
+    DetailResponse,
     ExternalServiceError,
     OBField,
     OBFieldType,
@@ -22,4 +23,5 @@ __all__ = [
     "OIDCInfo",
     "CamelCaseFieldName",
     "ExternalServiceError",
+    "DetailResponse",
 ]

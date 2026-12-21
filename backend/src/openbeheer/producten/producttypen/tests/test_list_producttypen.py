@@ -36,42 +36,38 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
         data = response.json()
 
         expected_medatada = [
-            {"name": "uuid", "type": "string", "editable": False},
+            {"name": "uuid", "type": "string"},
             {
                 "name": "code",
                 "type": "string",
-                "editable": False,
                 "filterLookup": "code",
             },
             {
                 "name": "naam",
                 "type": "string",
-                "editable": False,
                 "filterLookup": "naam",
             },
             {
                 "name": "doelgroep",
                 "type": "string",
-                "editable": False,
                 "options": [
-                    {"label": "Burgers", "value": "burgers"},
-                    {"label": "Interne organisatie", "value": "interne_organisatie"},
+                    {"label": "burgers", "value": "burgers"},
+                    {"label": "interne_organisatie", "value": "interne_organisatie"},
                     {
-                        "label": "Samenwerkingspartners",
+                        "label": "samenwerkingspartners",
                         "value": "samenwerkingspartners",
                     },
                     {
-                        "label": "Bedrijven en instellingen",
+                        "label": "bedrijven_en_instellingen",
                         "value": "bedrijven_en_instellingen",
                     },
                 ],
             },
-            {"name": "themas", "type": "string", "editable": False},
-            {"name": "aanmaakDatum", "type": "date", "editable": False},
+            {"name": "themas", "type": "string"},
+            {"name": "aanmaakDatum", "type": "date"},
             {
                 "name": "gepubliceerd",
                 "type": "boolean",
-                "editable": False,
                 "filterLookup": "gepubliceerd",
             },
         ]

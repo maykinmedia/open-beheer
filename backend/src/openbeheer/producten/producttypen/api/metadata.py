@@ -1,6 +1,8 @@
-from openbeheer.types import OBField, OBFieldType, OBOption
+from maykin_api_clients.contrib.open_product.product_types.product_types import (
+    Doelgroep,
+)
 
-from .constants import DOELGROEP_CHOICES
+from openbeheer.types import OBField, OBFieldType, OBOption
 
 PRODUCTTYPE_LIST_FIELDS: tuple[OBField, ...] = (
     OBField(
@@ -20,10 +22,7 @@ PRODUCTTYPE_LIST_FIELDS: tuple[OBField, ...] = (
     OBField(
         name="doelgroep",
         type=OBFieldType.string,
-        options=[
-            OBOption(label=str(label), value=value)
-            for value, label in DOELGROEP_CHOICES
-        ],
+        options=OBOption.from_literal(Doelgroep),
     ),
     OBField(
         name="themas",
