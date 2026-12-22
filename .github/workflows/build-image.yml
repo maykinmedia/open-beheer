@@ -35,8 +35,17 @@ on:
 
 jobs:
   image_build:
+    strategy:
+      fail-fast: true
+      matrix:
+        platform:
+          - name: amd64
+            runner: ubuntu-latest
+          - name: arm64
+            runner: ubuntu-26.04-arm
+
     name: Build image
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.platform.runner }}
 
     env:
       COMPOSE_DOCKER_CLI_BUILD: 1
@@ -69,20 +78,20 @@ jobs:
       - name: Build the Docker image
         run: |
           docker buildx build . \
-            --tag ${{ steps.build-args.outputs.image_name }} \
+            --tag ${{ steps.build-args.outputs.image_name }}-${{ matrix.platform.name }} \
             --load \
-            --platform=linux/amd64,linux/arm64 \
+            --platform=${{ matrix.platform.name }} \
             --build-arg COMMIT_HASH=${{ steps.build-args.outputs.git_hash }} \
             --build-arg RELEASE=${{ steps.build-args.outputs.version }} \
             --build-arg TARGET_ENVIRONMENT=${{ inputs.target_env }} \
             --build-arg SETTINGS_MODULE=${{ inputs.settings_module }}
 
       - name: Dump image to file
-        run: docker image save -o image.tar ${{ steps.build-args.outputs.image_name }}
+        run: docker image save -o ${{ matrix.platform.name }}.tar ${{ steps.build-args.outputs.image_name }}-${{ matrix.platform.name }}
 
       - name: Store image artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: ${{ steps.build-args.outputs.artifact_name }}
-          path: image.tar
+          name: ${{ steps.build-args.outputs.artifact_name }}-${{ matrix.platform.name }}
+          path: ${{ matrix.platform.name }}.tar
           retention-days: 1
