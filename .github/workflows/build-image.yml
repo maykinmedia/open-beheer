@@ -11,6 +11,10 @@ on:
         required: true
         type: string
         default: ''
+      push:
+        required: false
+        type: boolean
+        default: false
       target_env:
         required: true
         type: string
@@ -25,73 +29,49 @@ on:
         # options:
         # - docker
         # - dev
-    outputs:
-      image_name:
-        description: Image name + tag of the built image
-        value: ${{ jobs.image_build.outputs.image_name }}
-      artifact_name:
-        description: Artifact name for the built image
-        value: ${{ jobs.image_build.outputs.artifact_name }}
+    secrets:
+      DOCKER_USERNAME:
+        required: false
+      DOCKER_TOKEN:
+        required: false
+
+permissions:
+  contents: read
 
 jobs:
-  image_build:
-    strategy:
+  build:
+    uses: docker/github-builder/.github/workflows/build.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e  #v1.22.0
+
+    permissions:
+      contents: read
+      id-token: write
+
+    with:
+      output: image
+      push: ${{ inputs.push }}
       fail-fast: true
-      matrix:
-        platform:
-          - name: amd64
-            runner: ubuntu-latest
-          - name: arm64
-            runner: ubuntu-26.04-arm
+      platforms: linux/amd64,linux/arm64
 
-    name: Build image
-    runs-on: ${{ matrix.platform.runner }}
+      build-args: |
+        COMMIT_HASH=${{ github.sha }}
+        RELEASE=${{ (github.ref_name == 'main' || github.event_name == 'pull_request') && 'latest' || github.ref_name }}
+        TARGET_ENVIRONMENT=${{ inputs.target_env }}
+        SETTINGS_MODULE=${{ inputs.settings_module }}
 
-    env:
-      COMPOSE_DOCKER_CLI_BUILD: 1
-      DOCKER_BUILDKIT: 1
+      meta-images: ${{ inputs.image_name }}
 
-    outputs:
-      image_name: ${{ steps.build-args.outputs.image_name }}
-      artifact_name: ${{ steps.build-args.outputs.artifact_name }}
+      meta-tags: |
+        type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+        type=ref,event=branch,enable=${{ github.ref != 'refs/heads/main' }}
+        type=ref,event=tag
+        type=ref,event=pr
 
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      meta-flavor: |
+        latest=false
+        suffix=${{ inputs.image_tag_suffix }}
 
-      - name: Extract build args
-        id: build-args
-        run: |
-          # Strip git ref prefix from version
-          VERSION=$(echo "${{ github.ref }}" | sed -e 's,.*/\(.*\),\1,')
-
-          # Use Docker `latest` tag convention
-          [ "$VERSION" == "main" ] && VERSION=latest
-
-          # PRs result in version 'merge' -> transform that into 'latest'
-          [ "$VERSION" == "merge" ] && VERSION=latest
-
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-          echo "image_name=${{ inputs.image_name }}:${VERSION}${{ inputs.image_tag_suffix }}" >> $GITHUB_OUTPUT
-          echo "artifact_name=docker-image-${VERSION}${{ inputs.image_tag_suffix }}" >> $GITHUB_OUTPUT
-          echo "git_hash=${GITHUB_SHA}" >> $GITHUB_OUTPUT
-
-      - name: Build the Docker image
-        run: |
-          docker buildx build . \
-            --tag ${{ steps.build-args.outputs.image_name }}-${{ matrix.platform.name }} \
-            --load \
-            --platform=${{ matrix.platform.name }} \
-            --build-arg COMMIT_HASH=${{ steps.build-args.outputs.git_hash }} \
-            --build-arg RELEASE=${{ steps.build-args.outputs.version }} \
-            --build-arg TARGET_ENVIRONMENT=${{ inputs.target_env }} \
-            --build-arg SETTINGS_MODULE=${{ inputs.settings_module }}
-
-      - name: Dump image to file
-        run: docker image save -o ${{ matrix.platform.name }}.tar ${{ steps.build-args.outputs.image_name }}-${{ matrix.platform.name }}
-
-      - name: Store image artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: ${{ steps.build-args.outputs.artifact_name }}-${{ matrix.platform.name }}
-          path: ${{ matrix.platform.name }}.tar
-          retention-days: 1
+    secrets:
+      registry-auths: |
+        - registry: docker.io
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}

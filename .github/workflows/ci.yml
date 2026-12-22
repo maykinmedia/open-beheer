@@ -282,8 +282,22 @@ jobs:
         pytest check_sphinx.py -v --tb=auto
        working-directory: openbeheer/docs
 
+
   docker_build:
     name: Build docker image
+
+    needs:
+      - backend-tests
+      - frontend-tests
+      - e2e-tests
+
+    permissions:
+      contents: read
+      id-token: write
+
+    secrets:
+      DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+      DOCKER_TOKEN: ${{ secrets.DOCKER_TOKEN }}
 
     uses: ./.github/workflows/build-image.yml
     with:
@@ -291,49 +305,11 @@ jobs:
       image_tag_suffix: ""
       target_env: production
       settings_module: docker
+      push: ${{ github.event_name == 'push' }} # PRs only build
 
-  docker_push:
-    needs:
-      - backend-tests
-      - frontend-tests
-      - e2e-tests
-      - docker_build
-
-    name: Push Docker image
-    runs-on: ubuntu-latest
-    if: github.event_name == 'push' # Exclude PRs
-
-    steps:
-      - name: Download built image (amd64)
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: ${{ needs.docker_build.outputs.artifact_name }}-amd64
-
-      - name: Download built image (arm)
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: ${{ needs.docker_build.outputs.artifact_name }}-arm64
-
-      - name: Log into registry
-        run:
-          echo "${{ secrets.DOCKER_TOKEN }}" | docker login -u ${{ secrets.DOCKER_USERNAME }}
-          --password-stdin
-
-      - name: Load images
-        run: |
-          docker image load -i amd64.tar
-          docker image load -i arm64.tar
-
-      - name: Push platform specific Docker images  # docker buildx imagetools can only act on registry images.
-        run: |
-          docker push ${{ needs.docker_build.outputs.image_name }}-amd64
-          docker push ${{ needs.docker_build.outputs.image_name }}-arm64
-
-      - name: Push the multiarch image
-        run: docker buildx imagetools create -t ${{ needs.docker_build.outputs.image_name }} ${{ needs.docker_build.outputs.image_name }}-amd64 ${{ needs.docker_build.outputs.image_name }}-arm64
 
   dockerhub_description:
-    needs: docker_push
+    needs: docker_build
 
     name: Update dockerhub description
     runs-on: ubuntu-latest
