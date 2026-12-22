@@ -68,8 +68,10 @@ jobs:
 
       - name: Build the Docker image
         run: |
-          docker build . \
+          docker buildx build . \
             --tag ${{ steps.build-args.outputs.image_name }} \
+            --load \
+            --platform=linux/amd64,linux/arm64 \
             --build-arg COMMIT_HASH=${{ steps.build-args.outputs.git_hash }} \
             --build-arg RELEASE=${{ steps.build-args.outputs.version }} \
             --build-arg TARGET_ENVIRONMENT=${{ inputs.target_env }} \
