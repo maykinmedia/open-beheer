@@ -107,6 +107,7 @@ function ContentElementEditor({
   contentElement,
 }: ContentElementEditorProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const submitAction = useSubmitAction<ProducttypeAction>();
 
   return (
     <Body>
@@ -128,6 +129,20 @@ function ContentElementEditor({
                 size: "md",
                 variant: "transparent",
                 onClick: () => setIsExpanded(!isExpanded),
+              },
+              "spacer",
+              {
+                componentType: "button",
+                "aria-label": "Content element",
+                children: <Solid.TrashIcon></Solid.TrashIcon>,
+                variant: "transparent",
+                onClick: () =>
+                  submitAction({
+                    type: "DELETE_CONTENT_ELEMENT",
+                    payload: {
+                      uuid: contentElement.uuid,
+                    },
+                  }),
               },
             ]}
           ></Toolbar>

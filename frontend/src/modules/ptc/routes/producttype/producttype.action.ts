@@ -6,7 +6,8 @@ import { EditableProducttype } from "./producttype.page.tsx";
 
 export type ProducttypeAction =
   | TypedAction<"SAVE", EditableProducttype>
-  | TypedAction<"ADD_CONTENT_ELEMENT", ProducttypeAddContentElementPayload>;
+  | TypedAction<"ADD_CONTENT_ELEMENT", AddContentElementPayload>
+  | TypedAction<"DELETE_CONTENT_ELEMENT", DeleteContentElementPayload>;
 
 /**
  * Producttype action.
@@ -34,10 +35,9 @@ export async function performAction(
     case "SAVE":
       return await producttypeSaveAction(action, actionFunctionArgs);
     case "ADD_CONTENT_ELEMENT":
-      return await producttypeAddContentElementAction(
-        action,
-        actionFunctionArgs,
-      );
+      return await addContentElementAction(action, actionFunctionArgs);
+    case "DELETE_CONTENT_ELEMENT":
+      return await deleteContentElementAction(action, actionFunctionArgs);
     default:
       throw new Error("INVALID ACTION TYPE SPECIFIED!");
   }
@@ -61,18 +61,35 @@ export async function producttypeSaveAction(
 }
 
 /**
- * Payload for `producttypeAddContentElementAction`
+ * Payload for `addContentElementAction`
  */
-export type ProducttypeAddContentElementPayload = void;
+export type AddContentElementPayload = void;
 
 /**
- * Saves producttype.
+ * Add content element.
  */
-export async function producttypeAddContentElementAction(
+export async function addContentElementAction(
+  { type }: TypedAction<"ADD_CONTENT_ELEMENT", AddContentElementPayload>,
+  { request }: ActionFunctionArgs,
+) {
+  console.log(type);
+  notImplemented(type);
+  return redirect(request.url);
+}
+
+/**
+ * Payload for `deleteContentElementAction`
+ */
+export type DeleteContentElementPayload = { uuid: string };
+
+/**
+ * Deletes content element.
+ */
+export async function deleteContentElementAction(
   {
     type,
     payload,
-  }: TypedAction<"ADD_CONTENT_ELEMENT", ProducttypeAddContentElementPayload>,
+  }: TypedAction<"DELETE_CONTENT_ELEMENT", DeleteContentElementPayload>,
   { request }: ActionFunctionArgs,
 ) {
   console.log(type, payload);
