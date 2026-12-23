@@ -9,7 +9,7 @@ import {
   Solid,
   Toolbar,
 } from "@maykin-ui/admin-ui";
-import { FormEvent, JSX, useCallback, useId, useMemo, useState } from "react";
+import { JSX, useId, useMemo, useState } from "react";
 import { useLoaderData } from "react-router";
 import { useBreadcrumbItems } from "~/hooks/useBreadcrumbItems";
 import { useSubmitAction } from "~/hooks/useSubmitAction";
@@ -32,14 +32,7 @@ export function ProducttypePage() {
   const breadcrumbItems = useBreadcrumbItems();
   const submitAction = useSubmitAction<ProducttypeAction>();
 
-  const handleSubmit = useCallback(
-    (_: FormEvent<HTMLFormElement>, data: EditableProducttype) => {
-      submitAction({ type: "SAVE", payload: data });
-    },
-    [],
-  );
-
-  const renderContentElements = useMemo<JSX.Element[]>(
+  const contentElements = useMemo<JSX.Element[]>(
     () =>
       result.contentElementen.map((c) => (
         <ContentElementEditor key={c.uuid} formId={formId} contentElement={c} />
@@ -71,16 +64,26 @@ export function ProducttypePage() {
             />
           </Column>
         </Grid>
-
-        {renderContentElements}
       </Body>
+
+      {contentElements}
+
+      <Toolbar pad="h">
+        <Button
+          variant="primary"
+          onClick={() => submitAction({ type: "ADD_CONTENT_ELEMENT" })}
+        >
+          <Solid.PlusIcon />
+          Voeg cntentblok toe
+        </Button>
+      </Toolbar>
 
       <Form<EditableProducttype>
         id={formId}
         showActions={false}
         showRequiredExplanation={false}
         useTypedResults
-        onSubmit={handleSubmit}
+        onSubmit={(_, data) => submitAction({ type: "SAVE", payload: data })}
       >
         <input type="hidden" name="uuid" value={result.uuid} />
 

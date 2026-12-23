@@ -35,10 +35,14 @@ export type JsonValue = JsonPrimitive | JsonObject | JsonArray;
  *       encType: "application/json",  // NOTE: Not needed when using `submitAction()`.
  *   \})
  */
-export type TypedAction<T = string, P = JsonValue> = {
-  type: T;
-  payload: P;
-};
+export type TypedAction<T = string, P = JsonValue | void> = P extends JsonValue
+  ? {
+      type: T;
+      payload: P;
+    }
+  : {
+      type: T;
+    };
 
 /**
  * A small wrapper around React Routers' `useSubmit()` that takes a `TypedAction`
