@@ -2,3 +2,13 @@
   width: 100%;
   min-height: 222px;
 }
+
+[draggable="true"] {
+  cursor: grab;
+}
+
+[draggable="true"].dragging {
+  box-shadow: var(--theme-base-shadow);
+  /*display: none;*/
+  opacity: 0.2;
+}

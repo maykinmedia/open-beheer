@@ -7,7 +7,8 @@ import { EditableProducttype } from "./producttype.page.tsx";
 export type ProducttypeAction =
   | TypedAction<"SAVE", EditableProducttype>
   | TypedAction<"ADD_CONTENT_ELEMENT", AddContentElementPayload>
-  | TypedAction<"DELETE_CONTENT_ELEMENT", DeleteContentElementPayload>;
+  | TypedAction<"DELETE_CONTENT_ELEMENT", DeleteContentElementPayload>
+  | TypedAction<"SORT_CONTENT_ELEMENT", SortContentElementPayload>;
 
 /**
  * Producttype action.
@@ -38,6 +39,8 @@ export async function performAction(
       return await addContentElementAction(action, actionFunctionArgs);
     case "DELETE_CONTENT_ELEMENT":
       return await deleteContentElementAction(action, actionFunctionArgs);
+    case "SORT_CONTENT_ELEMENT":
+      return await sortContentElementAction(action, actionFunctionArgs);
     default:
       throw new Error("INVALID ACTION TYPE SPECIFIED!");
   }
@@ -90,6 +93,26 @@ export async function deleteContentElementAction(
     type,
     payload,
   }: TypedAction<"DELETE_CONTENT_ELEMENT", DeleteContentElementPayload>,
+  { request }: ActionFunctionArgs,
+) {
+  console.log(type, payload);
+  notImplemented(type);
+  return redirect(request.url);
+}
+
+/**
+ * Payload for `sortContentElementAction`
+ */
+export type SortContentElementPayload = { uuid: string; index: number };
+
+/**
+ * Sorts content element.
+ */
+export async function sortContentElementAction(
+  {
+    type,
+    payload,
+  }: TypedAction<"SORT_CONTENT_ELEMENT", SortContentElementPayload>,
   { request }: ActionFunctionArgs,
 ) {
   console.log(type, payload);
