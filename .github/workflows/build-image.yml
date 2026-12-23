@@ -47,6 +47,7 @@ jobs:
       artifact_name: ${{ steps.build-args.outputs.artifact_name }}
 
     steps:
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4.3.2
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: Extract build args
@@ -68,8 +69,10 @@ jobs:
 
       - name: Build the Docker image
         run: |
-          docker build . \
+          docker buildx build . \
             --tag ${{ steps.build-args.outputs.image_name }} \
+            --load \
+            --platform=linux/amd64,linux/arm64 \
             --build-arg COMMIT_HASH=${{ steps.build-args.outputs.git_hash }} \
             --build-arg RELEASE=${{ steps.build-args.outputs.version }} \
             --build-arg TARGET_ENVIRONMENT=${{ inputs.target_env }} \
