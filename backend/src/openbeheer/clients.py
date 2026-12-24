@@ -1,6 +1,6 @@
 from contextlib import nullcontext
 from functools import wraps
-from typing import Callable, Iterator, Protocol, runtime_checkable
+from typing import Callable, Iterable, Iterator, Protocol, runtime_checkable
 
 import msgspec
 import structlog
@@ -48,7 +48,12 @@ build_client = _build_with_logging(_build_client)
 @runtime_checkable
 class PagedResponseProtocol[T](Protocol):
     next: str | None
-    results: list[T]
+
+    # @property is needed because of invariance of protocol attributes
+    # i.e. list won't be a correct type here
+    # https://mypy.readthedocs.io/en/stable/protocols.html#invariance-of-protocol-attributes
+    @property
+    def results(self) -> Iterable[T]: ...
 
 
 def iter_pages[T](

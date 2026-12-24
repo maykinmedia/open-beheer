@@ -80,6 +80,39 @@ paths:
               schema:
                 $ref: '#/components/schemas/OIDCInfo'
           description: ''
+  /api/v2/producten/contentlabels/choices/:
+    get:
+      operationId: producten_contentlabels_choices_retrieve
+      summary: Get content label choices
+      tags:
+      - Contentlabels
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/list_OBOption_str_'
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
   /api/v2/producten/producttypen/:
     get:
       operationId: producten_producttypen_list
@@ -116,6 +149,56 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProductTypeList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OBError'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+    post:
+      operationId: producten_producttypen_create
+      summary: Create a producttype
+      tags:
+      - Producttypen
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductTypeList'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OBError'
           description: ''
         '404':
           content:
@@ -168,6 +251,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalServiceError'
+          description: ''
+  /api/v2/producten/themas/choices/:
+    get:
+      operationId: producten_themas_choices_retrieve
+      summary: Get thema choices
+      tags:
+      - Themas
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/list_OBOption_str_'
           description: ''
         '502':
           content:
@@ -6184,6 +6300,42 @@ components:
       - vernietigen
     None:
       type: 'null'
+    OBError:
+      title: OBError
+      type: object
+      properties:
+        code:
+          description: Systeemcode die het type fout aangeeft
+          type: string
+        title:
+          description: Generieke titel voor het type fout
+          type: string
+        status:
+          description: De HTTP status code
+          type: integer
+        detail:
+          description: Extra informatie bij de fout, indien beschikbaar
+          type: string
+        instance:
+          description: URI met referentie naar dit specifiek voorkomen van de fout.
+            Deze kan gebruikt worden in combinatie met server logs, bijvoorbeeld.
+          type: string
+        invalidParams:
+          type: array
+          items:
+            $ref: '#/components/schemas/InvalidParam'
+        type:
+          anyOf:
+          - description: URI referentie naar het type fout, bedoeld voor developers
+            type: string
+          - type: 'null'
+          default: null
+      required:
+      - code
+      - title
+      - status
+      - detail
+      - instance
     OBField:
       title: OBField
       description: Used by frontend to draw list views

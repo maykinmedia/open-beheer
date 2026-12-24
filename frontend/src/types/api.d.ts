@@ -95,6 +95,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/producten/contentlabels/choices/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get content label choices */
+        get: operations["producten_contentlabels_choices_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/producten/producttypen/": {
         parameters: {
             query?: never;
@@ -105,7 +122,8 @@ export interface paths {
         /** List producttypen */
         get: operations["producten_producttypen_list"];
         put?: never;
-        post?: never;
+        /** Create a producttype */
+        post: operations["producten_producttypen_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -121,6 +139,23 @@ export interface paths {
         };
         /** Retrieve a producttype */
         get: operations["producten_producttypen_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/producten/themas/choices/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get thema choices */
+        get: operations["producten_themas_choices_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1789,6 +1824,22 @@ export interface components {
          */
         LAXWaardering: "" | "blijvend_bewaren" | "vernietigen";
         None: null;
+        /** OBError */
+        OBError: {
+            /** @description Systeemcode die het type fout aangeeft */
+            code: string;
+            /** @description Generieke titel voor het type fout */
+            title: string;
+            /** @description De HTTP status code */
+            status: number;
+            /** @description Extra informatie bij de fout, indien beschikbaar */
+            detail: string;
+            /** @description URI met referentie naar dit specifiek voorkomen van de fout. Deze kan gebruikt worden in combinatie met server logs, bijvoorbeeld. */
+            instance: string;
+            invalidParams?: components["schemas"]["InvalidParam"][];
+            /** @default null */
+            type: string | null;
+        };
         /**
          * OBField
          * @description Used by frontend to draw list views
@@ -3344,6 +3395,49 @@ export interface operations {
             };
         };
     };
+    producten_contentlabels_choices_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["list_OBOption_str_"];
+                };
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+        };
+    };
     producten_producttypen_list: {
         parameters: {
             query?: {
@@ -3365,6 +3459,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductTypeList"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OBError"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+        };
+    };
+    producten_producttypen_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductTypeList"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OBError"];
                 };
             };
             404: {
@@ -3426,6 +3587,49 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalServiceError"];
+                };
+            };
+        };
+    };
+    producten_themas_choices_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["list_OBOption_str_"];
                 };
             };
             502: {

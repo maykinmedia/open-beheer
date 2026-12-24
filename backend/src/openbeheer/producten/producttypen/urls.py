@@ -1,18 +1,10 @@
-from django.urls import path
+from rest_framework.routers import SimpleRouter
 
 from .api.views import ProductTypeViewSet
 
 app_name = "api:producten:producttypen"
 
-urlpatterns = [
-    path(
-        "",
-        ProductTypeViewSet.as_view({"get": "list"}),
-        name="producttype-list",
-    ),
-    path(
-        "<uuid:uuid>/",
-        ProductTypeViewSet.as_view({"get": "retrieve"}),
-        name="producttype-detail",
-    ),
-]
+router = SimpleRouter(use_regex_path=False)
+router.register("", ProductTypeViewSet, basename="producttype")
+
+urlpatterns = router.urls

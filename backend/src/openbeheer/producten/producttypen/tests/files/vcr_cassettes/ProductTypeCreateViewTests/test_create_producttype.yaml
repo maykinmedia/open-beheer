@@ -1,0 +1,50 @@
+interactions:
+- request:
+    body: '{"naam":"Cursus Nederlands","code":"CURSUS-NL","uniforme_product_naam":null,"doelgroep":"interne_organisatie","eigenaar":null,"samenvatting":"-","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["5542dbd7-a696-4ab2-8111-7c8f2d140fba"]}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '259'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - OpenProductClient/0.1.1
+    method: POST
+    uri: http://localhost:8005/producttypen/api/v1/producttypen
+  response:
+    body:
+      string: '{"uuid":"790e3519-c1e5-4524-a157-f4227a0c34b9","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"5542dbd7-a696-4ab2-8111-7c8f2d140fba","naam":"Parkeren","beschrijving":"U
+        leest hier hoe u een parkeerkaart kunt aanvragen of verlengen\\.","gepubliceerd":true,"aanmaak_datum":"2026-09-02T16:20:54.287000+02:00","update_datum":"2026-09-02T16:20:54.287000+02:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Cursus
+        Nederlands","samenvatting":"-","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-24T15:21:14.464573+01:00","update_datum":"2026-12-24T15:21:14.464587+01:00","code":"CURSUS-NL","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '1018'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 201
+      message: Created
+version: 1
