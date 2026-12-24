@@ -2,6 +2,7 @@
 
 import enum
 from typing import (
+    Annotated,
     Literal,
     Self,
     Sequence,
@@ -12,7 +13,7 @@ from typing import (
 )
 
 import msgspec
-from msgspec import Struct, UnsetType
+from msgspec import UNSET, Meta, Struct, UnsetType
 
 from openbeheer.utils import camelize
 
@@ -126,6 +127,11 @@ class OBList[T](Struct):
     'The "rows" in the list. All `fields` MUST be an attribute on each `T`'
 
 
+class DetailResponse[T](Struct):
+    result: T
+
+
+# errors
 class ExternalServiceError(Struct):
     code: str
     title: str
@@ -133,5 +139,34 @@ class ExternalServiceError(Struct):
     status: int
 
 
-class DetailResponse[T](Struct):
-    result: T
+class InvalidParam(Struct):
+    name: Annotated[str, Meta(description="Naam van het veld met ongeldige gegevens")]
+    code: Annotated[str, Meta(description="Systeemcode die het type fout aangeeft")]
+    reason: Annotated[
+        str, Meta(description="Uitleg wat er precies fout is met de gegevens")
+    ]
+
+
+class OBError(Struct, rename="camel"):
+    code: Annotated[str, Meta(description="Systeemcode die het type fout aangeeft")]
+    title: Annotated[str, Meta(description="Generieke titel voor het type fout")]
+    status: Annotated[int, Meta(description="De HTTP status code")]
+    detail: Annotated[
+        str, Meta(description="Extra informatie bij de fout, indien beschikbaar")
+    ]
+    instance: Annotated[
+        str,
+        Meta(
+            description="URI met referentie naar dit specifiek voorkomen van de fout. Deze kan gebruikt worden in combinatie met server logs, bijvoorbeeld."
+        ),
+    ]
+    invalid_params: list[InvalidParam] | UnsetType = UNSET
+    type: (
+        Annotated[
+            str,
+            Meta(
+                description="URI referentie naar het type fout, bedoeld voor developers"
+            ),
+        ]
+        | None
+    ) = None
