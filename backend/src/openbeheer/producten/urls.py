@@ -11,4 +11,8 @@ urlpatterns = [
         "contentlabels/",
         include("openbeheer.producten.contentlabels.urls", namespace="contentlabels"),
     ),
+    path(
+        "themas/",
+        include("openbeheer.producten.themas.urls", namespace="themas"),
+    ),
 ]
