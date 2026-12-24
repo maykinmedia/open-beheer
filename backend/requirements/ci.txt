@@ -373,7 +373,7 @@ maykin-2fa==1.0.2
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   -r requirements/type-checking.txt
-maykin-api-clients==0.1.1
+maykin-api-clients==0.2.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
