@@ -155,7 +155,7 @@ jsonschema-specifications==2024.10.1
     # via jsonschema
 maykin-2fa==1.0.2
     # via -r requirements/base.in
-maykin-api-clients==0.1.1
+maykin-api-clients==0.2.0
     # via -r requirements/base.in
 maykin-common==0.23.0
     # via -r requirements/base.in
