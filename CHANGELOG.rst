@@ -12,6 +12,7 @@ Changelog
 **Project maintenance**
 
 * Reworked the project to allow support for multiple modules.
+* Use multi-architecture Docker builds (linux/amd64,linux/arm64).
 
 
 [Unreleased]
