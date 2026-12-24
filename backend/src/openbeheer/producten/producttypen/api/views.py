@@ -6,14 +6,14 @@ import msgspec
 from drf_spectacular.utils import extend_schema
 from maykin_api_clients.contrib.open_product import ProductTypeCreate, ProductTypeParams
 from rest_framework import status
-from rest_framework.exceptions import ValidationError
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.viewsets import ViewSet
 
 from openbeheer.api.drf_spectacular.schema import MsgSpecFilterBackend
-from openbeheer.types import ExternalServiceError
+from openbeheer.types import ExternalServiceError, InvalidParam, OBError
 from openbeheer.utils.decorators import handle_service_errors
+from openbeheer.utils.errors import field_name_of_error
 
 from ...api.metadata import get_fields_with_filter_values
 from ...api.pagination import build_pagination
@@ -42,6 +42,7 @@ class ProductTypeViewSet(ViewSet):
         filters=True,
         responses={
             200: ProductTypeList,
+            400: OBError,
             404: ExternalServiceError,
             502: ExternalServiceError,
             503: ExternalServiceError,
@@ -58,7 +59,21 @@ class ProductTypeViewSet(ViewSet):
                 strict=False,
             )
         except msgspec.ValidationError as exc:
-            raise ValidationError(str(exc)) from exc
+            error_result = OBError(
+                code="invalid",
+                status=400,
+                title="Invalid input.",
+                detail="",
+                invalid_params=[
+                    InvalidParam(
+                        name=field_name_of_error(exc),
+                        code="invalid",
+                        reason=str(exc).split(" - at ")[0],
+                    )
+                ],
+                instance="",
+            )
+            return Response(data=msgspec.to_builtins(error_result), status=400)
 
         # unfortunately we can't use msgspec.convert to convert directly
         # ProductTypeQuery to ProductTypeParams, because it doesn't work
@@ -126,7 +141,7 @@ class ProductTypeViewSet(ViewSet):
         summary="Create a producttype",
         responses={
             200: ProductTypeList,
-            # fixme add nice validation error response
+            400: OBError,
             404: ExternalServiceError,
             502: ExternalServiceError,
             503: ExternalServiceError,
@@ -142,7 +157,21 @@ class ProductTypeViewSet(ViewSet):
                 type=ProductTypeCreateRequest,
             )
         except msgspec.ValidationError as exc:
-            raise ValidationError(str(exc)) from exc
+            error_result = OBError(
+                code="invalid",
+                status=400,
+                title="Invalid input.",
+                detail="",
+                invalid_params=[
+                    InvalidParam(
+                        name=field_name_of_error(exc),
+                        code="invalid",
+                        reason=str(exc).split(" - at ")[0],
+                    )
+                ],
+                instance="",
+            )
+            return Response(data=msgspec.to_builtins(error_result), status=400)
 
         payload = ProductTypeCreate(
             **msgspec.structs.asdict(data),
