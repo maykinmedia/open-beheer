@@ -13,7 +13,7 @@ interactions:
       User-Agent:
       - OpenProductClient/0.1.1
     method: GET
-    uri: http://localhost:8005/producttypen/api/v1/producttypen?page=1&page_size=10&gepubliceerd=True
+    uri: http://localhost:8005/producttypen/api/v1/producttypen?page=1&page_size=10&gepubliceerd=true
   response:
     body:
       string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"68faeb6a-8745-4eeb-b387-c9daabbeeb17","uniforme_product_naam":null,"doelgroep":"samenwerkingspartners","themas":[{"uuid":"5542dbd7-a696-4ab2-8111-7c8f2d140fba","naam":"Parkeren","beschrijving":"U

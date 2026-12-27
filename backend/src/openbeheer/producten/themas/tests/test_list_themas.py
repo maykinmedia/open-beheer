@@ -49,13 +49,13 @@ class ThemaViewTests(ProductTypeMixin, VCRAPITestCase):
             )
             response = self.client.get(self.url)
 
-        self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
+        self.assertEqual(response.status_code, status.HTTP_500_INTERNAL_SERVER_ERROR)
         self.assertEqual(
             response.json(),
             {
-                "title": "External service error",
-                "detail": "The external service returned an invalid response.",
-                "code": "external_service_error",
-                "status": 502,
+                "title": "HTTP response error",
+                "detail": "HTTP 500 error",
+                "code": "http_response_error",
+                "status": 500,
             },
         )

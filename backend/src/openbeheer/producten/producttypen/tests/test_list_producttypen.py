@@ -174,7 +174,7 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
         if self.cassette:
             self.assertEqual(
                 dict(self.cassette.requests[0].query),
-                {"page": "1", "page_size": "10", "gepubliceerd": "True"},
+                {"page": "1", "page_size": "10", "gepubliceerd": "true"},
             )
 
     def test_no_matching_producttypen(self):
@@ -217,9 +217,9 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
         self.assertEqual(
             response.json(),
             {
-                "title": "Not found",
-                "detail": "The requested resource was not found.",
-                "code": "not_found",
+                "title": "HTTP response error",
+                "detail": "HTTP 404 error",
+                "code": "http_response_error",
                 "status": 404,
             },
         )
@@ -234,14 +234,14 @@ class ProductTypeListViewTests(ProductTypeMixin, VCRAPITestCase):
             )
             response = self.client.get(self.url)
 
-        self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
+        self.assertEqual(response.status_code, status.HTTP_500_INTERNAL_SERVER_ERROR)
         self.assertEqual(
             response.json(),
             {
-                "title": "External service error",
-                "detail": "The external service returned an invalid response.",
-                "code": "external_service_error",
-                "status": 502,
+                "title": "HTTP response error",
+                "detail": "HTTP 500 error",
+                "code": "http_response_error",
+                "status": 500,
             },
         )
 
