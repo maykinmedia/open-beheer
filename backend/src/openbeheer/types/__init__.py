@@ -5,6 +5,8 @@ from ._open_beheer import (
     CamelCaseFieldName,
     DetailResponse,
     ExternalServiceError,
+    InvalidParam,
+    OBError,
     OBField,
     OBFieldType,
     OBList,
@@ -24,4 +26,6 @@ __all__ = [
     "CamelCaseFieldName",
     "ExternalServiceError",
     "DetailResponse",
+    "OBError",
+    "InvalidParam",
 ]

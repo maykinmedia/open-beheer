@@ -1,5 +1,8 @@
 from drf_spectacular.utils import extend_schema_serializer
-from maykin_api_clients.contrib.open_product import ProductType
+from maykin_api_clients.contrib.open_product import (
+    ProductType,
+    ProductTypeCreate,
+)
 from maykin_api_clients.contrib.open_product.product_types.product_types import (
     NestedThema,
     ProductTypeContent,
@@ -21,6 +24,20 @@ ProductTypeQuery = derive_struct(
         "gepubliceerd",
     ),
 )
+
+# Request
+# FIXME maybe serializer for better validation messages?
+ProductTypeCreateRequest = derive_struct(
+    "ProductTypeCreateRequest",
+    ProductTypeCreate,
+    fields=(
+        "naam",
+        "code",
+        "doelgroep",
+        "thema_uuids",
+    ),
+)
+
 
 # Response
 Thema = derive_struct(

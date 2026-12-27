@@ -1,0 +1,46 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      User-Agent:
+      - OpenProductClient/0.1.1
+    method: GET
+    uri: http://localhost:8005/producttypen/api/v1/themas
+  response:
+    body:
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"5542dbd7-a696-4ab2-8111-7c8f2d140fba","naam":"Parkeren","beschrijving":"U
+        leest hier hoe u een parkeerkaart kunt aanvragen of verlengen\\.","gepubliceerd":true,"aanmaak_datum":"2026-09-02T16:20:54.287000+02:00","update_datum":"2026-09-02T16:20:54.287000+02:00","hoofd_thema":null,"producttypen":[{"uuid":"9d924e53-203a-4bb9-bfb2-f0396e781d92","code":"CURSUS-NL","naam":"Cursus
+        Nederlands","keywords":[],"uniforme_product_naam":null,"toegestane_statussen":[],"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-21T16:06:51.539438+01:00","update_datum":"2026-12-21T16:06:51.539456+01:00","taal":"nl"},{"uuid":"68faeb6a-8745-4eeb-b387-c9daabbeeb17","code":"PARKVER","naam":"Parkeervergunning","keywords":[],"uniforme_product_naam":null,"toegestane_statussen":["actief","verlopen"],"gepubliceerd":true,"publicatie_start_datum":"2026-09-02","publicatie_eind_datum":null,"aanmaak_datum":"2026-09-02T16:25:03.501000+02:00","update_datum":"2026-12-21T10:08:45.889000+01:00","taal":"nl"}]}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '1094'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+version: 1

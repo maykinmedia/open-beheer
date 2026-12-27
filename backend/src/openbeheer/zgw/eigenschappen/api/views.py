@@ -1,4 +1,3 @@
-import re
 from typing import Annotated, assert_never
 from uuid import UUID
 
@@ -22,14 +21,14 @@ from openbeheer.api.views import (
     ListView,
     reverse,
 )
-from openbeheer.types import ExternalServiceError
+from openbeheer.types import ExternalServiceError, InvalidParam
 from openbeheer.utils.decorators import handle_service_errors
+from openbeheer.utils.errors import field_name_of_error
 from openbeheer.zgw.types import (
     EigenschapWithUUID,
     ZGWError,
 )
 from openbeheer.zgw.types._open_beheer import make_fields_optional
-from openbeheer.zgw.types._zgw import InvalidParam
 from openbeheer.zgw.types.ztc import (
     Eigenschap,
     EigenschapRequest,
@@ -41,10 +40,6 @@ from openbeheer.zgw.types.ztc import (
 from ..types import (
     EigenschappenGetParametersQuery,
 )
-
-
-def field_name_of_error(error: ValidationError):
-    return match.group(1) if (match := re.search(r"`\$.(.*)`$", str(error))) else ""
 
 
 class OBEigenschap(Struct):

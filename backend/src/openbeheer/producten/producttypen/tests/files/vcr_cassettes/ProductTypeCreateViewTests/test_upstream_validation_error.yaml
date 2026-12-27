@@ -1,0 +1,50 @@
+interactions:
+- request:
+    body: '{"naam":"Cursus Nederlands","code":"CURSUS-NL","uniforme_product_naam":null,"doelgroep":"interne_organisatie","eigenaar":null,"samenvatting":"-","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["5542dbd7-a696-4ab2-8111-7c8f2d140fba"]}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '259'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - OpenProductClient/0.1.1
+    method: POST
+    uri: http://localhost:8005/producttypen/api/v1/producttypen
+  response:
+    body:
+      string: '{"type":"http://localhost:8005/ref/fouten/ValidationError/","code":"invalid","title":"Ongeldige
+        invoerwaarde.","status":400,"detail":"Ongeldige invoerwaarde.","instance":"urn:uuid:85128bc2-e0a3-4ebd-8799-d8cf6794cc79","invalid_params":[{"name":"code","code":"unique","reason":"Er
+        bestaat al een Producttype met eenzelfde code."}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '330'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 400
+      message: Bad Request
+version: 1
